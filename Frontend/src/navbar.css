@@ -1,0 +1,336 @@
+/* ===== NAVBAR ROOT ===== */
+.navbar {
+  position: sticky;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 110px;
+  z-index: 1000;
+
+  background: linear-gradient(
+      rgba(0, 70, 140, 0.75),
+      rgba(0, 70, 140, 0.75)
+    ),
+    url("/dna_navbar.jpg");
+
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+
+  display: flex;
+  align-items: center;
+  box-sizing: border-box;
+}
+
+/* ===== INNER CONTAINER ===== */
+.navbar-content {
+  width: 100%;
+  max-width: 1600px;
+  margin: 0 auto;
+  padding: 0 32px;
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+/* ===== LOGO ===== */
+.nav-logo {
+  font-size: 2rem;
+  font-weight: 700;
+  color: #ffffff;
+  text-decoration: none;
+  letter-spacing: 1px;
+  text-shadow: 0 2px 6px rgba(0, 0, 0, 0.35);
+}
+
+/* enlarge actual navbar brand (used in JSX) */
+.navbar-brand {
+  font-size: 2.2rem;
+  font-weight: 700;
+  color: #ffffff;
+  text-decoration: none;
+  letter-spacing: 1px;
+  text-shadow: 0 2px 6px rgba(0, 0, 0, 0.35);
+}
+
+/* ===== LINKS ===== */
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  
+}
+
+.nav-link,
+.dropbtn {
+  color: #ffffff;
+  font-size: 1.1rem;
+  font-weight: 500;
+  text-decoration: none;
+
+  background: transparent;
+  border: none;
+  padding: 10px 14px;
+  cursor: pointer;
+
+  border-radius: 6px;
+  transition: background 0.2s ease;
+}
+
+.nav-link:hover,
+.dropbtn:hover {
+  background: rgba(255, 255, 255, 0.18);
+}
+
+/* ===== DROPDOWN ===== */
+.dropdown {
+  position: relative;
+}
+
+.dropdown-content {
+  position: absolute;
+  top: 100%;
+  right: 0;
+
+  min-width: 220px;
+  background: #ffffff;
+  border-radius: 6px;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+
+  display: none;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.dropdown-content.show {
+  display: flex;
+  background: #000000;
+}
+
+.dropdown-content a {
+  padding: 12px 16px;
+  color: #0b3a6f;
+  text-decoration: none;
+  font-size: 1rem;
+}
+
+.dropdown-content a:hover {
+  background: #0b3a6f;
+  color: #ffffff;
+}
+
+/* ===== SEARCH PANEL ===== */
+.nav-search-panel {
+  padding: 16px;
+  background: #ffffff;
+}
+
+.nav-search-panel input,
+.nav-search-panel textarea {
+  width: 100%;
+  padding: 8px 10px;
+  margin-bottom: 10px;
+  border-radius: 4px;
+  border: 1px solid #ccc;
+  font-family: inherit;
+}
+
+.nav-search-panel button {
+  width: 100%;
+  padding: 10px;
+  background: #0b3a6f;
+  color: white;
+  border: none;
+  border-radius: 4px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.nav-search-panel button:hover {
+  background: #145ea8;
+}
+
+/* ===== HAMBURGER TOGGLER ON MOBILE ===== */
+.navbar-toggler {
+  background-color: #000000d1; /* black background for visibility */
+  border: none;
+  width: 48px;
+  height: 48px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background-color 0.3s ease;
+}
+
+/* ensure the icon lines are white regardless of context */
+.navbar-toggler-icon {
+  /* explicitly use a white-stroked SVG instead of relying on filters */
+  background-image: url("data:image/svg+xml;charset=utf8,%3Csvg viewBox='0 0 30 30' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath stroke='white' stroke-width='2' d='M4 7h22M4 15h22M4 23h22'/%3E%3C/svg%3E");
+  width: 24px;
+  height: 24px;
+  transition: transform 0.3s ease, opacity 0.3s ease;
+  background-repeat: no-repeat;
+  background-position: center;
+}
+
+/* transform the icon into a cross when menu is open */
+.navbar-toggler-icon.open {
+  background-image: none;
+  position: relative;
+}
+.navbar-toggler-icon.open::before,
+.navbar-toggler-icon.open::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 0;
+  width: 100%;
+  height: 2px;
+  background-color: #fff;
+  transition: transform 0.3s ease;
+}
+.navbar-toggler-icon.open::before {
+  transform: rotate(45deg) translateY(-50%);
+}
+.navbar-toggler-icon.open::after {
+  transform: rotate(-45deg) translateY(-50%);
+}
+
+/* reset icon size in both states so box doesn't shrink */
+.navbar-toggler-icon,
+.navbar-toggler-icon.open {
+  width: 24px;
+  height: 24px;
+}
+
+/* ===== COLLAPSED MENU STYLING IN MOBILE ===== */
+/* override bootstrap's display:none so we can animate height/opacity */
+/* both base and collapsing states hold the same bg/text color */
+.collapse.navbar-collapse {
+  display: flex !important;
+  flex-direction: row; /* Horizontal layout for laptop */
+  background: transparent; /* No background on laptop */
+  height: auto !important;
+}
+.collapse.navbar-collapse .nav-link,
+.collapse.navbar-collapse .dropdown-item {
+  color: #ffffff !important;
+}
+.collapse.navbar-collapse.collapsing {
+  height: auto !important;
+  background: #d1ddf4;
+  color: #000000;
+}
+.collapse.navbar-collapse.collapsing .nav-link,
+.collapse.navbar-collapse.collapsing .dropdown-item {
+  color: #000000 !important;
+}
+@media (max-width: 991px) {
+  .collapse.navbar-collapse {
+    flex-direction: column; /* Stack items vertically on mobile */
+    background: #d1ddf4; /* Background ONLY on mobile */
+    
+    /* Animation and positioning properties from the previous fix */
+    position: absolute;
+    top: 110px;
+    left: 0;
+    width: 100%;
+    z-index: 999;
+    max-height: 0;
+    padding-top: 0;
+    padding-bottom: 0;
+    overflow: hidden;
+    transition: opacity 0.3s ease, max-height 0.3s ease 0.3s, padding 0.3s ease 0.3s;
+    opacity: 0;
+  }
+  
+  .collapse.navbar-collapse.show {
+    position: absolute;
+    top: 110px;
+    left: 0;
+    width: 100%;
+    background: #d1ddf4;
+    z-index: 999;
+    padding-top: 10px;
+    padding-bottom: 10px;
+    max-height: 1000px; 
+    transition: opacity 0.3s ease, max-height 0.3s ease, padding 0.3s ease;
+    opacity: 1;
+  }
+  .collapse.navbar-collapse {
+    max-height: 0;
+    overflow: hidden;
+    /* collapse height after opacity transition finishes */
+    transition: opacity 0.3s ease, max-height 0.3s ease 0.3s;
+    opacity: 0;
+  }
+  .collapse.navbar-collapse.show {
+    position: absolute;
+    top: 110px;
+    left: 0;
+    width: 100%;
+    background: #d1ddf4;
+    color: #000000;
+    z-index: 999;
+    padding-top: 10px;
+    padding-bottom: 10px;
+    max-height: 1000px; /* large enough to reveal content */
+    /* show height immediately, then fade in */
+    transition: opacity 0.3s ease, max-height 0.3s ease;
+    opacity: 1;
+  }
+  .collapse.navbar-collapse .nav-link,
+  .collapse.navbar-collapse .dropdown-item {
+    color: #000000 !important;
+  }
+
+  /* Mobile hover states */
+  .navbar-collapse.show .nav-link:hover,
+  .navbar-collapse.show .dropdown-item:hover {
+    background: rgba(0, 0, 0, 0.05);
+    color: #000000 !important;
+  } 
+}
+
+/* Desktop / laptop specific adjustments */
+@media (min-width: 992px) {
+  /* make brand slightly larger on wide screens */
+  .navbar-brand {
+    font-size: 2.6rem;
+  }
+
+  /* nav links should be black on laptop/desktop */
+  .navbar-nav .nav-link {
+    color: #000000 !important;
+  }
+
+  /* add spacing between items on larger screens */
+  .navbar-nav .nav-item + .nav-item {
+    margin-left: 1.5rem;
+  }
+}
+
+/* Search popup positioning: absolute on wide screens, stacked on mobile */
+.search-popup {
+  position: absolute;
+  right: 0;
+  min-width: 280px;
+  z-index: 1050;
+}
+
+@media (max-width: 991px) {
+  /* on mobile, make the popup full-width and flow within the menu */
+  .search-popup {
+    position: static;
+    width: calc(100% - 20px);
+    min-width: auto;
+    margin: 8px 10px 0 10px;
+    box-sizing: border-box;
+  }
+  /* ensure the card contents fit well on small screens */
+  .search-popup .btn-group {
+    width: 100%;
+  }
+}
+

@@ -1,0 +1,254 @@
+{
+  "breast": [
+    {
+      "slug": "Adipocyte",
+      "label": "Adipocyte"
+    },
+    {
+      "slug": "Endothelial_cell",
+      "label": "Endothelial cell"
+    },
+    {
+      "slug": "Epithelial_cell",
+      "label": "Epithelial cell"
+    },
+    {
+      "slug": "Fibroblast",
+      "label": "Fibroblast"
+    },
+    {
+      "slug": "Immune_myeloid",
+      "label": "Immune (myeloid)"
+    },
+    {
+      "slug": "Muscle",
+      "label": "Muscle"
+    }
+  ],
+  "esophagusmucosa": [
+    {
+      "slug": "Endothelial_cell",
+      "label": "Endothelial cell"
+    },
+    {
+      "slug": "Epithelial_cell",
+      "label": "Epithelial cell"
+    },
+    {
+      "slug": "Fibroblast",
+      "label": "Fibroblast"
+    },
+    {
+      "slug": "Glia",
+      "label": "Glia"
+    },
+    {
+      "slug": "Immune_lymphocyte",
+      "label": "Immune (lymphocyte)"
+    },
+    {
+      "slug": "Immune_myeloid",
+      "label": "Immune (myeloid)"
+    },
+    {
+      "slug": "Muscle",
+      "label": "Muscle"
+    },
+    {
+      "slug": "Stromal",
+      "label": "Stromal"
+    }
+  ],
+  "esophagusmuscularis": [
+    {
+      "slug": "Adipocyte",
+      "label": "Adipocyte"
+    },
+    {
+      "slug": "Endothelial_cell",
+      "label": "Endothelial cell"
+    },
+    {
+      "slug": "Fibroblast",
+      "label": "Fibroblast"
+    },
+    {
+      "slug": "Glia",
+      "label": "Glia"
+    },
+    {
+      "slug": "Immune_lymphocyte",
+      "label": "Immune (lymphocyte)"
+    },
+    {
+      "slug": "Immune_myeloid",
+      "label": "Immune (myeloid)"
+    },
+    {
+      "slug": "Muscle",
+      "label": "Muscle"
+    },
+    {
+      "slug": "Neuron",
+      "label": "Neuron"
+    }
+  ],
+  "heart": [
+    {
+      "slug": "Adipocyte",
+      "label": "Adipocyte"
+    },
+    {
+      "slug": "Endothelial_cell",
+      "label": "Endothelial cell"
+    },
+    {
+      "slug": "Fibroblast",
+      "label": "Fibroblast"
+    },
+    {
+      "slug": "Glia",
+      "label": "Glia"
+    },
+    {
+      "slug": "Immune_lymphocyte",
+      "label": "Immune (lymphocyte)"
+    },
+    {
+      "slug": "Immune_myeloid",
+      "label": "Immune (myeloid)"
+    },
+    {
+      "slug": "Muscle",
+      "label": "Muscle"
+    }
+  ],
+  "lung": [
+    {
+      "slug": "Endothelial_cell",
+      "label": "Endothelial cell"
+    },
+    {
+      "slug": "Epithelial_cell",
+      "label": "Epithelial cell"
+    },
+    {
+      "slug": "Fibroblast",
+      "label": "Fibroblast"
+    },
+    {
+      "slug": "Immune_lymphocyte",
+      "label": "Immune (lymphocyte)"
+    },
+    {
+      "slug": "Immune_myeloid",
+      "label": "Immune (myeloid)"
+    },
+    {
+      "slug": "Muscle",
+      "label": "Muscle"
+    }
+  ],
+  "prostate": [
+    {
+      "slug": "Endothelial_cell",
+      "label": "Endothelial cell"
+    },
+    {
+      "slug": "Epithelial_cell",
+      "label": "Epithelial cell"
+    },
+    {
+      "slug": "Fibroblast",
+      "label": "Fibroblast"
+    },
+    {
+      "slug": "Glia",
+      "label": "Glia"
+    },
+    {
+      "slug": "Immune_lymphocyte",
+      "label": "Immune (lymphocyte)"
+    },
+    {
+      "slug": "Immune_myeloid",
+      "label": "Immune (myeloid)"
+    },
+    {
+      "slug": "Muscle",
+      "label": "Muscle"
+    }
+  ],
+  "skeletalmuscle": [
+    {
+      "slug": "Adipocyte",
+      "label": "Adipocyte"
+    },
+    {
+      "slug": "Endothelial_cell",
+      "label": "Endothelial cell"
+    },
+    {
+      "slug": "Fibroblast",
+      "label": "Fibroblast"
+    },
+    {
+      "slug": "Glia",
+      "label": "Glia"
+    },
+    {
+      "slug": "Immune_lymphocyte",
+      "label": "Immune (lymphocyte)"
+    },
+    {
+      "slug": "Immune_myeloid",
+      "label": "Immune (myeloid)"
+    },
+    {
+      "slug": "Muscle",
+      "label": "Muscle"
+    }
+  ],
+  "skin": [
+    {
+      "slug": "Adipocyte",
+      "label": "Adipocyte"
+    },
+    {
+      "slug": "Endothelial_cell",
+      "label": "Endothelial cell"
+    },
+    {
+      "slug": "Epithelial_cell",
+      "label": "Epithelial cell"
+    },
+    {
+      "slug": "Epithelial_cell_keratinocyte",
+      "label": "Epithelial cell (keratinocyte)"
+    },
+    {
+      "slug": "Fibroblast",
+      "label": "Fibroblast"
+    },
+    {
+      "slug": "Immune_lymphocyte",
+      "label": "Immune (lymphocyte)"
+    },
+    {
+      "slug": "Immune_myeloid",
+      "label": "Immune (myeloid)"
+    },
+    {
+      "slug": "Melanocyte",
+      "label": "Melanocyte"
+    },
+    {
+      "slug": "Muscle",
+      "label": "Muscle"
+    },
+    {
+      "slug": "Other",
+      "label": "Other"
+    }
+  ]
+}

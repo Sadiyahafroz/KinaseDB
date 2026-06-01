@@ -1,0 +1,318 @@
+/* ===============================
+   HOME PAGE
+=============================== */
+
+.home-bg {
+  min-height: 100vh;
+  /* make transparent so the page background (body) is the single source */
+  background: transparent !important;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  padding-top: 40px; /* reduced so .home-container sits at top of this parent */
+}
+
+.home-box {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+  margin-top: 40px;
+}
+
+.home-container {
+  max-width: 1100px;
+  width: 100%;
+  text-align: center;
+  margin: 0 0 32px 0; /* ensure it starts at top of parent */
+  background: transparent; /* match site background */
+  border-radius: 16px;
+  box-shadow: none; /* remove sheet shadow to avoid banding */
+  border: none;
+  padding: 32px 24px;
+}
+
+.home-title {
+  margin-bottom: 16px;
+  color: var(--main-text);
+  font-weight: 700;
+  font-size: 2rem;
+}
+
+.home-description {
+  font-size: 1.1rem;
+  color: var(--main-text);
+  font-weight: 500;
+  line-height: 1.6;
+}
+
+.home-footer {
+  margin-top: 60px;
+  color: #888;
+  text-align: center;
+  font-size: 15px;
+}
+
+/* ===============================
+   HOME FORMS (used in Navbar)
+=============================== */
+
+.home-form {
+  padding: 48px;
+  border-radius: 16px;
+}
+
+.home-input-group {
+  margin-bottom: 28px;
+}
+
+.home-input {
+  width: 100%;
+  background: #333;
+  color: #fff;
+  border: none;
+  border-radius: 5px;
+  padding: 12px 14px;
+  font-size: 16px;
+  outline: none;
+  box-sizing: border-box;
+  margin-bottom: 18px;
+}
+
+.home-input:last-child {
+  margin-bottom: 0;
+}
+
+.home-search-btn {
+  width: 100%;
+  background: #4ec16e;
+  color: white;
+  font-weight: 700;
+  font-size: 18px;
+  border: none;
+  border-radius: 5px;
+  padding: 12px 0;
+  margin-bottom: 10px;
+  cursor: pointer;
+  transition: background 0.2s;
+  box-shadow: 0 2px 8px rgba(46, 204, 113, 0.08);
+}
+
+.home-search-btn:hover {
+  background: #3da75a;
+}
+
+.home-error {
+  color: #e74c3c;
+  margin-top: 10px;
+  font-weight: 500;
+}
+
+/* ===============================
+   NAVBAR
+=============================== */
+
+.navbar {
+  width: 100vw;
+  background: #065a8e;
+  color: #fff;
+  display: flex;
+  align-items: center;
+  min-height: 54px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+  z-index: 100;
+}
+
+.navbar-content {
+  width: 100vw;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 0.5rem;
+}
+
+.nav-logo {
+  font-size: 2rem;
+  font-weight: 700;
+  color: #fff;
+  text-decoration: none;
+  margin-left: 1.5rem;
+  letter-spacing: 1px;
+}
+
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+}
+
+.nav-link {
+  color: #fff;
+  font-size: 1.25rem;
+  text-decoration: none;
+  padding: 1.1rem 1.5rem;
+  border-radius: 2px 2px 0 0;
+  transition: background 0.2s;
+}
+
+.nav-link:hover {
+  background: #0a6cb5;
+}
+
+/* ===============================
+   DROPDOWNS
+=============================== */
+
+.dropdown {
+  position: relative;
+  display: inline-block;
+}
+
+.dropbtn {
+  background: none;
+  border: none;
+  color: #fff;
+  font-size: 1.25rem;
+  cursor: pointer;
+  padding: 1.1rem 1.5rem;
+  transition: background 0.2s;
+}
+
+.dropbtn:hover,
+.dropdown:focus-within .dropbtn {
+  background: #0a6cb5;
+}
+
+.dropdown-content {
+  display: none;
+  position: absolute;
+  right: 0;
+  top: 100%;
+  background: #fff;
+  min-width: 180px;
+  box-shadow: 0 8px 16px rgba(0, 0, 0, 0.13);
+  border-radius: 0 0 6px 6px;
+  z-index: 200;
+  overflow: hidden;
+}
+
+.dropdown-content.show {
+  display: block;
+}
+
+.dropdown-content a {
+  color: #065a8e;
+  padding: 12px 18px;
+  display: block;
+  text-decoration: none;
+  font-size: 1.08rem;
+  transition: background 0.2s, color 0.2s;
+}
+
+.dropdown-content a:hover {
+  background: #0a6cb5;
+  color: #fff;
+}
+
+/* ===============================
+   GLOBAL BODY / THEME
+=============================== */
+
+body {
+  font-family: "Segoe UI", Arial, sans-serif;
+  background: linear-gradient(120deg, #f0f5ff 60%, #e3e9ff 100%);
+  margin: 0;
+  min-height: 100vh;
+
+  --main-text: #222;
+  --sub-text: #444;
+  --header-text: #1565a5;
+  --container-bg: #fff;
+}
+
+body.dark-mode {
+  --main-text: #e3eaf1;
+  --sub-text: #bfc6e0;
+  --header-text: #7ab7ff;
+  --container-bg: #181c24;
+}
+
+/* ===============================
+   FEATURE CARDS
+=============================== */
+.features-section {
+  display: flex;
+  justify-content: center;
+  padding: 28px 20px 70px;
+}
+
+.features-inner {
+  width: 100%;
+}
+
+.cards-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr)); /* 3 cards per row on wide screens */
+  gap: 18px;
+  align-items: stretch;
+}
+
+@media (max-width: 1000px) {
+  .cards-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 600px) {
+  .cards-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.card {
+  background: var(--container-bg);
+  border-radius: 12px;
+  padding: 20px;
+  box-shadow: 0 8px 28px rgba(18, 38, 63, 0.06);
+  border: 1px solid rgba(0,0,0,0.04);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  min-height: 150px;
+}
+
+.card h3 {
+  margin: 0 0 8px 0;
+  font-size: 1.1rem;
+  color: var(--header-text);
+}
+
+.card p {
+  margin: 0 0 14px 0;
+  color: var(--sub-text);
+  line-height: 1.45;
+  flex-grow: 1;
+}
+
+.card-btn {
+  display: inline-block;
+  background: #0b69a3;
+  color: #fff;
+  padding: 8px 12px;
+  border-radius: 8px;
+  text-decoration: none;
+  font-weight: 600;
+  align-self: flex-start;
+  transition: background 0.18s ease;
+}
+
+.card-btn:hover {
+  background: #085b86;
+}
+
+@media (max-width: 480px) {
+  .home-bg { padding-top: 20px; }
+  .home-container { padding: 20px; }
+}
+

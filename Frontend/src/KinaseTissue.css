@@ -1,0 +1,203 @@
+/* ---------------------------------------------------
+   KinaseTissue.css
+   --------------------------------------------------- */
+
+/* -- Outer wrapper ---------------------------------- */
+.kt-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+  padding: 24px;
+}
+
+/* -- Controls bar ----------------------------------- */
+.kt-topbar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px;
+  align-items: flex-end;
+  background: #f0f9ff;
+  padding: 16px 20px;
+  border-radius: 12px;
+  box-shadow: 0 2px 8px rgba(14, 116, 144, 0.10);
+  width: 100%;
+  max-width: 1200px;
+  margin-bottom: 24px;
+}
+
+.kt-field {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.kt-label {
+  font-size: 12px;
+  font-weight: 600;
+  color: #0f4c75;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+}
+
+.kt-select {
+  border: 2px solid #bfdbfe;
+  border-radius: 8px;
+  padding: 8px 14px;
+  font-size: 14px;
+  font-weight: 500;
+  background: white;
+  color: #1e293b;
+  outline: none;
+  cursor: pointer;
+  min-width: 160px;
+}
+.kt-select:focus { border-color: #0ea5e9; }
+
+/* Top-N group */
+.kt-topn-group {
+  flex-direction: row;
+  align-items: flex-end;
+  gap: 8px;
+}
+.kt-topn-input {
+  width: 80px;
+  padding: 8px 10px;
+  border-radius: 8px;
+  border: 2px solid #bfdbfe;
+  font-size: 14px;
+  -moz-appearance: textfield;
+  appearance: textfield;
+}
+.kt-topn-input::-webkit-outer-spin-button,
+.kt-topn-input::-webkit-inner-spin-button { -webkit-appearance: none; }
+.kt-topn-btn {
+  padding: 8px 16px;
+  border-radius: 8px;
+  border: none;
+  background: #0ea5e9;
+  color: white;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.18s;
+  white-space: nowrap;
+}
+.kt-topn-btn:hover { background: #0284c7; }
+
+/* -- Content area ----------------------------------- */
+.kt-content-area {
+  width: 100%;
+  max-width: 1400px;
+}
+
+.kt-images-container {
+  background: white;
+  border-radius: 14px;
+  padding: 28px 32px;
+  box-shadow: 0 4px 16px rgba(14, 116, 144, 0.08);
+  overflow-x: auto;
+}
+
+/* -- Section title ---------------------------------- */
+.kt-tissue-title {
+  color: #0f4c75;
+  font-size: 22px;
+  font-weight: 700;
+  text-align: center;
+  margin-bottom: 18px;
+  padding-bottom: 14px;
+  border-bottom: 2px solid #e0f2fe;
+}
+
+/* -- Insight banner --------------------------------- */
+.kt-insight-banner {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  background: linear-gradient(135deg, #e0f2fe 0%, #f0fdf4 100%);
+  border-left: 5px solid #0ea5e9;
+  border-radius: 10px;
+  padding: 14px 18px;
+  margin-bottom: 22px;
+}
+.kt-insight-icon {
+  font-size: 22px;
+  line-height: 1.2;
+  flex-shrink: 0;
+}
+.kt-insight-banner strong {
+  display: block;
+  color: #0c4a6e;
+  font-size: 14px;
+  margin-bottom: 4px;
+}
+.kt-insight-banner p {
+  margin: 0;
+  color: #334155;
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+/* -- Download buttons ------------------------------- */
+.kt-download-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  justify-content: flex-end;
+  margin-bottom: 24px;
+}
+.kt-download-btn {
+  background: #0ea5e9;
+  color: white;
+  padding: 8px 16px;
+  border-radius: 7px;
+  font-size: 13px;
+  font-weight: 500;
+  border: none;
+  cursor: pointer;
+  transition: background 0.18s, transform 0.12s;
+}
+.kt-download-btn:hover  { background: #0284c7; transform: translateY(-1px); }
+.kt-download-btn:disabled { background: #bae6fd; cursor: not-allowed; transform: none; }
+
+/* -- Plot sections ---------------------------------- */
+.kt-plot-section {
+  margin-bottom: 44px;
+}
+.kt-plot-heading {
+  font-size: 17px;
+  font-weight: 700;
+  color: #1e3a5f;
+  margin: 0 0 6px;
+}
+.kt-plot-subheading {
+  font-size: 13px;
+  color: #64748b;
+  line-height: 1.55;
+  margin: 0 0 14px;
+  max-width: 760px;
+}
+.kt-plot-wrapper {
+  border: 1px solid #e2e8f0;
+  border-radius: 10px;
+  overflow: hidden;
+  background: #f8fbff;
+  min-width: 600px;
+}
+
+/* -- Loading / error -------------------------------- */
+.kt-loading {
+  text-align: center;
+  padding: 50px 20px;
+  font-size: 15px;
+  color: #0f4c75;
+}
+.kt-error { color: #dc2626; }
+
+/* -- Responsive ------------------------------------- */
+@media (max-width: 768px) {
+  .kt-topbar        { flex-direction: column; }
+  .kt-topn-group    { flex-direction: row; }
+  .kt-download-bar  { justify-content: flex-start; }
+}

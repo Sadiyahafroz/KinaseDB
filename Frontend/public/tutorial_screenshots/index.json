@@ -1,0 +1,76 @@
+{
+  "home": [
+    {
+      "file": "home1.png",
+      "desc": "Home page: this is the first screen you see when you open KinaseDB. Use the large cards in the middle to open the main tools (Search, BLAST, Batch, Disease, Tissue and Global KPS) with a single click."
+    }
+  ],
+  "disease": [
+    {
+      "file": "disease1.png",
+      "desc": "Disease overview: on the left you see a searchable list of diseases. Click any disease name to load a table of kinases linked to that disease, along with basic counts and links."
+    },
+    {
+      "file": "disease2.png",
+      "desc": "Disease plots: once you pick a disease, this panel shows a summary plot of its associated kinases. You can hover points for details, adjust filters above the plot, and click entries to jump to the corresponding kinase page."
+    }
+  ],
+  "tissue": [
+    {
+      "file": "tissue1.png",
+      "desc": "Tissue comparison chart: use the controls above the plot to choose which tissues or kinases to compare. Each bar represents a value (such as expression); hover a bar to see the exact number and label."
+    },
+    {
+      "file": "tissue2.png",
+      "desc": "Tissue heatmap: each square shows how a kinase behaves in a particular tissue. Darker or lighter colours indicate stronger or weaker signals; hover a square to read the exact value and names of the kinase and tissue."
+    }
+  ],
+  "global-kps": [
+    {
+      "file": "kps1.png",
+      "desc": "Global KPS dashboard: the table lists kinases with their pocket scores. Use the filters and sort buttons at the top of the table to narrow down interesting entries, then click a UniProt ID to open that kinase’s detailed page."
+    }
+  ],
+  "search": [
+    {
+      "file": "search1.png",
+      "desc": "Main kinase summary: this page appears after a successful search and shows the selected kinase. On the left you see an interactive 3D structure viewer with a sequence panel and pocket controls; on the right you see key metadata such as gene name, UniProt ID, PDB ID, protein family and sequence length."
+    },
+    {
+      "file": "search2.png",
+      "desc": "3D structure view: after a successful search you can open this viewer to see the selected kinase structure, with the binding pocket shown in blue. Use the on‑screen controls and the Pocket toggle in the top‑right to turn the pocket highlight on or off, rotate the protein and inspect the pocket from different angles."
+    },
+    {
+      "file": "search3.png",
+      "desc": "Metric cards: these panels summarize how the selected kinase behaves across tissues, datasets and scores (for example tissue specificity, safety and tractability). Use the \"Explain\" and \"Score details\" buttons to open explanations and more detailed breakdowns for each metric."
+    },
+    {
+      "file": "search4.png",
+      "desc": "Substrate table: this table lists known substrates for the selected kinase. Each row shows the substrate ID, gene name, organism, motif and residue position, and you can page through the table or click IDs to explore related entries."
+    },
+    {
+      "file": "search5.png",
+      "desc": "Mutation / MSP plot: here you see mutation impact scores along the protein sequence for the selected kinase. Each vertical line corresponds to a residue, and colours indicate whether the residue lies inside or outside the predicted binding pocket."
+    },
+    {
+      "file": "search6.png",
+      "desc": "COSMIC mutation landscape: this plot summarizes cancer‑associated mutations from the COSMIC database for the selected kinase. Taller stems indicate residues with more reported mutations, and the legend lets you focus on the most or least mutated sites."
+    },
+    {
+      "file": "search7.png",
+      "desc": "Kinase–disease association tree: this view shows which diseases are associated with the selected kinase. The lines connect the kinase (on the left) to each disease (on the right), coloured by association strength, and you can use the buttons above to filter and download the tree."
+    },
+    {
+      "file": "search8.png",
+      "desc": "Disease association table: this table lists diseases linked to the selected kinase together with association scores, expression summaries and drug information. Use the filters and download buttons above the table to focus on particular score ranges or export the data."
+    },
+    {
+      "file": "search9.png",
+      "desc": "Kinase plots: this panel shows interactive plots summarizing one of the analysis views for the selected kinase (for example kinase‑centric scores across conditions). Hover points to see exact values and labels, click legend items to show or hide groups, and use the toolbar to zoom, pan and export the figure.The dot size represents the proportion of expressing cells (larger dots mean more cells express the kinase).The color intensity represents mean expression (stronger color means higher average expression). The color intensity represents mean expression (stronger color means higher average expression).Hover any point to read exact values, and use the download button to export raw data in csv format for both graphs."
+    },
+    {
+      "file": "search10.png",
+      "desc": "Expression heatmap: this plot shows expression patterns of the selected kinase across many cell types or tissues. The color intensity represents mean expression (stronger color means higher average expression) . Hover any point to read exact values, and use the download button to export raw data in csv format for both graphs."
+    }
+  ]
+}

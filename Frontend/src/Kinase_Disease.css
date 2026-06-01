@@ -1,0 +1,692 @@
+/* Overall container */
+.kd-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+  padding: 24px;
+}
+
+/* Top bar (filters + summary) */
+.kd-topbar {
+  margin-bottom: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  align-items: stretch;
+  background: #f9fafb;
+  padding: 16px 20px;
+  border-radius: 12px;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
+  width: 100%;
+  max-width: 1200px;
+}
+
+.kd-select-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.kd-label {
+  margin-right: 4px;
+  font-weight: 500;
+  color: #374151;
+}
+
+.kd-select {
+  border: 2px solid #d1d5db;
+  border-radius: 8px;
+  padding: 8px 12px;
+  outline: none;
+  font-size: 14px;
+  width: 100%;
+}
+
+.kd-select:focus {
+  border-color: #3b82f6;
+}
+
+/* Slider rows */
+.kd-slider-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.kd-slider-label {
+  min-width: 210px;
+  font-size: 14px;
+  color: #374151;
+}
+
+.kd-slider-row input[type="range"] {
+  flex: 1;
+}
+
+/* Summary text beneath sliders */
+.kd-summary-text {
+  margin-top: 6px;
+  font-size: 14px;
+  color: #374151;
+  line-height: 1.4;
+}
+
+/* Chart layout */
+.kd-chart-area {
+  display: flex;
+  width: 100%;
+  max-width: 1400px;
+  overflow-x: auto;
+}
+
+.kd-chart-box {
+  display: flex;
+  flex: 1;
+  background: #ffffff;
+  border-radius: 12px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.06);
+  min-height: 520px;
+}
+
+/* SVG container */
+.kd-svg-container {
+  flex: 1;
+  min-width: 800px;
+  border-radius: 12px 0 0 12px;
+  border-right: 1px solid rgba(0, 0, 0, 0.06);
+  overflow: auto;
+}
+
+.kinase-svg {
+  background: #ffffff;
+}
+
+/* Legend on the right */
+.kd-legend-column {
+  width: 340px;
+  background: #ffffff;
+  border-radius: 0 12px 12px 0;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+}
+
+.kd-legend-title {
+  margin-top: 0;
+  margin-bottom: 8px;
+  color: #111827;
+  font-size: 16px;
+  font-weight: 600;
+}
+
+.kd-legend-items {
+  margin-top: 4px;
+}
+
+.legend-row {
+  display: flex;
+  align-items: center;
+  margin-bottom: 10px;
+}
+
+.legend-color {
+  width: 22px;
+  height: 14px;
+  border-radius: 4px;
+  margin-right: 8px;
+  box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.12);
+}
+
+.legend-low {
+  background: #4c1d95; /* purple */
+}
+
+.legend-medium {
+  background: #ec4899; /* pink */
+}
+
+.legend-high {
+  background: #facc15; /* yellow */
+}
+
+.legend-label {
+  font-size: 13px;
+  color: #374151;
+}
+
+.kd-legend-tip {
+  margin-top: 12px;
+  font-size: 13px;
+  color: #4b5563;
+}
+
+/* Links between nodes */
+.link {
+  fill: none;
+  opacity: 0.75;
+}
+
+/* Nodes */
+.node-circle {
+  stroke: #ffffff;
+  stroke-width: 3px;
+  filter: drop-shadow(0px 2px 4px rgba(0, 0, 0, 0.25));
+  cursor: pointer;
+}
+
+/* Text labels */
+.node-label {
+  paint-order: stroke;
+  stroke: #ffffff;
+  stroke-width: 3px;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.node-main-text {
+  font-size: 18px;
+  font-weight: 700;
+  fill: #1f2933;
+}
+
+.node-score-text {
+  font-size: 12px;
+  font-weight: 400;
+  fill: #4b5563;
+  stroke: none; /* keep scores light/clean */
+}
+
+/* Chart title */
+.chart-title {
+  font-size: 18px;
+  font-weight: 700;
+  fill: #111827;
+}
+
+/* Tooltip */
+.tooltip {
+  position: absolute;
+  background: rgba(0, 0, 0, 0.9);
+  color: #ffffff;
+  padding: 10px 12px;
+  border-radius: 6px;
+  font-size: 13px;
+  pointer-events: none;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.3);
+  z-index: 1000;
+  max-width: 260px;
+}
+
+.tooltip-score {
+  color: #facc15;
+}
+
+.tooltip-ensembl {
+  color: #60a5fa;
+}
+
+.tooltip-source {
+  color: #e5e7eb;
+}
+
+/* === Table view === */
+.kd-table-wrapper {
+  width: 100%;
+  max-width: 1400px;
+  margin-top: 20px;
+  background: #ffffff;
+  border-radius: 12px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.06);
+  padding: 16px 20px 24px;
+
+  /* Allow horizontal scrolling on narrow/mobile viewports */
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+.kd-table-title {
+  margin: 0 0 10px;
+  font-size: 18px;
+  font-weight: 600;
+  color: #1f2933;
+}
+
+.kd-table-empty {
+  font-size: 14px;
+  color: #6b7280;
+  padding: 8px 0;
+}
+
+.kd-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14px;
+  /* keep table wide enough on mobile so horizontal scroll kicks in */
+  min-width: 800px;
+}
+
+.kd-table thead tr {
+  background: #f3f4f6;
+}
+
+.kd-table th,
+.kd-table td {
+  padding: 6px 10px;
+  text-align: left;
+  border-bottom: 1px solid #e5e7eb;
+}
+
+.kd-table tbody tr:hover {
+  background: #f9fafb;
+}
+
+.kd-table-score {
+  font-family: "Roboto Mono", ui-monospace, SFMono-Regular, Menlo, Monaco,
+    Consolas, "Liberation Mono", "Courier New", monospace;
+}
+
+.kd-table-sources {
+  max-width: 360px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* small pill badges for association level */
+.kd-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 8px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 500;
+  text-transform: capitalize;
+}
+
+.kd-badge-high {
+  background: #fde68a;
+  color: #92400e;
+}
+
+.kd-badge-med {
+  background: #fed7e2;
+  color: #9b2c2c;
+}
+
+.kd-badge-low {
+  background: #e0e7ff;
+  color: #3730a3;
+}
+
+/* Button-style link for UniProt -> your kinase page */
+.kd-link-button {
+  border: none;
+  background: none;
+  padding: 0;
+  margin: 0;
+  color: #2563eb;
+  cursor: pointer;
+  font-size: 13px;
+  text-decoration: underline;
+}
+
+.kd-link-button:hover {
+  color: #1d4ed8;
+}
+
+/* --- Kinase-centric disease table section --- */
+
+.kd-kinase-disease-card {
+  margin-top: 24px;
+  background: #ffffff;
+  border-radius: 12px;
+  padding: 16px 20px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+}
+
+.kd-kinase-disease-title {
+  margin: 0 0 12px;
+  font-size: 18px;
+  font-weight: 600;
+  color: #111827;
+}
+
+.kd-kinase-disease-loading,
+.kd-kinase-disease-empty {
+  font-size: 14px;
+  color: #4b5563;
+}
+
+/* Simple table styles reuseable elsewhere */
+.kd-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14px;
+}
+
+.kd-table thead {
+  background: #f3f4f6;
+}
+
+.kd-table th,
+.kd-table td {
+  padding: 8px 10px;
+  text-align: left;
+  border-bottom: 1px solid #e5e7eb;
+}
+
+.kd-table tbody tr:nth-child(even) {
+  background: #f9fafb;
+}
+
+/* association badges */
+.kd-assoc-badge {
+  display: inline-block;
+  padding: 3px 8px;
+  border-radius: 999px;
+  font-size: 12px;
+}
+
+.kd-assoc-high {
+  background: #fef3c7;
+  color: #92400e;
+}
+
+.kd-assoc-medium {
+  background: #ffe4e6;
+  color: #9f1239;
+}
+
+.kd-assoc-low {
+  background: #e0e7ff;
+  color: #3730a3;
+}
+
+.kd-assoc-na {
+  background: #e5e7eb;
+  color: #374151;
+}
+
+/* --- Kinase-centric disease table (Results page) --- */
+.kd-kinase-disease-card {
+  margin-top: 16px;
+  padding: 16px 20px;
+  border-radius: 12px;
+  background: #f4f8ff;
+  border: 1px solid #dbe5ff;
+}
+
+.kd-kinase-disease-title {
+  margin: 0 0 12px 0;
+  font-size: 18px;
+  font-weight: 700;
+  color: #1565a5;
+}
+
+.kd-kinase-disease-loading,
+.kd-kinase-disease-empty {
+  font-size: 14px;
+  color: #1f2933;
+}
+
+/* small table styling */
+.kd-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+}
+
+.kd-table th,
+.kd-table td {
+  padding: 6px 8px;
+  border: 1px solid #dbe5ff;
+}
+
+.kd-table th {
+  background: #e3f0ff;
+  font-weight: 600;
+  text-align: left;
+}
+
+/* association badges */
+.kd-assoc-badge {
+  display: inline-block;
+  padding: 2px 8px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.kd-assoc-high {
+  background: #fef9c3;
+  color: #92400e;
+}
+
+.kd-assoc-medium {
+  background: #fee2e2;
+  color: #b91c1c;
+}
+
+.kd-assoc-low {
+  background: #e0f2fe;
+  color: #075985;
+}
+
+.kd-assoc-na {
+  background: #e5e7eb;
+  color: #374151;
+}
+
+.kd-table-wrapper {
+  margin-top: 16px;
+}
+
+.kd-table-title {
+  font-size: 1.4rem;
+  font-weight: 700;
+  color: #1565a5;
+  margin-bottom: 10px;
+}
+
+.kd-table-scroll {
+  overflow-x: auto;
+}
+
+.kd-msg {
+  margin-top: 8px;
+  font-size: 0.9rem;
+  color: #1f2937;
+}
+
+.kd-msg-error {
+  color: #b91c1c;
+}
+
+.kd-row-selected {
+  background: #e0f2fe !important;
+}
+
+.kd-detail-panel {
+  margin-top: 18px;
+  padding: 14px 16px;
+  background: #f4faff;
+  border-radius: 10px;
+  border: 1px solid #e3eaf1;
+}
+
+.kd-detail-title {
+  margin: 0 0 10px 0;
+  font-size: 1.05rem;
+  font-weight: 650;
+  color: #0f172a;
+}
+
+.kd-detail-disease {
+  color: #1565a5;
+}
+
+/* Pills for extra columns */
+.kd-pill {
+  display: inline-block;
+  padding: 2px 10px;
+  border-radius: 999px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  text-transform: lowercase;
+}
+
+.kd-pill-low {
+  background: #e0f2fe;
+  color: #0f172a;
+}
+
+.kd-pill-medium {
+  background: #fee2e2;
+  color: #b91c1c;
+}
+
+.kd-pill-high {
+  background: #fef3c7;
+  color: #92400e;
+}
+
+.kd-pill-up {
+  background: #dcfce7;
+  color: #166534;
+}
+
+.kd-pill-down {
+  background: #fee2e2;
+  color: #b91c1c;
+}
+
+.kd-pill-neutral {
+  background: #e5e7eb;
+  color: #374151;
+}
+
+.kd-pill-risk {
+  background: #fee2e2;
+  color: #b91c1c;
+}
+
+.kd-pill-safe {
+  background: #dcfce7;
+  color: #166534;
+}
+
+.kd-pill-mixed {
+  background: #e0e7ff;
+  color: #3730a3;
+}
+
+.kd-drug-table th,
+.kd-drug-table td {
+  font-size: 0.85rem;
+}
+
+.kd-table-expression {
+  text-align: center;
+}
+
+.kd-exp-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 2px 8px;
+  border-radius: 9999px;
+  font-size: 11px;
+  font-weight: 600;
+  border: 1px solid rgba(0, 0, 0, 0.05);
+}
+
+.kd-exp-up {
+  background: #dcfce7;
+  color: #166534;
+}
+
+.kd-exp-down {
+  background: #fee2e2;
+  color: #991b1b;
+}
+
+.kd-drug-pill-container {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+
+.kd-drug-pill {
+  padding: 2px 8px;
+  border-radius: 9999px;
+  font-size: 11px;
+  font-weight: 600;
+  border: 1px solid rgba(0, 0, 0, 0.05);
+  white-space: nowrap;
+  cursor: default;
+}
+
+.kd-drug-approved {
+  background: #dcfce7;
+  color: #166534;
+}
+
+.kd-drug-withdrawn {
+  background: #fee2e2;
+  color: #991b1b;
+}
+
+.kd-drug-investigational {
+  background: #e5e7eb;
+  color: #374151;
+}
+
+.kd-exp-none {
+  color: #6b7280; /* gray-500 */
+  font-size: 11px;
+  font-style: italic;
+}
+
+.kd-drug-legend {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  font-size: 12px;
+  color: #555;
+}
+
+.kd-legend-text {
+  margin-right: 14px;
+}
+
+.kd-legend-help {
+  width: 100%;
+  font-style: italic;
+  margin-top: 4px;
+  color: #666;
+}
+
+.kd-table-title-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+}
+
+.kd-export-button {
+  padding: 6px 10px;
+  font-size: 12px;
+  border-radius: 6px;
+  border: 1px solid #2366a8;
+  background: #e3f0ff;
+  color: #114477;
+  cursor: pointer;
+}
+
+.kd-export-button:hover {
+  background: #c3ddff;
+}
+

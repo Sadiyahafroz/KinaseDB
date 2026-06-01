@@ -1,0 +1,35 @@
+# Ignore everything at root except Backend/ and Frontend/
+/*
+!Backend/
+!Frontend/
+!.gitignore
+!README.md
+
+# Backend: exclude data, dependencies, old folders
+Backend/node_modules/
+Backend/venv/
+Backend/disease/
+Backend/PDB/
+Backend/KPS/
+Backend/msp/
+Backend/chembl/
+Backend/cosmic/
+Backend/kinase_centric_data/
+Backend/kinase_expression_profiles/
+Backend/*.csv
+Backend/*.zip
+Backend/*.gz
+Backend/1
+
+# Frontend: exclude data, dependencies, build
+Frontend/node_modules/
+Frontend/PDB/
+Frontend/pdb_files/
+Frontend/dist/
+Frontend/kinase_svg_plots/
+Frontend/kinase_centric_plots_svg/
+Frontend/tissue_centric_barcharts_svg/
+Frontend/tissue_centric_heatmaps_svg/
+Frontend/tissue_centric_svg_plots/
+Frontend/*.pdb
+Frontend/*.zip

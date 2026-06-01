@@ -1,0 +1,159 @@
+/* BlastResults.css */
+
+.blast-container {
+  background: linear-gradient(135deg, #e3f0ff 0%, #f8fbff 100%);
+  min-height: 100vh;
+  padding: 0;
+}
+
+.blast-card {
+  background: white;
+  border-radius: 18px;
+  box-shadow: 0 6px 32px 0 rgba(35, 102, 168, 0.10);
+  border: 1px solid #e3eaf1;
+    padding: 48px 28px 36px 28px;
+      /* Make the card fill its parent container (e.g., Bootstrap `.container`).
+        The parent defines the outer content width, the card keeps internal padding. */
+      width: 100%;
+      max-width: none;
+  margin: 48px auto 0 auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  position: relative;
+  overflow: visible;
+}
+
+.blast-title {
+  color: #1565a5;
+  font-weight: 800;
+  letter-spacing: 1px;
+  margin-bottom: 32px;
+  text-align: center;
+  font-size: 32px;
+}
+
+.blast-sequence-label {
+  color: #2366a8;
+  font-weight: 700;
+  margin-bottom: 8px;
+  align-self: flex-start;
+  font-size: 18px;
+}
+
+.blast-sequence {
+  background: #e3f0ff;
+  color: #1a3557;
+  border-radius: 6px;
+  padding: 10px;
+  font-family: monospace;
+  font-size: 14px;
+  margin-bottom: 24px;
+  width: 100%;
+  white-space: pre-wrap;      /* wraps text to next line */
+  word-wrap: break-word;      /* breaks long words if needed */
+  overflow-x: auto;     
+}
+
+.blast-loading {
+  color: #4b4fc4;
+  font-weight: 600;
+  font-size: 18px;
+}
+
+.blast-error {
+  color: red;
+  font-weight: 600;
+}
+
+.blast-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 10px;
+  background: #f7f8fa;
+  border-radius: 6px;
+  box-shadow: 0 2px 8px rgba(76, 81, 191, 0.08);
+}
+
+/* Allow the table to break out of the centered card and expand across the viewport */
+
+.blast-card .table-responsive {
+  /* Keep the table width equal to the card/content area */
+  width: 100%;
+  margin: 20px 0 0 0; /* space below header */
+  overflow-x: auto;
+  box-sizing: border-box;
+}
+
+.blast-table {
+  width: 100%;
+  min-width: 0;
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+@media (max-width: 1400px) {
+  .blast-card {
+    width: 95%;
+  }
+  .blast-card .table-responsive {
+    width: 100%;
+    margin-left: 0;
+    margin-right: 0;
+  }
+}
+
+.blast-thead-row {
+  background: #4c51bf;
+  color: #fff;
+}
+
+.blast-th-left {
+  padding: 12px;
+  min-width: 120px;
+  border-top-left-radius: 18px;
+}
+
+.blast-th-right {
+  padding: 12px;
+  min-width: 120px;
+  border-top-right-radius: 18px;
+}
+
+.blast-row-even {
+  background: #e3e9ff;
+}
+
+.blast-row-odd {
+  background: #eef2fa;
+}
+
+.blast-td {
+  padding: 12px;
+  text-align: center;
+  color: #1a3557;
+  font-weight: 500;
+  font-size: 15px;
+  border: none;
+}
+
+.blast-bold {
+  font-weight: 700;
+  color: #4c51bf;
+}
+
+.blast-link {
+  color: #2366a8;
+  cursor: pointer;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.blast-link:hover {
+  text-decoration: underline;
+}
+
+.blast-no-results {
+  color: #4b4fc4;
+  font-weight: 600;
+}

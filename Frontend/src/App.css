@@ -1,0 +1,6 @@
+.app-content {
+  padding-top: 110px;   /* EXACT navbar height */
+  min-height: 100vh;
+  background: #eef4fb;
+}
+
