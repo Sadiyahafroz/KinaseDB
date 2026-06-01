@@ -1,0 +1,44 @@
+cell_type,gene_name,expression
+Immune (alveolar macrophage),KSR1,0.50406474
+Sebaceous gland cell,KSR1,0.48518094
+Epithelial cell (suprabasal),KSR1,0.38841835
+Epithelial cell (ciliated),KSR1,0.38787103
+Mucous cell,KSR1,0.27006087
+Immune (DC),KSR1,0.2413881
+Immune (NK cell),KSR1,0.19878313
+Immune (T cell),KSR1,0.18953201
+Endothelial cell (vascular),KSR1,0.18057467
+Epithelial cell (Hillock),KSR1,0.17893058
+Epithelial cell (mature keratinocyte),KSR1,0.17621334
+Immune (DC/macrophage),KSR1,0.1753624
+Epithelial cell (squamous),KSR1,0.16910796
+Epithelial cell (basal),KSR1,0.15700562
+Endothelial cell (lymphatic),KSR1,0.14872202
+Immune (mast cell),KSR1,0.14301303
+Myofibroblast,KSR1,0.13912208
+Pericyte/SMC,KSR1,0.12499276
+Fibroblast,KSR1,0.11509986
+Immune (B cell),KSR1,0.104338646
+Neuroendocrine,KSR1,0.10269564
+Schwann cell,KSR1,0.09996238
+Epithelial cell (club),KSR1,0.09991568
+Epithelial cell (alveolar type II),KSR1,0.0943461
+Myocyte (smooth muscle),KSR1,0.07932299
+Epithelial cell (suprabasal keratinocyte),KSR1,0.07740724
+Satellite cell,KSR1,0.077194184
+Epithelial cell (alveolar type I),KSR1,0.07397286
+Adipocyte,KSR1,0.073113024
+Myoepithelial (basal),KSR1,0.058948614
+Myocyte (sk. muscle),KSR1,0.05784947
+Epithelial cell (luminal),KSR1,0.04907595
+Melanocyte,KSR1,0.041035276
+ICCs,KSR1,0.040872455
+Epithelial cell (basal keratinocyte),KSR1,0.035184707
+Myocyte (cardiac),KSR1,0.03517665
+Myocyte (NMJ-rich),KSR1,0.028866356
+"Myocyte (sk. muscle, cytoplasmic)",KSR1,0.018654903
+"Myocyte (cardiac, cytoplasmic)",KSR1,0.017499985
+Sweat gland cell,KSR1,0.0114942975
+Epithelial cell (cornified keratinocyte),KSR1,0.0
+Immune (Langerhans),KSR1,0.0
+Neuronal,KSR1,0.0

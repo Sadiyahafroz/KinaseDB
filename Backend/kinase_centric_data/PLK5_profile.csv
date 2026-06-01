@@ -1,0 +1,60 @@
+tissue,cell_type,gene_name,mean_expression,pct_expressing
+skin,Fibroblast,PLK5,1.1,1.890359168241966
+skin,Immune (lymphocyte),PLK5,1.0,1.3333333333333337
+skeletalmuscle,Immune (myeloid),PLK5,1.0,1.2211668928086838
+skeletalmuscle,Fibroblast,PLK5,1.0144928,1.160834454912517
+skin,Endothelial cell,PLK5,1.0,1.0752688172043012
+esophagusmuscularis,Immune (myeloid),PLK5,1.0,1.0124873439082012
+skeletalmuscle,Immune (lymphocyte),PLK5,1.0,1.0
+esophagusmucosa,Stromal,PLK5,1.0,0.910010111223458
+lung,Fibroblast,PLK5,1.0,0.8807588075880758
+breast,Adipocyte,PLK5,1.0,0.8517887563884157
+lung,Epithelial cell,PLK5,1.015544,0.8016614745586709
+prostate,Fibroblast,PLK5,1.0,0.7880910683012259
+lung,Immune (myeloid),PLK5,1.0425532,0.7706181341203476
+skin,Melanocyte,PLK5,1.0,0.7352941176470588
+esophagusmuscularis,Fibroblast,PLK5,1.0441177,0.6532808146796042
+skeletalmuscle,Adipocyte,PLK5,1.0,0.628930817610063
+heart,Muscle,PLK5,1.0266666,0.621684350132626
+skin,Epithelial cell (keratinocyte),PLK5,1.0,0.6163328197226503
+prostate,Immune (myeloid),PLK5,1.0,0.5836575875486382
+heart,Immune (lymphocyte),PLK5,1.0,0.5730659025787965
+esophagusmuscularis,Adipocyte,PLK5,1.0,0.5714285714285714
+skin,Immune (myeloid),PLK5,1.0,0.5586592178770949
+breast,Immune (myeloid),PLK5,1.0,0.5586592178770949
+heart,Immune (myeloid),PLK5,1.0,0.5469604625722769
+heart,Fibroblast,PLK5,1.0,0.5383869925702595
+skin,Muscle,PLK5,1.0,0.5376344086021506
+heart,Adipocyte,PLK5,1.0,0.5181347150259068
+esophagusmuscularis,Endothelial cell,PLK5,1.0,0.4931629679444071
+esophagusmuscularis,Muscle,PLK5,1.0434783,0.4640527271504472
+skeletalmuscle,Muscle,PLK5,1.019802,0.4474768508262815
+skin,Other,PLK5,1.0,0.4424778761061947
+prostate,Epithelial cell,PLK5,1.0,0.4074025917739349
+prostate,Muscle,PLK5,1.1111112,0.4012483281319661
+lung,Endothelial cell,PLK5,1.0,0.4005826656955572
+esophagusmucosa,Epithelial cell,PLK5,1.0185186,0.391417802261525
+breast,Epithelial cell,PLK5,1.0454545,0.3793757544404207
+breast,Endothelial cell,PLK5,1.0,0.340522133938706
+heart,Glia,PLK5,1.0,0.3355704697986577
+esophagusmucosa,Endothelial cell,PLK5,1.0,0.3206498503634031
+esophagusmucosa,Fibroblast,PLK5,1.1111112,0.3197158081705151
+heart,Endothelial cell,PLK5,1.0,0.3143418467583497
+esophagusmuscularis,Glia,PLK5,1.0,0.3092783505154639
+esophagusmucosa,Immune (myeloid),PLK5,1.0,0.2861230329041487
+prostate,Endothelial cell,PLK5,1.125,0.2830856334041047
+breast,Fibroblast,PLK5,1.0,0.2442002442002442
+skeletalmuscle,Endothelial cell,PLK5,1.0,0.2253944402704733
+skin,Epithelial cell,PLK5,1.0,0.1661129568106312
+lung,Immune (lymphocyte),PLK5,1.0,0.1379310344827586
+esophagusmucosa,Immune (lymphocyte),PLK5,1.0,0.11001100110011
+breast,Muscle,PLK5,0.0,0.0
+esophagusmucosa,Glia,PLK5,0.0,0.0
+esophagusmuscularis,Neuron,PLK5,0.0,0.0
+esophagusmuscularis,Immune (lymphocyte),PLK5,0.0,0.0
+esophagusmucosa,Muscle,PLK5,0.0,0.0
+lung,Muscle,PLK5,0.0,0.0
+prostate,Immune (lymphocyte),PLK5,0.0,0.0
+prostate,Glia,PLK5,0.0,0.0
+skin,Adipocyte,PLK5,0.0,0.0
+skeletalmuscle,Glia,PLK5,0.0,0.0

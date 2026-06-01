@@ -1,0 +1,60 @@
+tissue,cell_type,gene_name,mean_expression,pct_expressing
+heart,Muscle,NEK10,1.8545548,32.485079575596814
+esophagusmuscularis,Neuron,NEK10,1.1666666,24.0
+breast,Epithelial cell,NEK10,3.2775862,20.003448870494918
+esophagusmucosa,Stromal,NEK10,1.3254437,17.087967644084934
+skin,Immune (lymphocyte),NEK10,1.25,16.0
+prostate,Muscle,NEK10,1.2984127,14.043691484618815
+esophagusmucosa,Immune (lymphocyte),NEK10,1.4430895,13.531353135313532
+prostate,Epithelial cell,NEK10,1.37577,10.553460754995015
+esophagusmuscularis,Muscle,NEK10,1.4167284,9.086017889568902
+skeletalmuscle,Muscle,NEK10,1.2040498,8.533073412786319
+lung,Immune (myeloid),NEK10,1.150655,7.50942777504509
+skin,Epithelial cell,NEK10,1.1777778,7.475083056478406
+breast,Immune (myeloid),NEK10,1.6086956,6.424581005586592
+prostate,Fibroblast,NEK10,1.1095891,6.3922942206655
+prostate,Immune (myeloid),NEK10,1.078125,6.22568093385214
+lung,Epithelial cell,NEK10,2.0831099,6.19730010384216
+skin,Immune (myeloid),NEK10,1.0,6.145251396648044
+heart,Fibroblast,NEK10,1.2825279,5.793044040055992
+heart,Adipocyte,NEK10,1.0909091,5.699481865284974
+skin,Other,NEK10,1.2083334,5.3097345132743365
+lung,Muscle,NEK10,1.125,4.9079754601227
+heart,Immune (myeloid),NEK10,1.0803858,4.860134395999375
+prostate,Immune (lymphocyte),NEK10,1.09375,4.69208211143695
+skeletalmuscle,Fibroblast,NEK10,1.0984251,4.27321668909825
+esophagusmucosa,Immune (myeloid),NEK10,1.0862069,4.148783977110158
+prostate,Endothelial cell,NEK10,1.0884956,3.99858457183298
+skeletalmuscle,Endothelial cell,NEK10,1.0377358,3.9819684447783614
+lung,Endothelial cell,NEK10,1.0280374,3.896576839038601
+esophagusmucosa,Muscle,NEK10,1.0,3.792415169660679
+skin,Fibroblast,NEK10,1.15,3.780718336483932
+lung,Fibroblast,NEK10,1.0925926,3.658536585365853
+lung,Immune (lymphocyte),NEK10,1.12,3.4482758620689653
+prostate,Glia,NEK10,1.0,2.985074626865672
+esophagusmuscularis,Immune (myeloid),NEK10,1.045977,2.936213297333784
+breast,Fibroblast,NEK10,3.25,2.93040293040293
+skeletalmuscle,Glia,NEK10,1.0,2.857142857142857
+skeletalmuscle,Immune (myeloid),NEK10,1.1,2.71370420624152
+breast,Endothelial cell,NEK10,1.7391304,2.6106696935300797
+esophagusmucosa,Epithelial cell,NEK10,1.0944444,2.6094520150768337
+skin,Melanocyte,NEK10,1.0,2.5735294117647056
+skin,Endothelial cell,NEK10,1.0,2.541544477028348
+skeletalmuscle,Adipocyte,NEK10,1.0,2.515723270440252
+heart,Immune (lymphocyte),NEK10,1.0588236,2.4355300859598854
+esophagusmucosa,Endothelial cell,NEK10,1.0530974,2.4155622060709705
+esophagusmuscularis,Glia,NEK10,1.0454545,2.268041237113402
+esophagusmucosa,Fibroblast,NEK10,1.0952381,2.238010657193606
+esophagusmuscularis,Endothelial cell,NEK10,1.0306122,2.196816857206904
+heart,Endothelial cell,NEK10,1.0909091,1.8729535036018337
+skin,Epithelial cell (keratinocyte),NEK10,1.0294118,1.7462763225475089
+esophagusmuscularis,Fibroblast,NEK10,1.0306748,1.5659525410702275
+heart,Glia,NEK10,1.25,1.342281879194631
+breast,Muscle,NEK10,2.0,1.3157894736842104
+breast,Adipocyte,NEK10,1.5333333,0.8517887563884157
+esophagusmucosa,Glia,NEK10,0.0,0.0
+esophagusmuscularis,Immune (lymphocyte),NEK10,0.0,0.0
+esophagusmuscularis,Adipocyte,NEK10,0.0,0.0
+skeletalmuscle,Immune (lymphocyte),NEK10,0.0,0.0
+skin,Adipocyte,NEK10,0.0,0.0
+skin,Muscle,NEK10,0.0,0.0

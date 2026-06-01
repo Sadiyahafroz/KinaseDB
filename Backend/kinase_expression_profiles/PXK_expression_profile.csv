@@ -1,0 +1,44 @@
+cell_type,gene_name,expression
+Immune (B cell),PXK,0.46465668
+Neuronal,PXK,0.46433422
+Schwann cell,PXK,0.39217278
+Fibroblast,PXK,0.3394609
+Immune (alveolar macrophage),PXK,0.33458933
+Immune (Langerhans),PXK,0.33408898
+Epithelial cell (mature keratinocyte),PXK,0.332305
+Epithelial cell (alveolar type I),PXK,0.32830486
+Melanocyte,PXK,0.31858554
+Immune (NK cell),PXK,0.28734136
+Immune (DC/macrophage),PXK,0.2873346
+ICCs,PXK,0.28503498
+Adipocyte,PXK,0.2812919
+Epithelial cell (suprabasal keratinocyte),PXK,0.26317462
+Satellite cell,PXK,0.2550914
+Endothelial cell (lymphatic),PXK,0.2492593
+Sweat gland cell,PXK,0.22447781
+Epithelial cell (cornified keratinocyte),PXK,0.21229301
+Epithelial cell (alveolar type II),PXK,0.21189572
+Myocyte (smooth muscle),PXK,0.21125737
+Myocyte (cardiac),PXK,0.20812643
+Myofibroblast,PXK,0.20234714
+Sebaceous gland cell,PXK,0.19216788
+Epithelial cell (suprabasal),PXK,0.18615717
+Immune (T cell),PXK,0.1694874
+Epithelial cell (basal keratinocyte),PXK,0.16655143
+Endothelial cell (vascular),PXK,0.16507551
+Epithelial cell (ciliated),PXK,0.15437096
+Immune (mast cell),PXK,0.14758272
+Pericyte/SMC,PXK,0.1457837
+Myocyte (sk. muscle),PXK,0.14171505
+Mucous cell,PXK,0.13821132
+Epithelial cell (club),PXK,0.13213883
+Epithelial cell (Hillock),PXK,0.12987098
+Epithelial cell (basal),PXK,0.12935549
+Epithelial cell (luminal),PXK,0.1084037
+Myoepithelial (basal),PXK,0.10582157
+"Myocyte (sk. muscle, cytoplasmic)",PXK,0.098808624
+Immune (DC),PXK,0.085318945
+Neuroendocrine,PXK,0.07568185
+"Myocyte (cardiac, cytoplasmic)",PXK,0.06435464
+Myocyte (NMJ-rich),PXK,0.053594995
+Epithelial cell (squamous),PXK,0.049349375

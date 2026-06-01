@@ -1,0 +1,23 @@
+tissue,cell_type,gene_name,mean_expression,pct_expressing
+lung,alveolar cells type 1,RPS6KA1,38.75,100.0
+lung,alveolar cells type 2,RPS6KA1,32.8,100.0
+lung,b-cells,RPS6KA1,33.5,100.0
+lung,ciliated cells,RPS6KA1,16.35,100.0
+lung,club cells,RPS6KA1,16.8,100.0
+lung,endothelial cells,RPS6KA1,18.66,100.0
+lung,fibroblasts,RPS6KA1,6.7,100.0
+lung,granulocytes,RPS6KA1,29.2,100.0
+lung,macrophages,RPS6KA1,88.74285714285715,100.0
+lung,smooth muscle cells,RPS6KA1,2.4,100.0
+lung,t-cells,RPS6KA1,50.2,100.0
+skin,b-cells,RPS6KA1,15.2,100.0
+skin,basal keratinocytes,RPS6KA1,23.1,100.0
+skin,endothelial cells,RPS6KA1,2.8666666666666667,100.0
+skin,fibroblasts,RPS6KA1,0.95,100.0
+skin,granulocytes,RPS6KA1,0.0,0.0
+skin,langerhans cells,RPS6KA1,18.95,100.0
+skin,macrophages,RPS6KA1,15.6,100.0
+skin,melanocytes,RPS6KA1,1.7,100.0
+skin,smooth muscle cells,RPS6KA1,2.3,66.66666666666666
+skin,suprabasal keratinocytes,RPS6KA1,12.3,100.0
+skin,t-cells,RPS6KA1,18.6,100.0

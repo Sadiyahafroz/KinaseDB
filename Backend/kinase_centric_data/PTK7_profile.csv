@@ -1,0 +1,60 @@
+tissue,cell_type,gene_name,mean_expression,pct_expressing
+esophagusmucosa,Stromal,PTK7,1.2151898,15.975733063700709
+esophagusmucosa,Epithelial cell,PTK7,1.2077922,14.51145259495506
+lung,Epithelial cell,PTK7,1.1451613,14.42159916926272
+prostate,Epithelial cell,PTK7,1.1943372,13.47028994929138
+esophagusmucosa,Fibroblast,PTK7,1.1791044,11.900532859680284
+lung,Fibroblast,PTK7,1.0965518,9.823848238482384
+skin,Epithelial cell (keratinocyte),PTK7,1.136612,9.399075500770415
+breast,Epithelial cell,PTK7,1.0836502,9.07052940162097
+prostate,Fibroblast,PTK7,1.1818181,8.669001751313484
+skin,Fibroblast,PTK7,1.1136364,8.31758034026465
+skin,Other,PTK7,1.1351352,8.185840707964601
+skin,Melanocyte,PTK7,1.1666666,6.61764705882353
+skin,Epithelial cell,PTK7,1.2051282,6.4784053156146175
+prostate,Muscle,PTK7,1.1111112,6.4199732501114575
+breast,Muscle,PTK7,1.1111112,5.921052631578947
+lung,Muscle,PTK7,1.0,5.521472392638037
+lung,Immune (myeloid),PTK7,1.0952381,5.509099852434826
+heart,Fibroblast,PTK7,1.0496454,4.554753957144396
+esophagusmuscularis,Adipocyte,PTK7,1.2857143,4.0
+breast,Fibroblast,PTK7,1.09375,3.907203907203907
+skin,Muscle,PTK7,1.2857143,3.763440860215054
+esophagusmuscularis,Glia,PTK7,1.0555556,3.711340206185567
+esophagusmucosa,Endothelial cell,PTK7,1.0833334,3.591278324070116
+lung,Endothelial cell,PTK7,1.0618557,3.5324107793153674
+esophagusmucosa,Muscle,PTK7,1.117647,3.393213572854292
+prostate,Endothelial cell,PTK7,1.0277778,2.547770700636943
+esophagusmucosa,Immune (myeloid),PTK7,1.1428572,2.503576537911302
+breast,Adipocyte,PTK7,1.3809524,2.385008517887564
+skin,Endothelial cell,PTK7,1.0416666,2.346041055718475
+skin,Immune (myeloid),PTK7,1.0,2.23463687150838
+esophagusmuscularis,Fibroblast,PTK7,1.0221239,2.1711980017292727
+esophagusmuscularis,Muscle,PTK7,1.0321543,2.0915999730983925
+heart,Muscle,PTK7,1.0375,1.989389920424403
+breast,Endothelial cell,PTK7,1.117647,1.9296254256526677
+skeletalmuscle,Adipocyte,PTK7,1.0,1.8867924528301887
+skeletalmuscle,Endothelial cell,PTK7,1.0,1.6528925619834711
+esophagusmuscularis,Endothelial cell,PTK7,1.0428572,1.5691548980049317
+heart,Adipocyte,PTK7,1.0,1.5544041450777202
+skeletalmuscle,Fibroblast,PTK7,1.0217391,1.547779273216689
+skeletalmuscle,Immune (myeloid),PTK7,1.0,1.4925373134328357
+prostate,Glia,PTK7,1.0,1.4925373134328357
+heart,Glia,PTK7,1.0,1.342281879194631
+skin,Immune (lymphocyte),PTK7,1.0,1.3333333333333337
+esophagusmuscularis,Immune (lymphocyte),PTK7,1.0,1.32890365448505
+heart,Endothelial cell,PTK7,1.039604,1.3228552717747215
+lung,Immune (lymphocyte),PTK7,1.0,1.2413793103448276
+skeletalmuscle,Muscle,PTK7,1.018868,1.174072925435293
+esophagusmuscularis,Immune (myeloid),PTK7,1.0645162,1.0462369220384746
+skeletalmuscle,Immune (lymphocyte),PTK7,1.0,1.0
+esophagusmucosa,Immune (lymphocyte),PTK7,1.3333334,0.825082508250825
+heart,Immune (myeloid),PTK7,1.0,0.6563525550867323
+prostate,Immune (myeloid),PTK7,1.0,0.5836575875486382
+prostate,Immune (lymphocyte),PTK7,1.3333334,0.4398826979472141
+heart,Immune (lymphocyte),PTK7,1.0,0.4297994269340974
+breast,Immune (myeloid),PTK7,1.0,0.2793296089385474
+esophagusmuscularis,Neuron,PTK7,0.0,0.0
+esophagusmucosa,Glia,PTK7,0.0,0.0
+skin,Adipocyte,PTK7,0.0,0.0
+skeletalmuscle,Glia,PTK7,0.0,0.0

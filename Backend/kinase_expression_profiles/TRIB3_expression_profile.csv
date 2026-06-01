@@ -1,0 +1,44 @@
+cell_type,gene_name,expression
+Myocyte (NMJ-rich),TRIB3,0.33663186
+Epithelial cell (squamous),TRIB3,0.13850728
+Neuroendocrine,TRIB3,0.07627689
+Endothelial cell (lymphatic),TRIB3,0.07539117
+Immune (Langerhans),TRIB3,0.06769382
+Epithelial cell (Hillock),TRIB3,0.06401429
+Epithelial cell (alveolar type II),TRIB3,0.06259578
+Neuronal,TRIB3,0.0611457
+Immune (alveolar macrophage),TRIB3,0.059264902
+Epithelial cell (suprabasal),TRIB3,0.052820086
+Epithelial cell (alveolar type I),TRIB3,0.050922588
+Epithelial cell (luminal),TRIB3,0.048609428
+Immune (NK cell),TRIB3,0.047913525
+Endothelial cell (vascular),TRIB3,0.047643825
+Epithelial cell (club),TRIB3,0.047548644
+Fibroblast,TRIB3,0.04246095
+Melanocyte,TRIB3,0.04021864
+Epithelial cell (basal),TRIB3,0.03969922
+Immune (mast cell),TRIB3,0.039433334
+Myofibroblast,TRIB3,0.03772506
+Pericyte/SMC,TRIB3,0.035928715
+"Myocyte (sk. muscle, cytoplasmic)",TRIB3,0.035104983
+Epithelial cell (ciliated),TRIB3,0.03362296
+Adipocyte,TRIB3,0.032952063
+Sweat gland cell,TRIB3,0.03207079
+Myocyte (smooth muscle),TRIB3,0.030690705
+Schwann cell,TRIB3,0.029769469
+Immune (B cell),TRIB3,0.026875451
+Epithelial cell (mature keratinocyte),TRIB3,0.026622891
+ICCs,TRIB3,0.025674723
+Immune (DC),TRIB3,0.02477834
+Immune (T cell),TRIB3,0.022963587
+Myocyte (cardiac),TRIB3,0.020673111
+Immune (DC/macrophage),TRIB3,0.019728148
+Myoepithelial (basal),TRIB3,0.017741745
+Myocyte (sk. muscle),TRIB3,0.017565567
+Epithelial cell (suprabasal keratinocyte),TRIB3,0.016471667
+Satellite cell,TRIB3,0.016450753
+Epithelial cell (basal keratinocyte),TRIB3,0.015751239
+"Myocyte (cardiac, cytoplasmic)",TRIB3,0.008272338
+Mucous cell,TRIB3,0.0033456518
+Epithelial cell (cornified keratinocyte),TRIB3,0.0
+Sebaceous gland cell,TRIB3,0.0

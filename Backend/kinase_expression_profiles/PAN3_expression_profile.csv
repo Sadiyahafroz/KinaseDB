@@ -1,0 +1,44 @@
+cell_type,gene_name,expression
+Immune (Langerhans),PAN3,1.4785117
+Immune (DC),PAN3,1.2834691
+Immune (B cell),PAN3,1.2390953
+Mucous cell,PAN3,1.1487267
+Immune (DC/macrophage),PAN3,1.1279776
+Immune (alveolar macrophage),PAN3,1.0795828
+Epithelial cell (Hillock),PAN3,1.0666273
+Melanocyte,PAN3,1.0632946
+Immune (T cell),PAN3,1.0526261
+Epithelial cell (suprabasal),PAN3,1.0523859
+Epithelial cell (club),PAN3,1.0482116
+Epithelial cell (basal),PAN3,0.993744
+Epithelial cell (basal keratinocyte),PAN3,0.98727185
+Epithelial cell (ciliated),PAN3,0.9788154
+Neuroendocrine,PAN3,0.9491106
+Epithelial cell (suprabasal keratinocyte),PAN3,0.94160527
+Endothelial cell (lymphatic),PAN3,0.91917324
+Sweat gland cell,PAN3,0.91879535
+Epithelial cell (mature keratinocyte),PAN3,0.9110397
+Epithelial cell (luminal),PAN3,0.9062798
+Immune (NK cell),PAN3,0.8979564
+Myofibroblast,PAN3,0.8921086
+Sebaceous gland cell,PAN3,0.8892269
+Endothelial cell (vascular),PAN3,0.87201124
+Epithelial cell (alveolar type II),PAN3,0.863016
+Epithelial cell (alveolar type I),PAN3,0.8537059
+Myoepithelial (basal),PAN3,0.8279309
+Pericyte/SMC,PAN3,0.82728523
+Satellite cell,PAN3,0.8192161
+Immune (mast cell),PAN3,0.78237
+Fibroblast,PAN3,0.77569145
+Myocyte (cardiac),PAN3,0.7685244
+Adipocyte,PAN3,0.75063485
+Schwann cell,PAN3,0.66047835
+ICCs,PAN3,0.64450115
+Epithelial cell (squamous),PAN3,0.5837807
+Myocyte (smooth muscle),PAN3,0.5594928
+Neuronal,PAN3,0.54653996
+Myocyte (NMJ-rich),PAN3,0.54345316
+Epithelial cell (cornified keratinocyte),PAN3,0.46351653
+Myocyte (sk. muscle),PAN3,0.4456786
+"Myocyte (cardiac, cytoplasmic)",PAN3,0.22075205
+"Myocyte (sk. muscle, cytoplasmic)",PAN3,0.18995348

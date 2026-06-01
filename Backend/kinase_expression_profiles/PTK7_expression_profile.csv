@@ -1,0 +1,44 @@
+cell_type,gene_name,expression
+Epithelial cell (basal),PTK7,0.44746935
+Epithelial cell (alveolar type II),PTK7,0.4350888
+Epithelial cell (club),PTK7,0.41175136
+Epithelial cell (Hillock),PTK7,0.4037306
+Myofibroblast,PTK7,0.38334322
+Neuroendocrine,PTK7,0.37561688
+Epithelial cell (basal keratinocyte),PTK7,0.35223246
+Myoepithelial (basal),PTK7,0.35050192
+Epithelial cell (ciliated),PTK7,0.3429097
+Epithelial cell (alveolar type I),PTK7,0.31956944
+Epithelial cell (luminal),PTK7,0.3073627
+Mucous cell,PTK7,0.29954565
+Epithelial cell (suprabasal),PTK7,0.29075179
+Epithelial cell (suprabasal keratinocyte),PTK7,0.25860456
+Sweat gland cell,PTK7,0.23823547
+Melanocyte,PTK7,0.21726727
+Sebaceous gland cell,PTK7,0.18221945
+Immune (alveolar macrophage),PTK7,0.16844656
+Fibroblast,PTK7,0.14190459
+Schwann cell,PTK7,0.09824433
+Epithelial cell (squamous),PTK7,0.08974464
+Myocyte (smooth muscle),PTK7,0.080475025
+Immune (Langerhans),PTK7,0.07701844
+Endothelial cell (vascular),PTK7,0.07636629
+Epithelial cell (mature keratinocyte),PTK7,0.0760733
+Adipocyte,PTK7,0.073298566
+Pericyte/SMC,PTK7,0.070082605
+Immune (B cell),PTK7,0.06448129
+Endothelial cell (lymphatic),PTK7,0.06345236
+Immune (DC),PTK7,0.05637013
+Myocyte (cardiac),PTK7,0.04846925
+Immune (mast cell),PTK7,0.043241106
+Myocyte (sk. muscle),PTK7,0.038868934
+Epithelial cell (cornified keratinocyte),PTK7,0.038835786
+Satellite cell,PTK7,0.03539818
+Myocyte (NMJ-rich),PTK7,0.033908565
+Immune (DC/macrophage),PTK7,0.032842126
+Immune (T cell),PTK7,0.03219895
+ICCs,PTK7,0.028980646
+"Myocyte (sk. muscle, cytoplasmic)",PTK7,0.012961547
+"Myocyte (cardiac, cytoplasmic)",PTK7,0.008484874
+Immune (NK cell),PTK7,0.008056691
+Neuronal,PTK7,0.0

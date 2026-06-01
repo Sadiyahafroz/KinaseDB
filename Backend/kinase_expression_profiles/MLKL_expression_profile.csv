@@ -1,0 +1,44 @@
+cell_type,gene_name,expression
+Immune (alveolar macrophage),MLKL,0.36077222
+Epithelial cell (suprabasal),MLKL,0.2970086
+Immune (DC/macrophage),MLKL,0.2649734
+Endothelial cell (vascular),MLKL,0.2645905
+Immune (mast cell),MLKL,0.20795417
+Endothelial cell (lymphatic),MLKL,0.20613857
+Immune (NK cell),MLKL,0.2036503
+Immune (T cell),MLKL,0.1789186
+Immune (B cell),MLKL,0.14072166
+Epithelial cell (basal),MLKL,0.13683094
+Myofibroblast,MLKL,0.13197169
+Mucous cell,MLKL,0.12980464
+Epithelial cell (squamous),MLKL,0.1076497
+Epithelial cell (ciliated),MLKL,0.088075206
+Fibroblast,MLKL,0.07290015
+Immune (DC),MLKL,0.0727489
+Myoepithelial (basal),MLKL,0.07114251
+Epithelial cell (alveolar type II),MLKL,0.071022674
+Schwann cell,MLKL,0.06803773
+Epithelial cell (alveolar type I),MLKL,0.06695929
+Myocyte (NMJ-rich),MLKL,0.057408426
+ICCs,MLKL,0.0542499
+Epithelial cell (basal keratinocyte),MLKL,0.0538336
+Epithelial cell (Hillock),MLKL,0.05379317
+Epithelial cell (club),MLKL,0.04951091
+Myocyte (cardiac),MLKL,0.046203617
+Pericyte/SMC,MLKL,0.04590544
+Myocyte (smooth muscle),MLKL,0.04475163
+Adipocyte,MLKL,0.044741627
+Sebaceous gland cell,MLKL,0.041529484
+Epithelial cell (cornified keratinocyte),MLKL,0.03711055
+Epithelial cell (luminal),MLKL,0.028189363
+Satellite cell,MLKL,0.025107788
+Melanocyte,MLKL,0.023223218
+Myocyte (sk. muscle),MLKL,0.022222515
+"Myocyte (sk. muscle, cytoplasmic)",MLKL,0.018783247
+Sweat gland cell,MLKL,0.018261146
+"Myocyte (cardiac, cytoplasmic)",MLKL,0.016428819
+Epithelial cell (suprabasal keratinocyte),MLKL,0.00790259
+Immune (Langerhans),MLKL,0.0
+Epithelial cell (mature keratinocyte),MLKL,0.0
+Neuronal,MLKL,0.0
+Neuroendocrine,MLKL,0.0

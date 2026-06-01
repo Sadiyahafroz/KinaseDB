@@ -1,0 +1,44 @@
+cell_type,gene_name,expression
+Immune (mast cell),WNK3,0.3233844
+Neuroendocrine,WNK3,0.13944393
+Melanocyte,WNK3,0.13730451
+Immune (alveolar macrophage),WNK3,0.12835594
+Satellite cell,WNK3,0.098165125
+ICCs,WNK3,0.095733106
+Epithelial cell (alveolar type II),WNK3,0.09559018
+Epithelial cell (luminal),WNK3,0.093542814
+Myoepithelial (basal),WNK3,0.09062224
+Myocyte (cardiac),WNK3,0.083489396
+Epithelial cell (club),WNK3,0.08166921
+Myofibroblast,WNK3,0.08165865
+Epithelial cell (ciliated),WNK3,0.07767991
+Epithelial cell (Hillock),WNK3,0.07066376
+Immune (Langerhans),WNK3,0.06898766
+Epithelial cell (alveolar type I),WNK3,0.06808859
+Fibroblast,WNK3,0.068032
+Epithelial cell (basal),WNK3,0.065878734
+Myocyte (NMJ-rich),WNK3,0.06499828
+Pericyte/SMC,WNK3,0.06385158
+Sebaceous gland cell,WNK3,0.061187904
+Endothelial cell (vascular),WNK3,0.0590858
+Myocyte (smooth muscle),WNK3,0.05686259
+Adipocyte,WNK3,0.050218333
+Immune (DC),WNK3,0.049496617
+Epithelial cell (basal keratinocyte),WNK3,0.04881843
+Sweat gland cell,WNK3,0.04719998
+Myocyte (sk. muscle),WNK3,0.045295235
+Epithelial cell (suprabasal),WNK3,0.04429005
+Schwann cell,WNK3,0.043758918
+Endothelial cell (lymphatic),WNK3,0.041157134
+Immune (DC/macrophage),WNK3,0.029875772
+Immune (T cell),WNK3,0.026677258
+Epithelial cell (squamous),WNK3,0.023235405
+Mucous cell,WNK3,0.0229492
+Epithelial cell (mature keratinocyte),WNK3,0.021863103
+Epithelial cell (suprabasal keratinocyte),WNK3,0.021587977
+Immune (NK cell),WNK3,0.016039046
+Immune (B cell),WNK3,0.012830469
+"Myocyte (cardiac, cytoplasmic)",WNK3,0.011450448
+"Myocyte (sk. muscle, cytoplasmic)",WNK3,0.0030151426
+Epithelial cell (cornified keratinocyte),WNK3,0.0
+Neuronal,WNK3,0.0

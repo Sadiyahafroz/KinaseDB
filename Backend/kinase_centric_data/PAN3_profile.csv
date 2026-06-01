@@ -1,0 +1,60 @@
+tissue,cell_type,gene_name,mean_expression,pct_expressing
+skin,Immune (myeloid),PAN3,1.5111111,50.27932960893855
+esophagusmucosa,Immune (myeloid),PAN3,1.6696165,48.497854077253216
+lung,Immune (myeloid),PAN3,1.614653,46.54861452697163
+prostate,Immune (myeloid),PAN3,1.58658,44.94163424124514
+heart,Immune (myeloid),PAN3,1.4714484,44.88201281450227
+heart,Adipocyte,PAN3,1.4938271,41.968911917098445
+esophagusmuscularis,Adipocyte,PAN3,1.5774648,40.57142857142857
+esophagusmucosa,Epithelial cell,PAN3,1.6785842,40.34502754421572
+skeletalmuscle,Immune (myeloid),PAN3,1.4478115,40.298507462686565
+esophagusmucosa,Immune (lymphocyte),PAN3,1.4662999,39.98899889988999
+esophagusmucosa,Stromal,PAN3,1.7627552,39.635995955510616
+prostate,Epithelial cell,PAN3,1.5465103,39.18432800242708
+skin,Melanocyte,PAN3,1.4245284,38.97058823529412
+skeletalmuscle,Adipocyte,PAN3,1.409836,38.36477987421384
+skin,Endothelial cell,PAN3,1.4540817,38.31867057673509
+breast,Epithelial cell,PAN3,1.4536741,37.78237627177099
+skin,Immune (lymphocyte),PAN3,1.3214285,37.333333333333336
+esophagusmucosa,Endothelial cell,PAN3,1.4869868,36.96023941855493
+breast,Immune (myeloid),PAN3,1.4198474,36.59217877094972
+prostate,Endothelial cell,PAN3,1.4497561,36.27034677990092
+skeletalmuscle,Immune (lymphocyte),PAN3,1.1944444,36.0
+skin,Epithelial cell (keratinocyte),PAN3,1.4695653,35.43913713405239
+skin,Muscle,PAN3,1.3692307,34.946236559139784
+prostate,Immune (lymphocyte),PAN3,1.2983193,34.89736070381232
+lung,Epithelial cell,PAN3,1.38323,34.824506749740394
+breast,Muscle,PAN3,1.4615384,34.21052631578947
+esophagusmuscularis,Immune (myeloid),PAN3,1.3994024,33.88457644279447
+heart,Fibroblast,PAN3,1.3947871,33.87530957252073
+heart,Muscle,PAN3,1.5054321,33.570954907161806
+lung,Immune (lymphocyte),PAN3,1.3347458,32.55172413793103
+esophagusmucosa,Muscle,PAN3,1.4382716,32.33532934131736
+skin,Epithelial cell,PAN3,1.5181347,32.05980066445183
+esophagusmuscularis,Endothelial cell,PAN3,1.3732753,30.867518493611296
+skin,Fibroblast,PAN3,1.264151,30.056710775047257
+heart,Endothelial cell,PAN3,1.324147,29.941060903732808
+esophagusmuscularis,Immune (lymphocyte),PAN3,1.2666667,29.900332225913623
+lung,Fibroblast,PAN3,1.2671233,29.67479674796748
+skeletalmuscle,Fibroblast,PAN3,1.2844926,29.508748317631223
+lung,Muscle,PAN3,1.25,29.4478527607362
+breast,Endothelial cell,PAN3,1.3590734,29.398410896708288
+prostate,Muscle,PAN3,1.4946401,29.11279536335265
+skeletalmuscle,Endothelial cell,PAN3,1.4186046,29.07588279489106
+heart,Immune (lymphocyte),PAN3,1.3216081,28.510028653295127
+esophagusmucosa,Fibroblast,PAN3,1.3148148,26.856127886323268
+breast,Adipocyte,PAN3,1.2807776,26.29187961385576
+prostate,Fibroblast,PAN3,1.4161074,26.09457092819615
+skeletalmuscle,Glia,PAN3,1.0,25.71428571428571
+prostate,Glia,PAN3,1.4705882,25.37313432835821
+lung,Endothelial cell,PAN3,1.2370371,24.58120903131828
+esophagusmuscularis,Neuron,PAN3,2.3333333,24.0
+skin,Adipocyte,PAN3,1.3571428,22.58064516129032
+esophagusmuscularis,Glia,PAN3,1.2744186,22.164948453608247
+esophagusmuscularis,Fibroblast,PAN3,1.2132851,21.260447689499472
+skin,Other,PAN3,1.2258065,20.57522123893805
+heart,Glia,PAN3,1.3666667,20.13422818791946
+esophagusmucosa,Glia,PAN3,1.6923077,20.0
+esophagusmuscularis,Muscle,PAN3,1.2544217,19.772681417714708
+breast,Fibroblast,PAN3,1.2666667,18.315018315018317
+skeletalmuscle,Muscle,PAN3,1.186236,14.678126799875946

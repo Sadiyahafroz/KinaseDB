@@ -1,0 +1,60 @@
+tissue,cell_type,gene_name,mean_expression,pct_expressing
+skin,Adipocyte,TSSK6,1,1.612903226
+skin,Immune (lymphocyte),TSSK6,1,1.333333333
+esophagusmuscularis,Adipocyte,TSSK6,1,1.142857143
+skeletalmuscle,Immune (lymphocyte),TSSK6,1,1
+skin,Other,TSSK6,1,0.884955752
+esophagusmucosa,Muscle,TSSK6,1,0.598802395
+skin,Endothelial cell,TSSK6,1,0.586510264
+skin,Immune (myeloid),TSSK6,1,0.558659218
+lung,Immune (myeloid),TSSK6,1.03125,0.524676176
+skin,Epithelial cell (keratinocyte),TSSK6,1,0.513610683
+skeletalmuscle,Muscle,TSSK6,1,0.429754995
+esophagusmucosa,Immune (myeloid),TSSK6,1,0.429184549
+esophagusmuscularis,Immune (myeloid),TSSK6,1,0.371245359
+breast,Epithelial cell,TSSK6,1,0.362131402
+esophagusmucosa,Epithelial cell,TSSK6,1,0.355175413
+heart,Glia,TSSK6,1,0.33557047
+esophagusmucosa,Stromal,TSSK6,1,0.303336704
+heart,Fibroblast,TSSK6,1,0.301496716
+prostate,Epithelial cell,TSSK6,1,0.273046418
+skeletalmuscle,Immune (myeloid),TSSK6,1,0.271370421
+skeletalmuscle,Fibroblast,TSSK6,1,0.269179004
+esophagusmuscularis,Fibroblast,TSSK6,1,0.268997983
+lung,Epithelial cell,TSSK6,1,0.257528557
+prostate,Muscle,TSSK6,1.2,0.222915738
+heart,Immune (myeloid),TSSK6,1,0.218784185
+prostate,Endothelial cell,TSSK6,1,0.212314225
+esophagusmuscularis,Glia,TSSK6,1,0.206185567
+heart,Muscle,TSSK6,1.0416666,0.198938992
+lung,Endothelial cell,TSSK6,1,0.18208303
+skin,Epithelial cell,TSSK6,1,0.166112957
+skeletalmuscle,Endothelial cell,TSSK6,1,0.15026296
+heart,Immune (lymphocyte),TSSK6,1,0.143266476
+esophagusmucosa,Fibroblast,TSSK6,1,0.142095915
+lung,Fibroblast,TSSK6,1,0.135501355
+esophagusmuscularis,Muscle,TSSK6,1.05,0.134508037
+heart,Endothelial cell,TSSK6,1,0.130975769
+breast,Fibroblast,TSSK6,1,0.122100122
+breast,Adipocyte,TSSK6,1,0.113571834
+breast,Endothelial cell,TSSK6,1,0.113507378
+prostate,Immune (myeloid),TSSK6,1,0.097276265
+prostate,Fibroblast,TSSK6,1,0.087565674
+esophagusmuscularis,Endothelial cell,TSSK6,1.3333334,0.067249496
+esophagusmucosa,Endothelial cell,TSSK6,1,0.06412997
+esophagusmucosa,Immune (lymphocyte),TSSK6,1,0.055005501
+heart,Adipocyte,TSSK6,0,0
+esophagusmuscularis,Neuron,TSSK6,0,0
+esophagusmucosa,Glia,TSSK6,0,0
+breast,Muscle,TSSK6,0,0
+breast,Immune (myeloid),TSSK6,0,0
+esophagusmuscularis,Immune (lymphocyte),TSSK6,0,0
+lung,Immune (lymphocyte),TSSK6,0,0
+skeletalmuscle,Adipocyte,TSSK6,0,0
+prostate,Immune (lymphocyte),TSSK6,0,0
+prostate,Glia,TSSK6,0,0
+lung,Muscle,TSSK6,0,0
+skeletalmuscle,Glia,TSSK6,0,0
+skin,Fibroblast,TSSK6,0,0
+skin,Melanocyte,TSSK6,0,0
+skin,Muscle,TSSK6,0,0

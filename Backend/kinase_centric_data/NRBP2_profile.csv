@@ -1,0 +1,60 @@
+tissue,cell_type,gene_name,mean_expression,pct_expressing
+esophagusmucosa,Glia,NRBP2,1.0,13.846153846153848
+esophagusmuscularis,Adipocyte,NRBP2,1.2173913,13.142857142857142
+esophagusmucosa,Stromal,NRBP2,1.1532258,12.537917087967642
+esophagusmuscularis,Neuron,NRBP2,1.3333334,12.0
+esophagusmuscularis,Glia,NRBP2,1.074074,11.134020618556702
+skin,Melanocyte,NRBP2,1.1333333,11.029411764705882
+breast,Adipocyte,NRBP2,1.081081,8.404315729699034
+skin,Muscle,NRBP2,1.1333333,8.064516129032258
+heart,Glia,NRBP2,1.0,8.053691275167784
+esophagusmuscularis,Muscle,NRBP2,1.079058,7.996502791041765
+esophagusmucosa,Muscle,NRBP2,1.0,7.984031936127744
+skin,Epithelial cell (keratinocyte),NRBP2,1.0718955,7.858243451463791
+heart,Adipocyte,NRBP2,1.0666667,7.772020725388601
+skeletalmuscle,Adipocyte,NRBP2,1.1666666,7.547169811320755
+esophagusmucosa,Epithelial cell,NRBP2,1.0963731,6.994781095969846
+lung,Muscle,NRBP2,1.0,6.748466257668712
+skin,Immune (lymphocyte),NRBP2,1.0,6.666666666666667
+lung,Epithelial cell,NRBP2,1.0502121,5.87331256490135
+prostate,Muscle,NRBP2,1.023622,5.662059741417744
+breast,Epithelial cell,NRBP2,1.0689656,5.500948439386101
+skin,Other,NRBP2,1.0833334,5.3097345132743365
+breast,Fibroblast,NRBP2,1.0,5.25030525030525
+heart,Muscle,NRBP2,1.0476191,4.699933687002653
+esophagusmucosa,Fibroblast,NRBP2,1.0625,4.547069271758437
+prostate,Glia,NRBP2,1.3333334,4.477611940298507
+prostate,Epithelial cell,NRBP2,1.0400802,4.325401985004118
+esophagusmucosa,Endothelial cell,NRBP2,1.0572916,4.104318084651561
+breast,Endothelial cell,NRBP2,1.0967742,3.5187287173666286
+lung,Fibroblast,NRBP2,1.04,3.387533875338753
+prostate,Fibroblast,NRBP2,1.0526316,3.327495621716287
+esophagusmuscularis,Fibroblast,NRBP2,1.0409356,3.2856182150062447
+heart,Fibroblast,NRBP2,1.0338346,2.8642188004737807
+skeletalmuscle,Glia,NRBP2,1.0,2.857142857142857
+skin,Fibroblast,NRBP2,1.0,2.835538752362949
+skin,Epithelial cell,NRBP2,1.0,2.823920265780731
+esophagusmucosa,Immune (myeloid),NRBP2,1.0,2.6466380543633763
+lung,Endothelial cell,NRBP2,1.0151515,2.4034959941733427
+esophagusmuscularis,Endothelial cell,NRBP2,1.0288461,2.33131584846447
+skeletalmuscle,Fibroblast,NRBP2,1.007353,2.2880215343203227
+skin,Immune (myeloid),NRBP2,1.0,2.23463687150838
+esophagusmucosa,Immune (lymphocyte),NRBP2,1.025,2.2002200220022003
+heart,Endothelial cell,NRBP2,1.0182927,2.1480026195153896
+breast,Muscle,NRBP2,1.0,1.973684210526316
+prostate,Endothelial cell,NRBP2,1.0,1.910828025477707
+skin,Adipocyte,NRBP2,3.0,1.6129032258064515
+skin,Endothelial cell,NRBP2,1.0,1.466275659824047
+esophagusmuscularis,Immune (myeloid),NRBP2,1.0487804,1.383732703341208
+esophagusmuscularis,Immune (lymphocyte),NRBP2,1.0,1.32890365448505
+lung,Immune (myeloid),NRBP2,1.0384616,1.278898180029513
+heart,Immune (myeloid),NRBP2,1.0,1.1408032505078918
+skeletalmuscle,Immune (myeloid),NRBP2,1.0,1.0854816824966078
+skeletalmuscle,Immune (lymphocyte),NRBP2,1.0,1.0
+prostate,Immune (lymphocyte),NRBP2,1.0,0.8797653958944283
+prostate,Immune (myeloid),NRBP2,1.0,0.8754863813229572
+breast,Immune (myeloid),NRBP2,1.0,0.8379888268156425
+lung,Immune (lymphocyte),NRBP2,1.0,0.8275862068965517
+skeletalmuscle,Endothelial cell,NRBP2,1.1111112,0.67618332081142
+heart,Immune (lymphocyte),NRBP2,1.0,0.5730659025787965
+skeletalmuscle,Muscle,NRBP2,1.01,0.4430463869567144

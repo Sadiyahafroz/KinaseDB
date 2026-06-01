@@ -1,0 +1,60 @@
+tissue,cell_type,gene_name,mean_expression,pct_expressing
+lung,Immune (myeloid),NLK,1.3956044,31.33300541
+heart,Immune (myeloid),NLK,1.4203283,29.52023754
+heart,Muscle,NLK,1.5364953,29.18600796
+skeletalmuscle,Glia,NLK,1.3333334,25.71428571
+breast,Endothelial cell,NLK,1.4932735,25.31214529
+heart,Endothelial cell,NLK,1.297593,23.94237066
+esophagusmuscularis,Immune (myeloid),NLK,1.2410715,22.6797165
+prostate,Immune (myeloid),NLK,1.2746781,22.66536965
+esophagusmucosa,Immune (myeloid),NLK,1.2468355,22.6037196
+heart,Adipocyte,NLK,1.4047619,21.76165803
+prostate,Endothelial cell,NLK,1.2659054,21.69143666
+skeletalmuscle,Immune (myeloid),NLK,1.2258065,21.0312076
+skin,Melanocyte,NLK,1.1111112,19.85294118
+lung,Epithelial cell,NLK,1.2314698,19.61370717
+prostate,Glia,NLK,1.1538461,19.40298507
+esophagusmucosa,Endothelial cell,NLK,1.2392776,18.93971783
+breast,Immune (myeloid),NLK,1.3283582,18.7150838
+esophagusmucosa,Stromal,NLK,1.2651933,18.30131446
+prostate,Epithelial cell,NLK,1.2538517,18.28544186
+esophagusmuscularis,Endothelial cell,NLK,1.2625995,16.9020399
+prostate,Muscle,NLK,1.3095238,16.85242978
+esophagusmuscularis,Adipocyte,NLK,1.137931,16.57142857
+lung,Endothelial cell,NLK,1.211236,16.20538966
+skeletalmuscle,Endothelial cell,NLK,1.2159624,16.00300526
+skin,Endothelial cell,NLK,1.2013422,14.56500489
+esophagusmucosa,Muscle,NLK,1.1408451,14.17165669
+lung,Muscle,NLK,1.1304348,14.11042945
+skin,Immune (myeloid),NLK,1.36,13.96648045
+prostate,Fibroblast,NLK,1.1132076,13.92294221
+skin,Immune (lymphocyte),NLK,1.1,13.33333333
+breast,Epithelial cell,NLK,1.1879107,13.12295223
+esophagusmucosa,Epithelial cell,NLK,1.2277777,13.04726008
+lung,Fibroblast,NLK,1.1780105,12.9403794
+heart,Immune (lymphocyte),NLK,1.1704545,12.60744986
+breast,Adipocyte,NLK,1.1004566,12.43611584
+esophagusmuscularis,Neuron,NLK,1.6666666,12
+breast,Muscle,NLK,1.0588236,11.18421053
+heart,Glia,NLK,1.1818181,11.0738255
+heart,Fibroblast,NLK,1.1513672,11.02616561
+skeletalmuscle,Adipocyte,NLK,1.1764706,10.6918239
+lung,Immune (lymphocyte),NLK,1.1948051,10.62068966
+esophagusmuscularis,Glia,NLK,1.1875,9.896907216
+skin,Epithelial cell,NLK,1.1694915,9.800664452
+esophagusmuscularis,Muscle,NLK,1.1461908,9.798910485
+esophagusmucosa,Immune (lymphocyte),NLK,1.1428572,9.240924092
+prostate,Immune (lymphocyte),NLK,1.1935484,9.090909091
+esophagusmucosa,Fibroblast,NLK,1.1428572,8.952042629
+skin,Muscle,NLK,1.2,8.064516129
+esophagusmuscularis,Immune (lymphocyte),NLK,1.0833334,7.973421927
+esophagusmucosa,Glia,NLK,1.2,7.692307692
+breast,Fibroblast,NLK,1.1612903,7.57020757
+esophagusmuscularis,Fibroblast,NLK,1.102981,7.090018253
+skeletalmuscle,Muscle,NLK,1.144845,7.004563378
+skeletalmuscle,Immune (lymphocyte),NLK,1.1428572,7
+skin,Fibroblast,NLK,1.1081082,6.994328922
+skeletalmuscle,Fibroblast,NLK,1.1058824,5.720053836
+skin,Epithelial cell (keratinocyte),NLK,1.1279069,4.417051875
+skin,Adipocyte,NLK,1.5,3.225806452
+skin,Other,NLK,1.1428572,3.097345133

@@ -1,0 +1,60 @@
+tissue,cell_type,gene_name,mean_expression,pct_expressing
+lung,Immune (myeloid),MLKL,1.1631644,13.2644695851779
+esophagusmuscularis,Immune (myeloid),MLKL,1.0962733,10.867364157948026
+esophagusmucosa,Endothelial cell,MLKL,1.1190476,10.773834972210343
+prostate,Endothelial cell,MLKL,1.2046205,10.721868365180468
+esophagusmuscularis,Endothelial cell,MLKL,1.2511014,10.177090338489128
+esophagusmucosa,Immune (myeloid),MLKL,1.0634921,9.012875536480689
+skeletalmuscle,Immune (myeloid),MLKL,1.046875,8.683853459972863
+esophagusmucosa,Epithelial cell,MLKL,1.1179202,7.806610611771528
+prostate,Immune (myeloid),MLKL,1.1578947,7.392996108949417
+skeletalmuscle,Immune (lymphocyte),MLKL,1.0,7.000000000000001
+heart,Immune (myeloid),MLKL,1.0649039,6.501015783716206
+breast,Immune (myeloid),MLKL,1.0434783,6.424581005586592
+esophagusmuscularis,Immune (lymphocyte),MLKL,1.0,6.312292358803987
+esophagusmucosa,Stromal,MLKL,1.0833334,6.066734074823053
+heart,Endothelial cell,MLKL,1.095672,5.749836280288147
+esophagusmuscularis,Adipocyte,MLKL,1.1,5.714285714285714
+heart,Adipocyte,MLKL,1.0,5.699481865284974
+skeletalmuscle,Endothelial cell,MLKL,1.0675676,5.559729526671676
+lung,Endothelial cell,MLKL,1.0612245,5.3532410779315365
+esophagusmucosa,Immune (lymphocyte),MLKL,1.0206186,5.335533553355336
+breast,Endothelial cell,MLKL,1.0909091,4.994324631101021
+lung,Muscle,MLKL,1.0,4.9079754601227
+heart,Immune (lymphocyte),MLKL,1.0,4.584527220630372
+skin,Endothelial cell,MLKL,1.0434783,4.496578690127078
+lung,Immune (lymphocyte),MLKL,1.0967742,4.275862068965517
+skin,Immune (myeloid),MLKL,1.0,3.35195530726257
+prostate,Immune (lymphocyte),MLKL,1.0,3.0791788856304985
+prostate,Glia,MLKL,1.0,2.985074626865672
+prostate,Fibroblast,MLKL,1.0,2.8896672504378285
+esophagusmuscularis,Fibroblast,MLKL,1.0647482,2.670765683543088
+breast,Muscle,MLKL,1.0,2.631578947368421
+esophagusmucosa,Fibroblast,MLKL,1.0273973,2.5932504440497337
+esophagusmuscularis,Glia,MLKL,1.04,2.5773195876288657
+lung,Fibroblast,MLKL,1.054054,2.5067750677506777
+lung,Epithelial cell,MLKL,1.0486578,2.4755970924195223
+heart,Fibroblast,MLKL,1.0374331,2.0135673522127706
+prostate,Muscle,MLKL,1.0,1.8279090503789568
+heart,Muscle,MLKL,1.0430622,1.732427055702918
+esophagusmuscularis,Muscle,MLKL,1.0666667,1.5132154146210235
+skeletalmuscle,Fibroblast,MLKL,1.0114943,1.463660834454913
+prostate,Epithelial cell,MLKL,1.0577507,1.4259090712087723
+skin,Immune (lymphocyte),MLKL,1.0,1.3333333333333337
+breast,Epithelial cell,MLKL,1.0649351,1.3278151405414726
+skeletalmuscle,Adipocyte,MLKL,1.0,1.257861635220126
+esophagusmucosa,Muscle,MLKL,1.0,1.1976047904191618
+skin,Epithelial cell,MLKL,1.0,1.162790697674419
+skin,Epithelial cell (keratinocyte),MLKL,1.0952381,1.078582434514638
+breast,Adipocyte,MLKL,1.0,1.0221465076660987
+heart,Glia,MLKL,1.0,1.006711409395973
+breast,Fibroblast,MLKL,1.375,0.9768009768009768
+skin,Melanocyte,MLKL,1.0,0.7352941176470588
+skeletalmuscle,Muscle,MLKL,1.00625,0.708874219130743
+skin,Other,MLKL,1.0,0.4424778761061947
+skin,Fibroblast,MLKL,1.0,0.3780718336483932
+esophagusmucosa,Glia,MLKL,0.0,0.0
+esophagusmuscularis,Neuron,MLKL,0.0,0.0
+skeletalmuscle,Glia,MLKL,0.0,0.0
+skin,Adipocyte,MLKL,0.0,0.0
+skin,Muscle,MLKL,0.0,0.0

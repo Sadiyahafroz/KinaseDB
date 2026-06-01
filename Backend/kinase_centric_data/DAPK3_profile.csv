@@ -1,0 +1,60 @@
+tissue,cell_type,gene_name,mean_expression,pct_expressing
+heart,Muscle,DAPK3,1.3747835,23.930702917771885
+prostate,Muscle,DAPK3,1.2682927,18.279090503789565
+esophagusmuscularis,Muscle,DAPK3,1.1632221,12.690833277288318
+esophagusmucosa,Stromal,DAPK3,1.1391305,11.627906976744184
+skin,Other,DAPK3,1.117647,11.283185840707963
+lung,Muscle,DAPK3,1.0,9.202453987730062
+breast,Muscle,DAPK3,1.3846154,8.552631578947368
+skeletalmuscle,Endothelial cell,DAPK3,1.0818182,8.264462809917356
+skin,Muscle,DAPK3,1.1333333,8.064516129032258
+skin,Adipocyte,DAPK3,1.0,8.064516129032258
+skeletalmuscle,Adipocyte,DAPK3,1.0,6.289308176100629
+esophagusmucosa,Epithelial cell,DAPK3,1.1420324,6.277181791823717
+esophagusmucosa,Endothelial cell,DAPK3,1.0466926,5.493800769559641
+prostate,Fibroblast,DAPK3,1.0967742,5.42907180385289
+prostate,Epithelial cell,DAPK3,1.1167066,5.421921726693538
+skeletalmuscle,Muscle,DAPK3,1.0664479,5.400735457002348
+esophagusmucosa,Muscle,DAPK3,1.037037,5.389221556886228
+lung,Fibroblast,DAPK3,1.113924,5.35230352303523
+skin,Endothelial cell,DAPK3,1.0925926,5.278592375366569
+lung,Endothelial cell,DAPK3,1.0431654,5.06190823015295
+esophagusmuscularis,Endothelial cell,DAPK3,1.1232877,4.909213180901143
+skin,Epithelial cell (keratinocyte),DAPK3,1.0989012,4.673857216230098
+esophagusmucosa,Glia,DAPK3,1.3333334,4.615384615384616
+esophagusmuscularis,Adipocyte,DAPK3,1.25,4.571428571428571
+prostate,Glia,DAPK3,1.0,4.477611940298507
+prostate,Endothelial cell,DAPK3,1.0655738,4.3170559094125975
+breast,Epithelial cell,DAPK3,1.402439,4.242110708742887
+skin,Epithelial cell,DAPK3,1.04,4.152823920265781
+heart,Fibroblast,DAPK3,1.037037,4.070205663831162
+esophagusmuscularis,Neuron,DAPK3,1.0,4.0
+heart,Endothelial cell,DAPK3,1.0360656,3.994760969220694
+breast,Endothelial cell,DAPK3,1.0571429,3.9727582292849033
+skin,Melanocyte,DAPK3,1.2,3.6764705882352944
+skin,Fibroblast,DAPK3,1.0,3.5916824196597354
+esophagusmuscularis,Glia,DAPK3,1.0294118,3.5051546391752577
+lung,Epithelial cell,DAPK3,1.0503778,3.2980269989615785
+heart,Adipocyte,DAPK3,1.0,3.1088082901554404
+esophagusmucosa,Fibroblast,DAPK3,1.0361446,2.9484902309058616
+heart,Glia,DAPK3,1.0,2.684563758389262
+skin,Immune (lymphocyte),DAPK3,1.0,2.666666666666667
+breast,Adipocyte,DAPK3,1.0,2.441794434980125
+breast,Fibroblast,DAPK3,1.0,1.953601953601953
+esophagusmuscularis,Fibroblast,DAPK3,1.005,1.9214141608223647
+lung,Immune (myeloid),DAPK3,1.049505,1.656009181833087
+esophagusmucosa,Immune (myeloid),DAPK3,1.0,1.502145922746781
+heart,Immune (lymphocyte),DAPK3,1.0,1.4326647564469914
+esophagusmucosa,Immune (lymphocyte),DAPK3,1.0,1.4301430143014302
+heart,Immune (myeloid),DAPK3,1.0444444,1.4064697609001406
+breast,Immune (myeloid),DAPK3,1.2,1.3966480446927374
+prostate,Immune (myeloid),DAPK3,1.0,1.264591439688716
+skeletalmuscle,Fibroblast,DAPK3,1.0149254,1.1271870794078065
+skin,Immune (myeloid),DAPK3,1.0,1.11731843575419
+esophagusmuscularis,Immune (myeloid),DAPK3,1.032258,1.0462369220384746
+prostate,Immune (lymphocyte),DAPK3,1.1666666,0.8797653958944283
+lung,Immune (lymphocyte),DAPK3,1.0,0.6896551724137931
+skeletalmuscle,Immune (myeloid),DAPK3,1.0,0.6784260515603799
+esophagusmuscularis,Immune (lymphocyte),DAPK3,1.0,0.6644518272425249
+skeletalmuscle,Glia,DAPK3,0.0,0.0
+skeletalmuscle,Immune (lymphocyte),DAPK3,0.0,0.0

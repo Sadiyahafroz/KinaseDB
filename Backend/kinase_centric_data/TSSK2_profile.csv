@@ -1,0 +1,60 @@
+tissue,cell_type,gene_name,mean_expression,pct_expressing
+prostate,Fibroblast,CAMK1G,1,0.875656743
+lung,Muscle,CAMK1G,1,0.613496933
+prostate,Muscle,CAMK1G,1,0.312082033
+lung,Fibroblast,CAMK1G,1,0.203252033
+skin,Epithelial cell,CAMK1G,1,0.166112957
+lung,Immune (myeloid),CAMK1G,1,0.098376783
+skeletalmuscle,Muscle,CAMK1G,1,0.07974835
+esophagusmucosa,Immune (myeloid),CAMK1G,1,0.071530758
+lung,Epithelial cell,CAMK1G,1,0.062305296
+esophagusmuscularis,Fibroblast,CAMK1G,1,0.038428283
+lung,Endothelial cell,CAMK1G,1,0.036416606
+esophagusmucosa,Epithelial cell,CAMK1G,1,0.036242389
+esophagusmuscularis,Immune (myeloid),CAMK1G,1,0.033749578
+skeletalmuscle,Fibroblast,CAMK1G,1,0.016823688
+heart,Endothelial cell,CAMK1G,1,0.013097577
+prostate,Epithelial cell,CAMK1G,1,0.01300221
+heart,Fibroblast,CAMK1G,1,0.01076774
+esophagusmuscularis,Muscle,CAMK1G,1,0.006725402
+breast,Immune (myeloid),CAMK1G,0,0
+esophagusmucosa,Immune (lymphocyte),CAMK1G,0,0
+esophagusmucosa,Glia,CAMK1G,0,0
+esophagusmucosa,Fibroblast,CAMK1G,0,0
+esophagusmucosa,Endothelial cell,CAMK1G,0,0
+breast,Epithelial cell,CAMK1G,0,0
+breast,Fibroblast,CAMK1G,0,0
+breast,Endothelial cell,CAMK1G,0,0
+breast,Adipocyte,CAMK1G,0,0
+heart,Immune (lymphocyte),CAMK1G,0,0
+heart,Glia,CAMK1G,0,0
+esophagusmuscularis,Neuron,CAMK1G,0,0
+heart,Adipocyte,CAMK1G,0,0
+esophagusmuscularis,Adipocyte,CAMK1G,0,0
+esophagusmuscularis,Endothelial cell,CAMK1G,0,0
+esophagusmuscularis,Glia,CAMK1G,0,0
+esophagusmuscularis,Immune (lymphocyte),CAMK1G,0,0
+esophagusmucosa,Muscle,CAMK1G,0,0
+esophagusmucosa,Stromal,CAMK1G,0,0
+breast,Muscle,CAMK1G,0,0
+lung,Immune (lymphocyte),CAMK1G,0,0
+prostate,Glia,CAMK1G,0,0
+heart,Immune (myeloid),CAMK1G,0,0
+heart,Muscle,CAMK1G,0,0
+prostate,Endothelial cell,CAMK1G,0,0
+skeletalmuscle,Adipocyte,CAMK1G,0,0
+prostate,Immune (myeloid),CAMK1G,0,0
+prostate,Immune (lymphocyte),CAMK1G,0,0
+skeletalmuscle,Glia,CAMK1G,0,0
+skeletalmuscle,Immune (lymphocyte),CAMK1G,0,0
+skeletalmuscle,Immune (myeloid),CAMK1G,0,0
+skin,Adipocyte,CAMK1G,0,0
+skeletalmuscle,Endothelial cell,CAMK1G,0,0
+skin,Endothelial cell,CAMK1G,0,0
+skin,Epithelial cell (keratinocyte),CAMK1G,0,0
+skin,Fibroblast,CAMK1G,0,0
+skin,Immune (lymphocyte),CAMK1G,0,0
+skin,Immune (myeloid),CAMK1G,0,0
+skin,Melanocyte,CAMK1G,0,0
+skin,Muscle,CAMK1G,0,0
+skin,Other,CAMK1G,0,0

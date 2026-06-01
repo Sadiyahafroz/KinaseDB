@@ -1,0 +1,44 @@
+cell_type,gene_name,expression
+Epithelial cell (club),SCYL3,0.19752838
+Epithelial cell (Hillock),SCYL3,0.18946038
+Mucous cell,SCYL3,0.14595655
+Epithelial cell (luminal),SCYL3,0.14563803
+Epithelial cell (suprabasal),SCYL3,0.14510202
+Immune (Langerhans),SCYL3,0.13848227
+Adipocyte,SCYL3,0.1383982
+Myocyte (cardiac),SCYL3,0.13396466
+ICCs,SCYL3,0.13386247
+Epithelial cell (basal),SCYL3,0.12651606
+Epithelial cell (cornified keratinocyte),SCYL3,0.1257092
+Epithelial cell (ciliated),SCYL3,0.11768558
+Myofibroblast,SCYL3,0.117389925
+Myoepithelial (basal),SCYL3,0.11553585
+Neuronal,SCYL3,0.11515814
+Epithelial cell (suprabasal keratinocyte),SCYL3,0.11076015
+Sweat gland cell,SCYL3,0.10782016
+Epithelial cell (mature keratinocyte),SCYL3,0.10194699
+Immune (DC/macrophage),SCYL3,0.101300396
+Immune (DC),SCYL3,0.10129334
+Immune (mast cell),SCYL3,0.100984044
+Epithelial cell (alveolar type II),SCYL3,0.09320863
+Immune (T cell),SCYL3,0.09072705
+Epithelial cell (basal keratinocyte),SCYL3,0.08639947
+Epithelial cell (alveolar type I),SCYL3,0.0856804
+Pericyte/SMC,SCYL3,0.08513219
+Schwann cell,SCYL3,0.08507934
+Immune (NK cell),SCYL3,0.08486887
+Fibroblast,SCYL3,0.08192612
+Myocyte (smooth muscle),SCYL3,0.08153919
+Neuroendocrine,SCYL3,0.08017328
+Endothelial cell (lymphatic),SCYL3,0.07960946
+Immune (alveolar macrophage),SCYL3,0.07418231
+Endothelial cell (vascular),SCYL3,0.0712756
+Immune (B cell),SCYL3,0.066928595
+Satellite cell,SCYL3,0.065883
+Epithelial cell (squamous),SCYL3,0.063613474
+Myocyte (sk. muscle),SCYL3,0.054077134
+Myocyte (NMJ-rich),SCYL3,0.048408877
+Melanocyte,SCYL3,0.04358305
+"Myocyte (sk. muscle, cytoplasmic)",SCYL3,0.041624397
+Sebaceous gland cell,SCYL3,0.03814805
+"Myocyte (cardiac, cytoplasmic)",SCYL3,0.031230545

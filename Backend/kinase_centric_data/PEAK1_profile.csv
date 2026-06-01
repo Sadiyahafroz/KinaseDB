@@ -1,0 +1,60 @@
+tissue,cell_type,gene_name,mean_expression,pct_expressing
+lung,Fibroblast,PEAK1,2.1244018,56.63956639566396
+heart,Muscle,PEAK1,2.4264061,49.22082228116711
+heart,Endothelial cell,PEAK1,1.6975461,47.5049115913556
+lung,Epithelial cell,PEAK1,1.7258339,39.10280373831776
+prostate,Fibroblast,PEAK1,1.5697675,37.65323992994746
+skin,Endothelial cell,PEAK1,1.4756757,36.168132942326494
+esophagusmucosa,Stromal,PEAK1,1.6742209,35.69261880687563
+esophagusmucosa,Endothelial cell,PEAK1,1.5333333,34.63018383924754
+breast,Endothelial cell,PEAK1,1.4414716,33.93870601589104
+esophagusmuscularis,Immune (myeloid),PEAK1,1.4245473,33.54708066149173
+esophagusmuscularis,Adipocyte,PEAK1,1.3448275,33.14285714285714
+heart,Immune (myeloid),PEAK1,1.4545896,32.176902641037664
+skin,Fibroblast,PEAK1,1.3647059,32.136105860113425
+esophagusmuscularis,Endothelial cell,PEAK1,1.5063202,31.921093925128897
+heart,Fibroblast,PEAK1,1.529453,30.7095940562076
+breast,Immune (myeloid),PEAK1,1.5185186,30.16759776536313
+lung,Muscle,PEAK1,1.5208334,29.4478527607362
+skin,Adipocyte,PEAK1,1.5555556,29.03225806451613
+esophagusmucosa,Muscle,PEAK1,1.7586207,28.942115768463072
+skeletalmuscle,Immune (myeloid),PEAK1,1.3349056,28.76526458616011
+breast,Fibroblast,PEAK1,1.5106384,28.69352869352869
+esophagusmucosa,Fibroblast,PEAK1,1.537772,27.744227353463582
+prostate,Endothelial cell,PEAK1,1.3976982,27.67162066525124
+skeletalmuscle,Endothelial cell,PEAK1,1.4196185,27.573253193087904
+lung,Endothelial cell,PEAK1,1.3562586,26.474872541879098
+heart,Adipocyte,PEAK1,1.4897959,25.38860103626943
+prostate,Muscle,PEAK1,1.4794276,24.921979491752115
+skeletalmuscle,Fibroblast,PEAK1,1.3154969,24.209286675639294
+skeletalmuscle,Adipocyte,PEAK1,1.2368422,23.89937106918239
+breast,Muscle,PEAK1,1.2777778,23.684210526315788
+prostate,Immune (myeloid),PEAK1,1.4309623,23.249027237354085
+prostate,Glia,PEAK1,1.2,22.388059701492537
+skin,Immune (myeloid),PEAK1,1.425,22.3463687150838
+esophagusmucosa,Immune (myeloid),PEAK1,1.4536424,21.602288984263232
+esophagusmuscularis,Muscle,PEAK1,1.3160919,21.063958571524648
+lung,Immune (myeloid),PEAK1,1.3272728,20.741105099196588
+breast,Adipocyte,PEAK1,1.1839763,19.136854060193077
+skeletalmuscle,Muscle,PEAK1,1.2177835,17.19019981392052
+skeletalmuscle,Glia,PEAK1,1.1666666,17.142857142857142
+skin,Melanocyte,PEAK1,1.4782609,16.911764705882355
+esophagusmuscularis,Fibroblast,PEAK1,1.241298,16.283985012969545
+skin,Muscle,PEAK1,1.2758621,15.591397849462366
+breast,Epithelial cell,PEAK1,1.226978,13.295395757889292
+esophagusmucosa,Epithelial cell,PEAK1,1.2871342,13.126993331400405
+heart,Glia,PEAK1,1.1794872,13.087248322147651
+esophagusmuscularis,Glia,PEAK1,1.2966101,12.164948453608249
+skin,Epithelial cell (keratinocyte),PEAK1,1.15,11.299435028248588
+esophagusmucosa,Glia,PEAK1,1.0,10.76923076923077
+skin,Other,PEAK1,1.0416666,10.619469026548671
+heart,Immune (lymphocyte),PEAK1,1.1492537,9.598853868194842
+prostate,Epithelial cell,PEAK1,1.1990846,9.46994322368136
+esophagusmuscularis,Immune (lymphocyte),PEAK1,1.2222222,8.970099667774086
+lung,Immune (lymphocyte),PEAK1,1.2741935,8.551724137931034
+skin,Immune (lymphocyte),PEAK1,1.0,8.0
+esophagusmuscularis,Neuron,PEAK1,1.5,8.0
+skeletalmuscle,Immune (lymphocyte),PEAK1,1.125,8.0
+prostate,Immune (lymphocyte),PEAK1,1.1489362,6.89149560117302
+esophagusmucosa,Immune (lymphocyte),PEAK1,1.1160715,6.16061606160616
+skin,Epithelial cell,PEAK1,1.1944444,5.980066445182724

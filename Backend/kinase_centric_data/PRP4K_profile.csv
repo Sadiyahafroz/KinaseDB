@@ -1,0 +1,60 @@
+tissue,cell_type,gene_name,mean_expression,pct_expressing
+skin,Epithelial cell,PRPF4B,1.1565218,19.102990033222596
+skin,Epithelial cell (keratinocyte),PRPF4B,1.1700288,17.822290703646637
+esophagusmucosa,Stromal,PRPF4B,1.2407408,16.380182002022245
+esophagusmucosa,Epithelial cell,PRPF4B,1.1763352,15.743693824296898
+prostate,Glia,PRPF4B,1.3,14.925373134328357
+prostate,Epithelial cell,PRPF4B,1.1709536,13.817015559311749
+esophagusmuscularis,Adipocyte,PRPF4B,1.0833334,13.714285714285715
+lung,Immune (myeloid),PRPF4B,1.1476997,13.543203803902278
+skin,Immune (lymphocyte),PRPF4B,1.0,13.333333333333334
+breast,Adipocyte,PRPF4B,1.117904,13.003975014196476
+prostate,Immune (myeloid),PRPF4B,1.078125,12.45136186770428
+heart,Muscle,PRPF4B,1.150838,11.870026525198938
+prostate,Muscle,PRPF4B,1.1335878,11.680784663397237
+skin,Other,PRPF4B,1.2115384,11.50442477876106
+skeletalmuscle,Adipocyte,PRPF4B,1.0555556,11.320754716981131
+skin,Fibroblast,PRPF4B,1.0677966,11.153119092627598
+prostate,Endothelial cell,PRPF4B,1.0825397,11.146496815286625
+esophagusmucosa,Immune (myeloid),PRPF4B,1.0980393,10.944206008583691
+skin,Endothelial cell,PRPF4B,1.081081,10.850439882697946
+esophagusmucosa,Immune (lymphocyte),PRPF4B,1.0918367,10.78107810781078
+skin,Melanocyte,PRPF4B,1.137931,10.661764705882351
+prostate,Fibroblast,PRPF4B,1.0833334,10.507880910683012
+esophagusmucosa,Endothelial cell,PRPF4B,1.0919037,9.76913210773835
+skin,Adipocyte,PRPF4B,1.0,9.67741935483871
+skin,Muscle,PRPF4B,1.1111112,9.67741935483871
+skin,Immune (myeloid),PRPF4B,1.117647,9.497206703910614
+lung,Epithelial cell,PRPF4B,1.0876493,9.38317757009346
+breast,Epithelial cell,PRPF4B,1.1051661,9.346439041214005
+breast,Muscle,PRPF4B,1.0714285,9.210526315789473
+esophagusmucosa,Fibroblast,PRPF4B,1.0714285,8.952042628774423
+breast,Immune (myeloid),PRPF4B,1.0645162,8.659217877094973
+prostate,Immune (lymphocyte),PRPF4B,1.0338984,8.651026392961878
+esophagusmucosa,Muscle,PRPF4B,1.1395348,8.582834331337326
+skeletalmuscle,Glia,PRPF4B,1.0,8.571428571428571
+skeletalmuscle,Muscle,PRPF4B,1.0773715,8.3602853218732
+esophagusmuscularis,Immune (lymphocyte),PRPF4B,1.04,8.305647840531561
+esophagusmuscularis,Muscle,PRPF4B,1.0878091,7.888896361557602
+heart,Adipocyte,PRPF4B,1.0666667,7.772020725388601
+breast,Endothelial cell,PRPF4B,1.117647,7.71850170261067
+lung,Immune (lymphocyte),PRPF4B,1.0727273,7.586206896551724
+breast,Fibroblast,PRPF4B,1.1,7.326007326007327
+heart,Immune (myeloid),PRPF4B,1.0682819,7.09485857165182
+esophagusmuscularis,Endothelial cell,PRPF4B,1.104918,6.837032055592916
+esophagusmuscularis,Immune (myeloid),PRPF4B,1.0445545,6.817414782315222
+heart,Fibroblast,PRPF4B,1.0671031,6.579089049208571
+lung,Fibroblast,PRPF4B,1.0957447,6.368563685636857
+esophagusmuscularis,Fibroblast,PRPF4B,1.0411586,6.302238447497357
+esophagusmucosa,Glia,PRPF4B,1.25,6.153846153846154
+lung,Muscle,PRPF4B,1.0,6.134969325153374
+heart,Endothelial cell,PRPF4B,1.0792952,5.946299934512115
+lung,Endothelial cell,PRPF4B,1.0496894,5.863073561544064
+skeletalmuscle,Fibroblast,PRPF4B,1.030303,5.551816958277255
+esophagusmuscularis,Glia,PRPF4B,1.0625,4.948453608247423
+heart,Glia,PRPF4B,1.0,4.697986577181208
+skeletalmuscle,Immune (myeloid),PRPF4B,1.0294118,4.613297150610583
+heart,Immune (lymphocyte),PRPF4B,1.032258,4.441260744985674
+skeletalmuscle,Immune (lymphocyte),PRPF4B,1.25,4.0
+skeletalmuscle,Endothelial cell,PRPF4B,1.1153846,3.9068369646882046
+esophagusmuscularis,Neuron,PRPF4B,0.0,0.0

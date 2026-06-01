@@ -1,0 +1,230 @@
+tissue,cell_type,gene_name,mean_expression,pct_expressing
+adipose tissue,adipocytes,RPS6KB1,26.1,100.0
+adipose tissue,b-cells,RPS6KB1,60.1,100.0
+adipose tissue,dendritic cells,RPS6KB1,54.4,100.0
+adipose tissue,fibroblasts,RPS6KB1,24.750000000000004,100.0
+adipose tissue,macrophages,RPS6KB1,36.46666666666667,100.0
+adipose tissue,monocytes,RPS6KB1,35.3,100.0
+adipose tissue,nk-cells,RPS6KB1,45.45,100.0
+adipose tissue,schwann cells,RPS6KB1,44.5,100.0
+adipose tissue,smooth muscle cells,RPS6KB1,28.1,100.0
+adipose tissue,t-cells,RPS6KB1,57.800000000000004,100.0
+bone marrow,b-cells,RPS6KB1,19.9,100.0
+bone marrow,erythroid cells,RPS6KB1,23.9,100.0
+bone marrow,macrophages,RPS6KB1,13.2,100.0
+bone marrow,plasma cells,RPS6KB1,30.2,100.0
+bone marrow,t-cells,RPS6KB1,19.9,100.0
+brain,astrocytes,RPS6KB1,27.6,100.0
+brain,excitatory neurons,RPS6KB1,45.18461538461538,100.0
+brain,inhibitory neurons,RPS6KB1,41.785714285714285,100.0
+brain,microglial cells,RPS6KB1,26.8,100.0
+brain,oligodendrocyte precursor cells,RPS6KB1,24.1,100.0
+brain,oligodendrocytes,RPS6KB1,51.45,100.0
+breast,adipocytes,RPS6KB1,17.875,100.0
+breast,breast glandular cells,RPS6KB1,23.785714285714285,100.0
+breast,breast myoepithelial cells,RPS6KB1,16.4,100.0
+breast,endothelial cells,RPS6KB1,16.7,100.0
+breast,fibroblasts,RPS6KB1,16.46666666666667,100.0
+breast,macrophages,RPS6KB1,20.8,100.0
+breast,smooth muscle cells,RPS6KB1,14.4,100.0
+breast,t-cells,RPS6KB1,27.224999999999998,80.0
+bronchus,basal respiratory cells,RPS6KB1,12.44,100.0
+bronchus,ciliated cells,RPS6KB1,15.433333333333332,100.0
+bronchus,club cells,RPS6KB1,17.660000000000004,100.0
+bronchus,ionocytes,RPS6KB1,12.9,100.0
+bronchus,smooth muscle cells,RPS6KB1,108.0,100.0
+colon,distal enterocytes,RPS6KB1,8.9,100.0
+colon,enteroendocrine cells,RPS6KB1,13.3,100.0
+colon,intestinal goblet cells,RPS6KB1,12.8,100.0
+colon,paneth cells,RPS6KB1,3.6,100.0
+colon,t-cells,RPS6KB1,21.4,100.0
+colon,undifferentiated cells,RPS6KB1,17.5,100.0
+endometrium,ciliated cells,RPS6KB1,22.1,100.0
+endometrium,endometrial stromal cells,RPS6KB1,30.174999999999997,100.0
+endometrium,endothelial cells,RPS6KB1,32.6,100.0
+endometrium,glandular and luminal cells,RPS6KB1,29.35454545454545,100.0
+endometrium,macrophages,RPS6KB1,22.8,100.0
+endometrium,smooth muscle cells,RPS6KB1,25.8,100.0
+endometrium,t-cells,RPS6KB1,37.1,100.0
+esophagus,b-cells,RPS6KB1,35.4,100.0
+esophagus,basal squamous epithelial cells,RPS6KB1,31.7,100.0
+esophagus,endothelial cells,RPS6KB1,14.35,100.0
+esophagus,fibroblasts,RPS6KB1,21.433333333333334,100.0
+esophagus,macrophages,RPS6KB1,23.1,100.0
+esophagus,plasma cells,RPS6KB1,26.0,100.0
+esophagus,schwann cells,RPS6KB1,12.0,100.0
+esophagus,smooth muscle cells,RPS6KB1,13.2,100.0
+esophagus,squamous epithelial cells,RPS6KB1,32.800000000000004,100.0
+esophagus,t-cells,RPS6KB1,24.3,100.0
+eye,bipolar cells,RPS6KB1,15.0,100.0
+eye,cone photoreceptor cells,RPS6KB1,20.4,100.0
+eye,horizontal cells,RPS6KB1,12.6,100.0
+eye,muller glia cells,RPS6KB1,12.625,100.0
+eye,rod photoreceptor cells,RPS6KB1,18.033333333333335,100.0
+fallopian tube,ciliated cells,RPS6KB1,17.0,100.0
+fallopian tube,endothelial cells,RPS6KB1,31.5,100.0
+fallopian tube,fibroblasts,RPS6KB1,27.916666666666668,100.0
+fallopian tube,granulocytes,RPS6KB1,27.5,100.0
+fallopian tube,lymphatic endothelial cells,RPS6KB1,25.7,100.0
+fallopian tube,macrophages,RPS6KB1,25.2,100.0
+fallopian tube,neutrophils,RPS6KB1,19.9,100.0
+fallopian tube,plasma cells,RPS6KB1,28.0,100.0
+fallopian tube,secretory cells,RPS6KB1,18.299999999999997,100.0
+fallopian tube,smooth muscle cells,RPS6KB1,21.433333333333334,100.0
+fallopian tube,t-cells,RPS6KB1,40.025000000000006,100.0
+heart muscle,cardiomyocytes,RPS6KB1,27.520000000000003,100.0
+heart muscle,endothelial cells,RPS6KB1,29.5,100.0
+heart muscle,fibroblasts,RPS6KB1,46.8,100.0
+heart muscle,smooth muscle cells,RPS6KB1,30.7,100.0
+kidney,b-cells,RPS6KB1,26.0,100.0
+kidney,collecting duct cells,RPS6KB1,3.9,100.0
+kidney,distal tubular cells,RPS6KB1,0.0,0.0
+kidney,macrophages,RPS6KB1,22.1,100.0
+kidney,proximal tubular cells,RPS6KB1,8.4375,100.0
+kidney,t-cells,RPS6KB1,16.0,100.0
+liver,b-cells,RPS6KB1,4.8,100.0
+liver,cholangiocytes,RPS6KB1,15.3,100.0
+liver,endothelial cells,RPS6KB1,10.1,100.0
+liver,erythroid cells,RPS6KB1,0.0,0.0
+liver,fibroblasts,RPS6KB1,14.2,100.0
+liver,hepatocytes,RPS6KB1,14.060000000000002,100.0
+liver,kupffer cells,RPS6KB1,15.075,100.0
+liver,plasma cells,RPS6KB1,19.5,100.0
+liver,smooth muscle cells,RPS6KB1,13.2,100.0
+liver,t-cells,RPS6KB1,13.725,100.0
+lung,alveolar cells type 1,RPS6KB1,22.15,100.0
+lung,alveolar cells type 2,RPS6KB1,19.25,100.0
+lung,b-cells,RPS6KB1,17.4,100.0
+lung,ciliated cells,RPS6KB1,18.3,100.0
+lung,club cells,RPS6KB1,19.8,100.0
+lung,endothelial cells,RPS6KB1,26.82,100.0
+lung,fibroblasts,RPS6KB1,14.9,100.0
+lung,granulocytes,RPS6KB1,15.6,100.0
+lung,macrophages,RPS6KB1,16.88571428571429,100.0
+lung,smooth muscle cells,RPS6KB1,20.0,100.0
+lung,t-cells,RPS6KB1,24.8,100.0
+lymph node,b-cells,RPS6KB1,41.53333333333333,100.0
+lymph node,mixed cell types,RPS6KB1,25.8,100.0
+lymph node,t-cells,RPS6KB1,37.56666666666667,100.0
+ovary,endothelial cells,RPS6KB1,13.1,100.0
+ovary,granulosa cells,RPS6KB1,14.8,100.0
+ovary,lymphatic endothelial cells,RPS6KB1,10.9,100.0
+ovary,mixed immune cells,RPS6KB1,27.6,100.0
+ovary,oocytes,RPS6KB1,4.4,100.0
+ovary,ovarian stromal cells,RPS6KB1,14.588888888888887,100.0
+ovary,smooth muscle cells,RPS6KB1,17.333333333333332,100.0
+pancreas,ductal cells,RPS6KB1,12.879999999999999,100.0
+pancreas,endothelial cells,RPS6KB1,31.0,100.0
+pancreas,exocrine glandular cells,RPS6KB1,14.440000000000001,100.0
+pancreas,fibroblasts,RPS6KB1,16.6,100.0
+pancreas,macrophages,RPS6KB1,8.2,100.0
+pancreas,mixed cell types,RPS6KB1,13.45,66.66666666666666
+pancreas,mixed immune cells,RPS6KB1,16.1,100.0
+pancreas,pancreatic endocrine cells,RPS6KB1,6.8,100.0
+pbmc,b-cells,RPS6KB1,20.0,100.0
+pbmc,dendritic cells,RPS6KB1,21.6,100.0
+pbmc,macrophages,RPS6KB1,21.6,100.0
+pbmc,monocytes,RPS6KB1,17.7,100.0
+pbmc,nk-cells,RPS6KB1,17.5,100.0
+pbmc,platelets,RPS6KB1,0.0,0.0
+pbmc,t-cells,RPS6KB1,20.68,100.0
+placenta,cytotrophoblasts,RPS6KB1,22.7,100.0
+placenta,endothelial cells,RPS6KB1,14.8,100.0
+placenta,extravillous trophoblasts,RPS6KB1,17.26666666666667,100.0
+placenta,fibroblasts,RPS6KB1,14.4,100.0
+placenta,hofbauer cells,RPS6KB1,12.933333333333332,100.0
+placenta,mixed immune cells,RPS6KB1,12.85,100.0
+placenta,smooth muscle cells,RPS6KB1,13.65,100.0
+placenta,syncytiotrophoblasts,RPS6KB1,28.2,100.0
+placenta,t-cells,RPS6KB1,13.7,100.0
+prostate,basal prostatic cells,RPS6KB1,19.950000000000003,100.0
+prostate,club cells,RPS6KB1,17.4,100.0
+prostate,endothelial cells,RPS6KB1,23.35,100.0
+prostate,fibroblasts,RPS6KB1,21.8,100.0
+prostate,macrophages,RPS6KB1,22.2,100.0
+prostate,mixed cell types,RPS6KB1,18.333333333333332,100.0
+prostate,prostatic glandular cells,RPS6KB1,24.15,100.0
+prostate,smooth muscle cells,RPS6KB1,17.6,100.0
+prostate,t-cells,RPS6KB1,23.4,100.0
+rectum,distal enterocytes,RPS6KB1,8.4,100.0
+rectum,enteroendocrine cells,RPS6KB1,20.1,100.0
+rectum,intestinal goblet cells,RPS6KB1,16.775000000000002,100.0
+rectum,mixed immune cells,RPS6KB1,15.1,100.0
+rectum,paneth cells,RPS6KB1,13.4,100.0
+rectum,undifferentiated cells,RPS6KB1,17.950000000000003,100.0
+salivary gland,b-cells,RPS6KB1,38.2,100.0
+salivary gland,endothelial cells,RPS6KB1,27.7,100.0
+salivary gland,fibroblasts,RPS6KB1,29.2,100.0
+salivary gland,macrophages,RPS6KB1,27.45,100.0
+salivary gland,mixed immune cells,RPS6KB1,30.3,100.0
+salivary gland,mucus glandular cells,RPS6KB1,28.799999999999997,100.0
+salivary gland,plasma cells,RPS6KB1,29.1,100.0
+salivary gland,salivary duct cells,RPS6KB1,25.5,100.0
+salivary gland,serous glandular cells,RPS6KB1,24.685714285714287,100.0
+salivary gland,smooth muscle cells,RPS6KB1,26.5,100.0
+salivary gland,t-cells,RPS6KB1,37.15,100.0
+skeletal muscle,endothelial cells,RPS6KB1,24.766666666666666,100.0
+skeletal muscle,fibroblasts,RPS6KB1,26.900000000000002,100.0
+skeletal muscle,macrophages,RPS6KB1,21.65,100.0
+skeletal muscle,mixed cell types,RPS6KB1,33.6,100.0
+skeletal muscle,skeletal myocytes,RPS6KB1,35.1,100.0
+skeletal muscle,smooth muscle cells,RPS6KB1,20.75,100.0
+skeletal muscle,t-cells,RPS6KB1,25.7,100.0
+skin,b-cells,RPS6KB1,23.7,100.0
+skin,basal keratinocytes,RPS6KB1,31.2,100.0
+skin,endothelial cells,RPS6KB1,22.0,100.0
+skin,fibroblasts,RPS6KB1,21.85,100.0
+skin,granulocytes,RPS6KB1,4.8,100.0
+skin,langerhans cells,RPS6KB1,17.450000000000003,100.0
+skin,macrophages,RPS6KB1,30.1,100.0
+skin,melanocytes,RPS6KB1,10.3,100.0
+skin,smooth muscle cells,RPS6KB1,32.300000000000004,100.0
+skin,suprabasal keratinocytes,RPS6KB1,33.7,100.0
+skin,t-cells,RPS6KB1,22.4,100.0
+small intestine,enteroendocrine cells,RPS6KB1,13.7,100.0
+small intestine,intestinal goblet cells,RPS6KB1,17.2,100.0
+small intestine,mixed immune cells,RPS6KB1,0.0,0.0
+small intestine,paneth cells,RPS6KB1,13.8,100.0
+small intestine,proximal enterocytes,RPS6KB1,6.16,100.0
+small intestine,undifferentiated cells,RPS6KB1,14.300000000000002,100.0
+spleen,b-cells,RPS6KB1,27.1,100.0
+spleen,macrophages,RPS6KB1,23.1,100.0
+spleen,plasma cells,RPS6KB1,26.7,100.0
+spleen,t-cells,RPS6KB1,25.7,100.0
+stomach,b-cells,RPS6KB1,38.4,100.0
+stomach,fibroblasts,RPS6KB1,14.4,100.0
+stomach,gastric mucus-secreting cells,RPS6KB1,25.4,100.0
+stomach,macrophages,RPS6KB1,12.9,100.0
+stomach,plasma cells,RPS6KB1,32.7,100.0
+stomach,t-cells,RPS6KB1,34.125,100.0
+testis,early spermatids,RPS6KB1,5.233333333333333,100.0
+testis,endothelial cells,RPS6KB1,20.1,100.0
+testis,late spermatids,RPS6KB1,3.1399999999999997,71.42857142857143
+testis,leydig cells,RPS6KB1,15.9,100.0
+testis,macrophages,RPS6KB1,15.5,100.0
+testis,peritubular cells,RPS6KB1,17.1,100.0
+testis,sertoli cells,RPS6KB1,13.6,100.0
+testis,spermatocytes,RPS6KB1,9.1,100.0
+testis,spermatogonia,RPS6KB1,11.95,100.0
+thymus,b-cells,RPS6KB1,29.6,100.0
+thymus,endothelial cells,RPS6KB1,20.4,100.0
+thymus,fibroblasts,RPS6KB1,17.900000000000002,100.0
+thymus,macrophages,RPS6KB1,19.2,100.0
+thymus,mesothelial cells,RPS6KB1,14.1,100.0
+thymus,plasma cells,RPS6KB1,30.166666666666668,100.0
+thymus,smooth muscle cells,RPS6KB1,18.766666666666666,100.0
+thymus,t-cells,RPS6KB1,32.975,100.0
+tongue,basal keratinocytes,RPS6KB1,30.359999999999996,100.0
+tongue,endothelial cells,RPS6KB1,23.9,100.0
+tongue,granulocytes,RPS6KB1,24.3,100.0
+tongue,macrophages,RPS6KB1,30.0,100.0
+tongue,serous glandular cells,RPS6KB1,4.4,100.0
+tongue,smooth muscle cells,RPS6KB1,29.0,100.0
+tongue,suprabasal keratinocytes,RPS6KB1,23.333333333333332,100.0
+tongue,t-cells,RPS6KB1,48.5,100.0
+vascular,endothelial cells,RPS6KB1,28.0,100.0
+vascular,fibroblasts,RPS6KB1,23.516666666666666,100.0
+vascular,macrophages,RPS6KB1,20.950000000000003,100.0
+vascular,schwann cells,RPS6KB1,16.2,100.0
+vascular,smooth muscle cells,RPS6KB1,24.799999999999997,100.0
+vascular,t-cells,RPS6KB1,38.6,100.0

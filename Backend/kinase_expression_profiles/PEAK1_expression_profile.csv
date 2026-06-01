@@ -1,0 +1,44 @@
+cell_type,gene_name,expression
+Epithelial cell (alveolar type I),PEAK1,1.4840715
+Myocyte (cardiac),PEAK1,1.2424618
+Endothelial cell (lymphatic),PEAK1,1.1182957
+Endothelial cell (vascular),PEAK1,0.9711067
+Epithelial cell (ciliated),PEAK1,0.9071025
+Immune (DC/macrophage),PEAK1,0.88894594
+Myofibroblast,PEAK1,0.827458
+Immune (DC),PEAK1,0.7952529
+Fibroblast,PEAK1,0.75305015
+Epithelial cell (alveolar type II),PEAK1,0.71982265
+Mucous cell,PEAK1,0.705025
+Pericyte/SMC,PEAK1,0.6858286
+ICCs,PEAK1,0.6831661
+Satellite cell,PEAK1,0.6079608
+Myocyte (smooth muscle),PEAK1,0.5892983
+Adipocyte,PEAK1,0.5702819
+Immune (B cell),PEAK1,0.55575186
+Myocyte (NMJ-rich),PEAK1,0.54177845
+Melanocyte,PEAK1,0.53565514
+Myocyte (sk. muscle),PEAK1,0.5297458
+Epithelial cell (club),PEAK1,0.50873727
+Immune (NK cell),PEAK1,0.5049734
+Immune (alveolar macrophage),PEAK1,0.49143443
+"Myocyte (cardiac, cytoplasmic)",PEAK1,0.45992383
+Epithelial cell (mature keratinocyte),PEAK1,0.45844004
+Schwann cell,PEAK1,0.408595
+Epithelial cell (suprabasal),PEAK1,0.4077213
+Epithelial cell (Hillock),PEAK1,0.38920894
+Myoepithelial (basal),PEAK1,0.38223365
+Epithelial cell (basal keratinocyte),PEAK1,0.35951164
+Immune (mast cell),PEAK1,0.35655984
+Epithelial cell (basal),PEAK1,0.3479276
+Epithelial cell (cornified keratinocyte),PEAK1,0.33326226
+Epithelial cell (suprabasal keratinocyte),PEAK1,0.32225153
+Immune (Langerhans),PEAK1,0.29751173
+Neuroendocrine,PEAK1,0.26236486
+"Myocyte (sk. muscle, cytoplasmic)",PEAK1,0.24294308
+Epithelial cell (luminal),PEAK1,0.22372217
+Immune (T cell),PEAK1,0.21823077
+Epithelial cell (squamous),PEAK1,0.18002659
+Neuronal,PEAK1,0.17993338
+Sebaceous gland cell,PEAK1,0.17446446
+Sweat gland cell,PEAK1,0.12059211

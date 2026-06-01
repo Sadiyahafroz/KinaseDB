@@ -1,0 +1,40 @@
+tissue,cell_type,gene_name,mean_expression,pct_expressing
+breast,adipocytes,PRAG1,34.4,100.0
+breast,breast glandular cells,PRAG1,13.12857142857143,100.0
+breast,breast myoepithelial cells,PRAG1,8.6,100.0
+breast,endothelial cells,PRAG1,3.5,100.0
+breast,fibroblasts,PRAG1,1.7666666666666666,100.0
+breast,macrophages,PRAG1,9.6,100.0
+breast,smooth muscle cells,PRAG1,1.4,100.0
+breast,t-cells,PRAG1,10.24,100.0
+lung,alveolar cells type 1,PRAG1,21.45,100.0
+lung,alveolar cells type 2,PRAG1,5.366666666666667,75.0
+lung,b-cells,PRAG1,22.8,100.0
+lung,ciliated cells,PRAG1,4.0,50.0
+lung,club cells,PRAG1,9.0,100.0
+lung,endothelial cells,PRAG1,1.7600000000000002,100.0
+lung,fibroblasts,PRAG1,2.6,100.0
+lung,granulocytes,PRAG1,18.2,100.0
+lung,macrophages,PRAG1,14.728571428571428,100.0
+lung,smooth muscle cells,PRAG1,5.9,100.0
+lung,t-cells,PRAG1,7.5,100.0
+prostate,basal prostatic cells,PRAG1,2.35,100.0
+prostate,club cells,PRAG1,6.3,100.0
+prostate,endothelial cells,PRAG1,4.0,100.0
+prostate,fibroblasts,PRAG1,0.7,100.0
+prostate,macrophages,PRAG1,16.9,100.0
+prostate,mixed cell types,PRAG1,3.4333333333333336,100.0
+prostate,prostatic glandular cells,PRAG1,1.4,50.0
+prostate,smooth muscle cells,PRAG1,1.8,100.0
+prostate,t-cells,PRAG1,7.899999999999999,100.0
+skin,b-cells,PRAG1,1.7,100.0
+skin,basal keratinocytes,PRAG1,2.7,100.0
+skin,endothelial cells,PRAG1,4.266666666666667,100.0
+skin,fibroblasts,PRAG1,0.3,50.0
+skin,granulocytes,PRAG1,0.0,0.0
+skin,langerhans cells,PRAG1,6.0,100.0
+skin,macrophages,PRAG1,10.0,100.0
+skin,melanocytes,PRAG1,0.0,0.0
+skin,smooth muscle cells,PRAG1,0.8,33.33333333333333
+skin,suprabasal keratinocytes,PRAG1,4.5,100.0
+skin,t-cells,PRAG1,3.2,100.0

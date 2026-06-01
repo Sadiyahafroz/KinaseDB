@@ -1,0 +1,8 @@
+name,expression_file,centric_file,expression_exists,centric_exists,both_exist
+RPS6KA1,kinase_expression_profiles\RPS6KA1_expression_profile.csv,kinase_centric_data\RPS6KA1_profile.csv,True,True,True
+RPS6KA3,kinase_expression_profiles\RPS6KA3_expression_profile.csv,kinase_centric_data\RPS6KA3_profile.csv,True,True,True
+RPS6KA2,kinase_expression_profiles\RPS6KA2_expression_profile.csv,kinase_centric_data\RPS6KA2_profile.csv,True,True,True
+RPS6KA4,kinase_expression_profiles\RPS6KA4_expression_profile.csv,kinase_centric_data\RPS6KA4_profile.csv,True,True,True
+RPS6KA5,kinase_expression_profiles\RPS6KA5_expression_profile.csv,kinase_centric_data\RPS6KA5_profile.csv,True,True,True
+PRAG1,kinase_expression_profiles\PRAG1_expression_profile.csv,kinase_centric_data\PRAG1_profile.csv,True,True,True
+RPS6KB1,kinase_expression_profiles\RPS6KB1_expression_profile.csv,kinase_centric_data\RPS6KB1_profile.csv,True,True,True

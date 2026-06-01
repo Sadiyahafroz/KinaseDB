@@ -1,0 +1,44 @@
+cell_type,gene_name,expression
+Epithelial cell (squamous),NRBP1,1.0388824
+Immune (Langerhans),NRBP1,0.35269582
+Epithelial cell (suprabasal),NRBP1,0.324575
+Mucous cell,NRBP1,0.3153551
+"Myocyte (sk. muscle, cytoplasmic)",NRBP1,0.2957186
+Myofibroblast,NRBP1,0.29314142
+Melanocyte,NRBP1,0.2893673
+Neuroendocrine,NRBP1,0.28378698
+Myocyte (smooth muscle),NRBP1,0.24245237
+Epithelial cell (basal),NRBP1,0.22802126
+Immune (DC),NRBP1,0.2212356
+ICCs,NRBP1,0.20593132
+Adipocyte,NRBP1,0.20434636
+Epithelial cell (mature keratinocyte),NRBP1,0.20399822
+Epithelial cell (basal keratinocyte),NRBP1,0.19802126
+Epithelial cell (Hillock),NRBP1,0.19439468
+Immune (NK cell),NRBP1,0.19094893
+Epithelial cell (luminal),NRBP1,0.190272
+Epithelial cell (club),NRBP1,0.18979229
+Endothelial cell (lymphatic),NRBP1,0.17926326
+Epithelial cell (suprabasal keratinocyte),NRBP1,0.17884293
+Myocyte (cardiac),NRBP1,0.16288869
+Fibroblast,NRBP1,0.15152186
+"Myocyte (cardiac, cytoplasmic)",NRBP1,0.1481687
+Pericyte/SMC,NRBP1,0.14417744
+Immune (alveolar macrophage),NRBP1,0.14231463
+Immune (mast cell),NRBP1,0.14229329
+Immune (DC/macrophage),NRBP1,0.14059311
+Epithelial cell (alveolar type II),NRBP1,0.13792454
+Neuronal,NRBP1,0.13381904
+Immune (T cell),NRBP1,0.13338573
+Endothelial cell (vascular),NRBP1,0.12529711
+Immune (B cell),NRBP1,0.1249926
+Schwann cell,NRBP1,0.122748695
+Epithelial cell (alveolar type I),NRBP1,0.12102311
+Myoepithelial (basal),NRBP1,0.11884145
+Sweat gland cell,NRBP1,0.0995642
+Satellite cell,NRBP1,0.083915725
+Myocyte (sk. muscle),NRBP1,0.079983085
+Sebaceous gland cell,NRBP1,0.076278694
+Epithelial cell (ciliated),NRBP1,0.07279976
+Epithelial cell (cornified keratinocyte),NRBP1,0.04649024
+Myocyte (NMJ-rich),NRBP1,0.039235182

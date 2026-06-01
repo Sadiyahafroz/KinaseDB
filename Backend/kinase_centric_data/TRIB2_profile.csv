@@ -1,0 +1,60 @@
+tissue,cell_type,gene_name,mean_expression,pct_expressing
+skin,Melanocyte,TRIB2,1.173913,8.455882352941178
+esophagusmucosa,Endothelial cell,TRIB2,1.1053984,8.315519452757588
+esophagusmuscularis,Neuron,TRIB2,1.0,8.0
+prostate,Glia,TRIB2,1.8,7.462686567164178
+esophagusmucosa,Stromal,TRIB2,1.1428572,6.370070778564206
+esophagusmucosa,Immune (lymphocyte),TRIB2,1.0530974,6.215621562156215
+breast,Endothelial cell,TRIB2,1.0784314,5.788876276958002
+prostate,Epithelial cell,TRIB2,1.0987749,5.660295583582543
+esophagusmucosa,Muscle,TRIB2,1.0714285,5.588822355289421
+esophagusmucosa,Glia,TRIB2,1.0,4.615384615384616
+heart,Muscle,TRIB2,1.064695,4.484416445623342
+esophagusmucosa,Epithelial cell,TRIB2,1.092257,4.399826036532328
+prostate,Endothelial cell,TRIB2,1.0172414,4.104741684359519
+heart,Endothelial cell,TRIB2,1.0429043,3.968565815324165
+heart,Fibroblast,TRIB2,1.1226158,3.951760525465705
+skin,Muscle,TRIB2,1.0,3.763440860215054
+esophagusmuscularis,Endothelial cell,TRIB2,1.0696203,3.54180676978256
+breast,Muscle,TRIB2,1.2,3.289473684210526
+skin,Adipocyte,TRIB2,1.0,3.225806451612903
+prostate,Muscle,TRIB2,1.125,3.2099866250557287
+prostate,Fibroblast,TRIB2,1.0833334,3.1523642732049035
+skeletalmuscle,Endothelial cell,TRIB2,1.1282052,2.9301277235161534
+skeletalmuscle,Glia,TRIB2,1.0,2.857142857142857
+skin,Endothelial cell,TRIB2,1.037037,2.6392961876832843
+skin,Other,TRIB2,1.1,2.2123893805309733
+skin,Epithelial cell,TRIB2,1.0769231,2.1594684385382057
+heart,Immune (lymphocyte),TRIB2,1.0666667,2.148997134670487
+heart,Adipocyte,TRIB2,1.0,2.072538860103627
+skeletalmuscle,Immune (lymphocyte),TRIB2,1.0,2.0
+esophagusmucosa,Fibroblast,TRIB2,1.0384616,1.8472468916518647
+lung,Endothelial cell,TRIB2,1.04,1.820830298616169
+breast,Epithelial cell,TRIB2,1.0380952,1.810657009829281
+lung,Immune (lymphocyte),TRIB2,1.0,1.793103448275862
+prostate,Immune (lymphocyte),TRIB2,1.0,1.6129032258064515
+esophagusmucosa,Immune (myeloid),TRIB2,1.0476191,1.502145922746781
+esophagusmuscularis,Glia,TRIB2,1.0714285,1.443298969072165
+skin,Epithelial cell (keratinocyte),TRIB2,1.0,1.386748844375963
+esophagusmuscularis,Immune (myeloid),TRIB2,1.0,1.383732703341208
+heart,Glia,TRIB2,1.0,1.342281879194631
+skin,Immune (lymphocyte),TRIB2,1.0,1.3333333333333337
+lung,Muscle,TRIB2,1.0,1.2269938650306749
+skin,Fibroblast,TRIB2,1.0,1.1342155009451798
+breast,Immune (myeloid),TRIB2,1.0,1.11731843575419
+esophagusmuscularis,Muscle,TRIB2,1.04,1.0088102764140157
+lung,Fibroblast,TRIB2,1.0,0.7452574525745257
+esophagusmuscularis,Immune (lymphocyte),TRIB2,1.0,0.6644518272425249
+breast,Adipocyte,TRIB2,1.0909091,0.6246450880181714
+esophagusmuscularis,Fibroblast,TRIB2,1.015625,0.6148525314631569
+breast,Fibroblast,TRIB2,1.0,0.6105006105006106
+skin,Immune (myeloid),TRIB2,1.0,0.5586592178770949
+skeletalmuscle,Immune (myeloid),TRIB2,1.0,0.5427408412483039
+lung,Epithelial cell,TRIB2,1.0078125,0.5316718587746625
+skeletalmuscle,Muscle,TRIB2,1.0353982,0.5006424172610873
+lung,Immune (myeloid),TRIB2,1.0,0.3115264797507788
+prostate,Immune (myeloid),TRIB2,1.0,0.2918287937743191
+heart,Immune (myeloid),TRIB2,1.0,0.2656665103922487
+skeletalmuscle,Fibroblast,TRIB2,1.0,0.1514131897711978
+esophagusmuscularis,Adipocyte,TRIB2,0.0,0.0
+skeletalmuscle,Adipocyte,TRIB2,0.0,0.0

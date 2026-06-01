@@ -1,0 +1,60 @@
+tissue,cell_type,gene_name,mean_expression,pct_expressing
+skin,Endothelial cell,STK32B,1.7894737,26.00195503
+esophagusmucosa,Endothelial cell,STK32B,1.5839524,14.38648995
+esophagusmucosa,Fibroblast,STK32B,1.2709677,11.01243339
+breast,Fibroblast,STK32B,1.4880953,10.25641026
+esophagusmuscularis,Endothelial cell,STK32B,1.3273658,8.76485093
+lung,Endothelial cell,STK32B,1.1491228,8.302986162
+esophagusmuscularis,Neuron,STK32B,1,8
+prostate,Endothelial cell,STK32B,1.40625,7.926397735
+skeletalmuscle,Endothelial cell,STK32B,1.5747126,6.536438768
+breast,Endothelial cell,STK32B,1.3272728,6.242905789
+skeletalmuscle,Fibroblast,STK32B,1.201087,6.191117093
+breast,Epithelial cell,STK32B,1.1349481,4.983617865
+lung,Immune (myeloid),STK32B,1.0893471,4.771273979
+esophagusmucosa,Immune (myeloid),STK32B,1.1969697,4.721030043
+esophagusmuscularis,Fibroblast,STK32B,1.1386554,4.572965703
+esophagusmuscularis,Adipocyte,STK32B,1,4.571428571
+esophagusmucosa,Stromal,STK32B,1.1190476,4.246713852
+breast,Immune (myeloid),STK32B,1.0666667,4.189944134
+skeletalmuscle,Immune (lymphocyte),STK32B,1,4
+skin,Muscle,STK32B,1,3.76344086
+lung,Muscle,STK32B,1.3333334,3.680981595
+skin,Melanocyte,STK32B,1,3.676470588
+heart,Immune (myeloid),STK32B,1.0779221,3.609939053
+heart,Fibroblast,STK32B,1.104101,3.413373533
+esophagusmuscularis,Immune (myeloid),STK32B,1.0594059,3.408707391
+skin,Immune (myeloid),STK32B,1,3.351955307
+lung,Epithelial cell,STK32B,1.0563381,3.244029076
+skin,Adipocyte,STK32B,1,3.225806452
+heart,Endothelial cell,STK32B,1.3153527,3.156516045
+skeletalmuscle,Immune (myeloid),STK32B,1.1304348,3.120759837
+esophagusmucosa,Glia,STK32B,1,3.076923077
+skin,Fibroblast,STK32B,1.0714285,2.646502836
+lung,Fibroblast,STK32B,1.0256411,2.642276423
+prostate,Immune (myeloid),STK32B,1.0384616,2.529182879
+esophagusmuscularis,Glia,STK32B,1.0833334,2.474226804
+heart,Glia,STK32B,1,2.013422819
+esophagusmuscularis,Muscle,STK32B,1.054054,1.990718945
+skeletalmuscle,Adipocyte,STK32B,1,1.886792453
+skin,Epithelial cell,STK32B,1,1.827242525
+prostate,Fibroblast,STK32B,1.1,1.751313485
+prostate,Epithelial cell,STK32B,1.0310881,1.672951068
+prostate,Muscle,STK32B,1.0833334,1.604993313
+skin,Other,STK32B,1,1.548672566
+heart,Muscle,STK32B,1.0217391,1.525198939
+lung,Immune (lymphocyte),STK32B,1.0909091,1.517241379
+prostate,Glia,STK32B,1,1.492537313
+skin,Immune (lymphocyte),STK32B,1,1.333333333
+esophagusmuscularis,Immune (lymphocyte),STK32B,1,1.328903654
+esophagusmucosa,Muscle,STK32B,1.1666666,1.19760479
+skin,Epithelial cell (keratinocyte),STK32B,1,1.181304571
+esophagusmucosa,Epithelial cell,STK32B,1.129771,0.949550594
+skeletalmuscle,Muscle,STK32B,1.0049505,0.894953702
+breast,Adipocyte,STK32B,1,0.851788756
+esophagusmucosa,Immune (lymphocyte),STK32B,1,0.770077008
+breast,Muscle,STK32B,1,0.657894737
+heart,Adipocyte,STK32B,2,0.518134715
+prostate,Immune (lymphocyte),STK32B,1,0.439882698
+heart,Immune (lymphocyte),STK32B,1,0.286532951
+skeletalmuscle,Glia,STK32B,0,0

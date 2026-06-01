@@ -1,0 +1,60 @@
+tissue,cell_type,gene_name,mean_expression,pct_expressing
+heart,Muscle,RAF1,1.6636405,36.521883289124666
+esophagusmuscularis,Adipocyte,RAF1,1.245283,30.28571428571429
+esophagusmucosa,Stromal,RAF1,1.3283582,27.098078867542974
+heart,Adipocyte,RAF1,1.22,25.906735751295333
+esophagusmucosa,Epithelial cell,RAF1,1.3640214,25.666859959408523
+skeletalmuscle,Muscle,RAF1,1.275671,25.585928846750257
+esophagusmuscularis,Neuron,RAF1,1.1666666,24.0
+lung,Immune (myeloid),RAF1,1.1837709,20.609936055091
+esophagusmucosa,Muscle,RAF1,1.1881188,20.15968063872256
+lung,Epithelial cell,RAF1,1.1829189,19.21079958463136
+skin,Immune (lymphocyte),RAF1,1.1428572,18.666666666666668
+prostate,Epithelial cell,RAF1,1.2139502,18.4544705933342
+breast,Muscle,RAF1,1.1071428,18.421052631578945
+esophagusmuscularis,Muscle,RAF1,1.1902834,18.272916806779204
+breast,Adipocyte,RAF1,1.1419559,18.00113571834185
+prostate,Muscle,RAF1,1.2744063,16.897012929112794
+esophagusmucosa,Immune (myeloid),RAF1,1.1538461,16.738197424892704
+skin,Muscle,RAF1,1.1290323,16.666666666666664
+skin,Fibroblast,RAF1,1.0833334,15.879017013232511
+heart,Immune (myeloid),RAF1,1.1107814,15.799343647444914
+esophagusmucosa,Immune (lymphocyte),RAF1,1.1748252,15.731573157315731
+prostate,Immune (myeloid),RAF1,1.2,15.56420233463035
+esophagusmuscularis,Fibroblast,RAF1,1.1519456,15.553847631857046
+esophagusmucosa,Endothelial cell,RAF1,1.172028,15.284309533988884
+skin,Epithelial cell,RAF1,1.2717391,15.282392026578073
+heart,Fibroblast,RAF1,1.1553956,14.967158393453214
+esophagusmucosa,Fibroblast,RAF1,1.145933,14.849023090586147
+esophagusmuscularis,Endothelial cell,RAF1,1.1562022,14.637973548531718
+esophagusmuscularis,Glia,RAF1,1.1134752,14.536082474226806
+breast,Immune (myeloid),RAF1,1.1153846,14.52513966480447
+skin,Adipocyte,RAF1,1.6666666,14.516129032258066
+prostate,Fibroblast,RAF1,1.1604939,14.185639229422067
+skin,Epithelial cell (keratinocyte),RAF1,1.1818181,14.124293785310735
+skin,Melanocyte,RAF1,1.0789474,13.970588235294118
+skeletalmuscle,Immune (myeloid),RAF1,1.1568627,13.83989145183175
+skeletalmuscle,Adipocyte,RAF1,1.0454545,13.836477987421384
+breast,Fibroblast,RAF1,1.2123893,13.797313797313798
+esophagusmuscularis,Immune (myeloid),RAF1,1.1439205,13.601079986500167
+skin,Other,RAF1,1.1639345,13.495575221238935
+prostate,Endothelial cell,RAF1,1.1574804,13.481953290870488
+lung,Fibroblast,RAF1,1.1218274,13.346883468834688
+breast,Endothelial cell,RAF1,1.1315789,12.939841089670828
+heart,Glia,RAF1,1.1578947,12.751677852348994
+heart,Endothelial cell,RAF1,1.1204944,12.7177472167649
+esophagusmuscularis,Immune (lymphocyte),RAF1,1.1578947,12.624584717607974
+breast,Epithelial cell,RAF1,1.1375515,12.53664424900845
+lung,Muscle,RAF1,1.2,12.269938650306749
+skin,Endothelial cell,RAF1,1.1092438,11.632453567937436
+skeletalmuscle,Fibroblast,RAF1,1.1051852,11.35598923283984
+heart,Immune (lymphocyte),RAF1,1.0886075,11.318051575931232
+lung,Immune (lymphocyte),RAF1,1.097561,11.310344827586206
+lung,Endothelial cell,RAF1,1.1042346,11.179898033503278
+skeletalmuscle,Endothelial cell,RAF1,1.150685,10.969196093163037
+esophagusmucosa,Glia,RAF1,1.0,10.76923076923077
+prostate,Immune (lymphocyte),RAF1,1.1388888,10.557184750733136
+prostate,Glia,RAF1,1.1428572,10.44776119402985
+skeletalmuscle,Glia,RAF1,1.0,8.571428571428571
+skin,Immune (myeloid),RAF1,1.0769231,7.262569832402235
+skeletalmuscle,Immune (lymphocyte),RAF1,1.0,6.0

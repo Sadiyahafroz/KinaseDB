@@ -12,11 +12,11 @@ Backend/disease/
 Backend/PDB/
 Backend/KPS/
 Backend/msp/
-Backend/chembl/
-Backend/cosmic/
-Backend/kinase_centric_data/
-Backend/kinase_expression_profiles/
-Backend/*.csv
+#Backend/chembl/
+#Backend/cosmic/
+#Backend/kinase_centric_data/
+#Backend/kinase_expression_profiles/
+#Backend/*.csv
 Backend/*.zip
 Backend/*.gz
 Backend/1

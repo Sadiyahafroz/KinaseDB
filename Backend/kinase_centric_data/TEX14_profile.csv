@@ -1,0 +1,60 @@
+tissue,cell_type,gene_name,mean_expression,pct_expressing
+esophagusmuscularis,Adipocyte,TEX14,1.5818182,31.428571428571427
+breast,Adipocyte,TEX14,1.2678572,12.720045428733671
+breast,Muscle,TEX14,1.0588236,11.18421052631579
+esophagusmuscularis,Endothelial cell,TEX14,1.3375528,10.62542030934768
+lung,Immune (myeloid),TEX14,1.1568,10.247581570749304
+breast,Epithelial cell,TEX14,1.2264808,9.89825832040007
+esophagusmuscularis,Immune (myeloid),TEX14,1.4584837,9.348633142085724
+lung,Fibroblast,TEX14,1.1904762,8.536585365853659
+breast,Immune (myeloid),TEX14,1.0714285,7.82122905027933
+breast,Fibroblast,TEX14,1.25,7.814407814407814
+breast,Endothelial cell,TEX14,1.3333334,7.491486946651532
+skeletalmuscle,Immune (lymphocyte),TEX14,1.0,7.000000000000001
+esophagusmucosa,Immune (myeloid),TEX14,1.113402,6.938483547925609
+esophagusmuscularis,Muscle,TEX14,1.1553702,6.44966036720694
+lung,Muscle,TEX14,1.1,6.134969325153374
+lung,Epithelial cell,TEX14,1.117966,6.12668743509865
+lung,Endothelial cell,TEX14,1.054878,5.972323379461034
+skin,Immune (lymphocyte),TEX14,1.0,5.333333333333334
+esophagusmuscularis,Immune (lymphocyte),TEX14,1.0,5.3156146179402
+skin,Epithelial cell,TEX14,1.125,5.3156146179402
+esophagusmuscularis,Fibroblast,TEX14,1.194085,5.197425305024498
+skin,Melanocyte,TEX14,1.0,4.779411764705882
+heart,Muscle,TEX14,1.1020794,4.384946949602122
+skin,Endothelial cell,TEX14,1.0,4.007820136852395
+esophagusmucosa,Endothelial cell,TEX14,1.0972973,3.954681487815306
+esophagusmucosa,Stromal,TEX14,1.1025641,3.9433771486349847
+heart,Adipocyte,TEX14,1.4285715,3.6269430051813463
+lung,Immune (lymphocyte),TEX14,1.04,3.4482758620689653
+esophagusmuscularis,Glia,TEX14,1.030303,3.402061855670103
+esophagusmucosa,Muscle,TEX14,1.1764706,3.393213572854292
+prostate,Endothelial cell,TEX14,1.0947368,3.361641896673744
+skin,Epithelial cell (keratinocyte),TEX14,1.015625,3.2871083718541345
+esophagusmucosa,Fibroblast,TEX14,1.0909091,3.126110124333925
+prostate,Epithelial cell,TEX14,1.0937063,3.098860139557058
+esophagusmucosa,Epithelial cell,TEX14,1.1536644,3.06610611771528
+skeletalmuscle,Glia,TEX14,1.0,2.857142857142857
+skeletalmuscle,Endothelial cell,TEX14,1.027027,2.779864763335838
+skeletalmuscle,Fibroblast,TEX14,1.0126582,2.65814266487214
+skeletalmuscle,Adipocyte,TEX14,1.0,2.515723270440252
+skeletalmuscle,Muscle,TEX14,1.0305207,2.467768375348899
+heart,Endothelial cell,TEX14,1.0923913,2.409954158480681
+prostate,Muscle,TEX14,1.1111112,2.407489968791797
+prostate,Fibroblast,TEX14,1.037037,2.364273204903678
+heart,Immune (lymphocyte),TEX14,1.1333333,2.148997134670487
+prostate,Immune (myeloid),TEX14,1.0,2.0428015564202333
+esophagusmucosa,Immune (lymphocyte),TEX14,1.027027,2.035203520352035
+skin,Fibroblast,TEX14,1.0,1.890359168241966
+heart,Fibroblast,TEX14,1.0355029,1.819748034887477
+skin,Immune (myeloid),TEX14,1.0,1.675977653631285
+skin,Adipocyte,TEX14,1.0,1.6129032258064515
+esophagusmucosa,Glia,TEX14,1.0,1.5384615384615383
+prostate,Glia,TEX14,1.0,1.4925373134328357
+heart,Immune (myeloid),TEX14,1.0212766,1.468979528051258
+skeletalmuscle,Immune (myeloid),TEX14,1.1111112,1.2211668928086838
+prostate,Immune (lymphocyte),TEX14,1.0,1.1730205278592376
+skin,Muscle,TEX14,1.0,1.0752688172043012
+heart,Glia,TEX14,1.0,1.006711409395973
+skin,Other,TEX14,1.0,0.6637168141592921
+esophagusmuscularis,Neuron,TEX14,0.0,0.0

@@ -1,0 +1,44 @@
+cell_type,gene_name,expression
+ICCs,CAMKV,0.02671862
+Sweat gland cell,CAMKV,0.0139591545
+Schwann cell,CAMKV,0.0031888152
+Epithelial cell (ciliated),CAMKV,0.0030057034
+Epithelial cell (alveolar type II),CAMKV,0.0004280013
+Epithelial cell (alveolar type I),CAMKV,0.00037899995
+Myocyte (sk. muscle),CAMKV,0.00028976167
+Myocyte (smooth muscle),CAMKV,0.00020739617
+Epithelial cell (luminal),CAMKV,0.00018108638
+Endothelial cell (vascular),CAMKV,0.00010610939
+Adipocyte,CAMKV,0.0
+Epithelial cell (cornified keratinocyte),CAMKV,0.0
+Epithelial cell (club),CAMKV,0.0
+Epithelial cell (basal),CAMKV,0.0
+Epithelial cell (basal keratinocyte),CAMKV,0.0
+Epithelial cell (Hillock),CAMKV,0.0
+Endothelial cell (lymphatic),CAMKV,0.0
+Epithelial cell (squamous),CAMKV,0.0
+Epithelial cell (mature keratinocyte),CAMKV,0.0
+Immune (DC),CAMKV,0.0
+Immune (DC/macrophage),CAMKV,0.0
+Immune (Langerhans),CAMKV,0.0
+Immune (NK cell),CAMKV,0.0
+Epithelial cell (suprabasal keratinocyte),CAMKV,0.0
+Epithelial cell (suprabasal),CAMKV,0.0
+Fibroblast,CAMKV,0.0
+Immune (B cell),CAMKV,0.0
+Melanocyte,CAMKV,0.0
+Immune (mast cell),CAMKV,0.0
+Immune (alveolar macrophage),CAMKV,0.0
+Immune (T cell),CAMKV,0.0
+"Myocyte (cardiac, cytoplasmic)",CAMKV,0.0
+Myocyte (cardiac),CAMKV,0.0
+Mucous cell,CAMKV,0.0
+Myocyte (NMJ-rich),CAMKV,0.0
+Myoepithelial (basal),CAMKV,0.0
+"Myocyte (sk. muscle, cytoplasmic)",CAMKV,0.0
+Myofibroblast,CAMKV,0.0
+Neuroendocrine,CAMKV,0.0
+Pericyte/SMC,CAMKV,0.0
+Neuronal,CAMKV,0.0
+Satellite cell,CAMKV,0.0
+Sebaceous gland cell,CAMKV,0.0

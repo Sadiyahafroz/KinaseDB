@@ -1,0 +1,60 @@
+tissue,cell_type,gene_name,mean_expression,pct_expressing
+skeletalmuscle,Glia,STKLD1,1,2.857142857
+skin,Epithelial cell,STKLD1,1,1.827242525
+lung,Muscle,STKLD1,1,1.226993865
+skin,Other,STKLD1,1,1.10619469
+heart,Adipocyte,STKLD1,1,1.03626943
+skeletalmuscle,Muscle,STKLD1,1.0132159,1.005715298
+breast,Epithelial cell,STKLD1,1,1.000172444
+esophagusmuscularis,Immune (lymphocyte),STKLD1,1,0.996677741
+lung,Immune (myeloid),STKLD1,1.0172414,0.95097557
+lung,Epithelial cell,STKLD1,1.0147784,0.843198339
+heart,Muscle,STKLD1,1.0309278,0.804045093
+skin,Melanocyte,STKLD1,1,0.735294118
+lung,Fibroblast,STKLD1,1,0.677506775
+skin,Epithelial cell (keratinocyte),STKLD1,1,0.667693888
+skeletalmuscle,Adipocyte,STKLD1,1,0.628930818
+breast,Adipocyte,STKLD1,1,0.624645088
+esophagusmuscularis,Glia,STKLD1,1,0.618556701
+esophagusmucosa,Stromal,STKLD1,1,0.606673407
+skin,Fibroblast,STKLD1,1,0.56710775
+esophagusmucosa,Epithelial cell,STKLD1,1,0.529138881
+esophagusmucosa,Endothelial cell,STKLD1,1,0.513039761
+breast,Fibroblast,STKLD1,1,0.488400488
+lung,Endothelial cell,STKLD1,1,0.473415878
+skeletalmuscle,Endothelial cell,STKLD1,1,0.450788881
+skeletalmuscle,Immune (myeloid),STKLD1,1,0.407055631
+prostate,Epithelial cell,STKLD1,1.0109891,0.394400381
+skin,Endothelial cell,STKLD1,1,0.391006843
+prostate,Immune (myeloid),STKLD1,1,0.389105058
+heart,Fibroblast,STKLD1,1,0.376870895
+heart,Glia,STKLD1,1,0.33557047
+esophagusmucosa,Immune (lymphocyte),STKLD1,1,0.330033003
+esophagusmucosa,Fibroblast,STKLD1,1,0.319715808
+skeletalmuscle,Fibroblast,STKLD1,1,0.319650067
+prostate,Endothelial cell,STKLD1,1,0.318471338
+esophagusmuscularis,Immune (myeloid),STKLD1,1,0.303746203
+esophagusmuscularis,Muscle,STKLD1,1,0.295917681
+esophagusmuscularis,Endothelial cell,STKLD1,1,0.291414481
+esophagusmucosa,Immune (myeloid),STKLD1,1,0.286123033
+breast,Immune (myeloid),STKLD1,1,0.279329609
+prostate,Muscle,STKLD1,1,0.267498885
+heart,Endothelial cell,STKLD1,1,0.235756385
+heart,Immune (myeloid),STKLD1,1,0.218784185
+esophagusmucosa,Muscle,STKLD1,1,0.199600798
+esophagusmuscularis,Fibroblast,STKLD1,1,0.192141416
+prostate,Fibroblast,STKLD1,1,0.175131349
+prostate,Immune (lymphocyte),STKLD1,1,0.146627566
+heart,Immune (lymphocyte),STKLD1,1,0.143266476
+lung,Immune (lymphocyte),STKLD1,1,0.137931034
+breast,Endothelial cell,STKLD1,1,0.113507378
+breast,Muscle,STKLD1,0,0
+esophagusmucosa,Glia,STKLD1,0,0
+esophagusmuscularis,Neuron,STKLD1,0,0
+esophagusmuscularis,Adipocyte,STKLD1,0,0
+prostate,Glia,STKLD1,0,0
+skeletalmuscle,Immune (lymphocyte),STKLD1,0,0
+skin,Adipocyte,STKLD1,0,0
+skin,Immune (lymphocyte),STKLD1,0,0
+skin,Immune (myeloid),STKLD1,0,0
+skin,Muscle,STKLD1,0,0

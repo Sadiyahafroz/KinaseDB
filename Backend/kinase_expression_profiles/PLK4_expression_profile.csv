@@ -1,0 +1,44 @@
+cell_type,gene_name,expression
+Epithelial cell (basal keratinocyte),PLK4,0.084574044
+Epithelial cell (mature keratinocyte),PLK4,0.060206927
+Myocyte (sk. muscle),PLK4,0.049023416
+Neuronal,PLK4,0.04437794
+Epithelial cell (ciliated),PLK4,0.04320522
+Immune (DC),PLK4,0.041631915
+Epithelial cell (basal),PLK4,0.040176824
+Myocyte (NMJ-rich),PLK4,0.03540993
+Immune (alveolar macrophage),PLK4,0.03279253
+Melanocyte,PLK4,0.02717843
+Epithelial cell (suprabasal),PLK4,0.021482926
+Immune (B cell),PLK4,0.020996042
+Sebaceous gland cell,PLK4,0.020277532
+Immune (DC/macrophage),PLK4,0.016844327
+Mucous cell,PLK4,0.01638206
+Immune (T cell),PLK4,0.01614296
+Myofibroblast,PLK4,0.016118132
+Myocyte (cardiac),PLK4,0.016022548
+Epithelial cell (club),PLK4,0.015609867
+Immune (NK cell),PLK4,0.014826027
+Epithelial cell (alveolar type II),PLK4,0.013846904
+Epithelial cell (alveolar type I),PLK4,0.0133634
+Sweat gland cell,PLK4,0.012591295
+Schwann cell,PLK4,0.012535715
+ICCs,PLK4,0.012363675
+Endothelial cell (vascular),PLK4,0.01127316
+Epithelial cell (suprabasal keratinocyte),PLK4,0.010014111
+Endothelial cell (lymphatic),PLK4,0.008966599
+Pericyte/SMC,PLK4,0.008137584
+Adipocyte,PLK4,0.008056178
+Epithelial cell (luminal),PLK4,0.006543696
+Fibroblast,PLK4,0.006308442
+Epithelial cell (Hillock),PLK4,0.005287536
+Myocyte (smooth muscle),PLK4,0.004811095
+Epithelial cell (squamous),PLK4,0.0045136674
+"Myocyte (sk. muscle, cytoplasmic)",PLK4,0.002885561
+"Myocyte (cardiac, cytoplasmic)",PLK4,0.0018984707
+Epithelial cell (cornified keratinocyte),PLK4,0.0
+Immune (Langerhans),PLK4,0.0
+Immune (mast cell),PLK4,0.0
+Myoepithelial (basal),PLK4,0.0
+Neuroendocrine,PLK4,0.0
+Satellite cell,PLK4,0.0

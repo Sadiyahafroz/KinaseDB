@@ -1,0 +1,60 @@
+tissue,cell_type,gene_name,mean_expression,pct_expressing
+heart,Muscle,DAPK2,2.397735,35.86704244
+lung,Epithelial cell,DAPK2,1.9425315,35.70508827
+skeletalmuscle,Muscle,DAPK2,1.5500065,34.15444597
+heart,Adipocyte,DAPK2,1.4230769,26.94300518
+prostate,Immune (lymphocyte),DAPK2,1.192053,22.14076246
+esophagusmucosa,Immune (lymphocyte),DAPK2,1.3013245,16.61166117
+skin,Epithelial cell,DAPK2,1.9591837,16.27906977
+esophagusmuscularis,Adipocyte,DAPK2,1.2857143,16
+breast,Epithelial cell,DAPK2,1.2801303,15.88204863
+breast,Adipocyte,DAPK2,1.2431372,14.48040886
+skin,Adipocyte,DAPK2,1.4285715,11.29032258
+skin,Epithelial cell (keratinocyte),DAPK2,1.2347418,10.93990755
+skeletalmuscle,Adipocyte,DAPK2,1.375,10.06289308
+prostate,Epithelial cell,DAPK2,1.3940886,9.67797859
+esophagusmucosa,Epithelial cell,DAPK2,1.4411535,9.299797043
+prostate,Fibroblast,DAPK2,1.34,8.756567426
+skin,Immune (lymphocyte),DAPK2,1.1666666,8
+esophagusmuscularis,Neuron,DAPK2,1,8
+lung,Immune (lymphocyte),DAPK2,1.1964285,7.724137931
+skin,Other,DAPK2,1.3461539,5.752212389
+esophagusmucosa,Stromal,DAPK2,1.1851852,5.460060667
+esophagusmucosa,Immune (myeloid),DAPK2,1.1384616,4.649499285
+prostate,Muscle,DAPK2,1.2718446,4.5920642
+lung,Fibroblast,DAPK2,1.1212121,4.471544715
+lung,Muscle,DAPK2,1.1428572,4.294478528
+breast,Muscle,DAPK2,1,3.947368421
+skin,Fibroblast,DAPK2,1.15,3.780718336
+lung,Immune (myeloid),DAPK2,1.3066666,3.689129365
+skeletalmuscle,Endothelial cell,DAPK2,1.3877552,3.681442524
+breast,Immune (myeloid),DAPK2,1,3.351955307
+esophagusmuscularis,Immune (lymphocyte),DAPK2,1.2,3.322259136
+breast,Endothelial cell,DAPK2,1.2222222,3.064699205
+skeletalmuscle,Immune (lymphocyte),DAPK2,1,3
+breast,Fibroblast,DAPK2,1.1666666,2.93040293
+esophagusmucosa,Fibroblast,DAPK2,1.1617647,2.415630551
+heart,Endothelial cell,DAPK2,1.1467391,2.409954158
+esophagusmuscularis,Fibroblast,DAPK2,1.1370968,2.382553559
+prostate,Endothelial cell,DAPK2,1.1212121,2.335456476
+skin,Immune (myeloid),DAPK2,1.25,2.234636872
+skin,Melanocyte,DAPK2,1.1666666,2.205882353
+skeletalmuscle,Immune (myeloid),DAPK2,1.1666666,1.628222524
+esophagusmucosa,Muscle,DAPK2,1.125,1.596806387
+heart,Immune (lymphocyte),DAPK2,1,1.575931232
+esophagusmucosa,Endothelial cell,DAPK2,1.0563381,1.517742625
+prostate,Immune (myeloid),DAPK2,1.2666667,1.459143969
+lung,Endothelial cell,DAPK2,1.051282,1.420247633
+skeletalmuscle,Fibroblast,DAPK2,1.0897436,1.312247645
+esophagusmuscularis,Endothelial cell,DAPK2,1.0689656,1.300156915
+esophagusmuscularis,Immune (myeloid),DAPK2,1.09375,1.0799865
+skin,Muscle,DAPK2,1,1.075268817
+esophagusmuscularis,Glia,DAPK2,1,1.030927835
+heart,Immune (myeloid),DAPK2,1.0327868,0.953273949
+heart,Fibroblast,DAPK2,1.08,0.807580489
+esophagusmuscularis,Muscle,DAPK2,1.0166667,0.807048221
+skin,Endothelial cell,DAPK2,1,0.684261975
+heart,Glia,DAPK2,1,0.67114094
+esophagusmucosa,Glia,DAPK2,0,0
+prostate,Glia,DAPK2,0,0
+skeletalmuscle,Glia,DAPK2,0,0

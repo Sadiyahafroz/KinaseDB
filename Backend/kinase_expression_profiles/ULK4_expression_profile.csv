@@ -1,0 +1,44 @@
+cell_type,gene_name,expression
+Epithelial cell (ciliated),ULK4,1.7891818
+Sebaceous gland cell,ULK4,1.2104735
+Immune (alveolar macrophage),ULK4,0.773235
+Immune (DC),ULK4,0.7054841
+Epithelial cell (alveolar type II),ULK4,0.6296951
+Epithelial cell (alveolar type I),ULK4,0.6262088
+Neuroendocrine,ULK4,0.5992696
+Myofibroblast,ULK4,0.59493035
+Adipocyte,ULK4,0.5605963
+Endothelial cell (lymphatic),ULK4,0.5581291
+Epithelial cell (club),ULK4,0.5122522
+Endothelial cell (vascular),ULK4,0.51182467
+Immune (B cell),ULK4,0.5094434
+Epithelial cell (cornified keratinocyte),ULK4,0.5045232
+Epithelial cell (luminal),ULK4,0.48547313
+Myoepithelial (basal),ULK4,0.46775416
+Mucous cell,ULK4,0.4649141
+Fibroblast,ULK4,0.4465398
+Sweat gland cell,ULK4,0.44347402
+Immune (mast cell),ULK4,0.4418638
+Immune (T cell),ULK4,0.43191224
+ICCs,ULK4,0.4230845
+Immune (DC/macrophage),ULK4,0.39802292
+Epithelial cell (basal),ULK4,0.38910604
+Satellite cell,ULK4,0.3887565
+Epithelial cell (mature keratinocyte),ULK4,0.38578528
+Myocyte (smooth muscle),ULK4,0.38533807
+Immune (NK cell),ULK4,0.362291
+Neuronal,ULK4,0.35400733
+Myocyte (cardiac),ULK4,0.3496654
+Epithelial cell (suprabasal),ULK4,0.34731048
+Pericyte/SMC,ULK4,0.34720856
+Epithelial cell (suprabasal keratinocyte),ULK4,0.3412012
+Epithelial cell (basal keratinocyte),ULK4,0.34009838
+Melanocyte,ULK4,0.32908708
+Epithelial cell (Hillock),ULK4,0.3202356
+Immune (Langerhans),ULK4,0.295779
+Schwann cell,ULK4,0.26393208
+Myocyte (sk. muscle),ULK4,0.25377277
+Myocyte (NMJ-rich),ULK4,0.20659603
+Epithelial cell (squamous),ULK4,0.11256486
+"Myocyte (sk. muscle, cytoplasmic)",ULK4,0.099639
+"Myocyte (cardiac, cytoplasmic)",ULK4,0.083125114

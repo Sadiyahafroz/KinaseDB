@@ -1,0 +1,44 @@
+cell_type,gene_name,expression
+Neuroendocrine,TBCK,0.76243234
+Epithelial cell (Hillock),TBCK,0.7132059
+Myocyte (cardiac),TBCK,0.66321844
+Epithelial cell (club),TBCK,0.63176644
+Immune (B cell),TBCK,0.60025525
+Sebaceous gland cell,TBCK,0.5956213
+Adipocyte,TBCK,0.58986115
+Immune (alveolar macrophage),TBCK,0.575812
+Epithelial cell (basal),TBCK,0.5742846
+Epithelial cell (alveolar type II),TBCK,0.56924766
+Myofibroblast,TBCK,0.5669067
+Epithelial cell (luminal),TBCK,0.5655302
+Epithelial cell (alveolar type I),TBCK,0.55826783
+Mucous cell,TBCK,0.55690545
+Epithelial cell (suprabasal),TBCK,0.55559796
+Epithelial cell (ciliated),TBCK,0.5232571
+Sweat gland cell,TBCK,0.5053082
+Immune (DC),TBCK,0.48511472
+Satellite cell,TBCK,0.46846694
+Myoepithelial (basal),TBCK,0.4677809
+Pericyte/SMC,TBCK,0.45870048
+Immune (DC/macrophage),TBCK,0.45435494
+Myocyte (NMJ-rich),TBCK,0.43970928
+Endothelial cell (lymphatic),TBCK,0.43882662
+Neuronal,TBCK,0.4335157
+Endothelial cell (vascular),TBCK,0.43280286
+Fibroblast,TBCK,0.429466
+Epithelial cell (suprabasal keratinocyte),TBCK,0.41888717
+Epithelial cell (basal keratinocyte),TBCK,0.409285
+Melanocyte,TBCK,0.40859216
+Immune (T cell),TBCK,0.39563522
+ICCs,TBCK,0.39166316
+Epithelial cell (mature keratinocyte),TBCK,0.33531034
+Immune (mast cell),TBCK,0.32505012
+Myocyte (smooth muscle),TBCK,0.31777084
+Schwann cell,TBCK,0.31486878
+Myocyte (sk. muscle),TBCK,0.29181567
+Immune (Langerhans),TBCK,0.2906258
+Immune (NK cell),TBCK,0.25955018
+Epithelial cell (cornified keratinocyte),TBCK,0.22112125
+Epithelial cell (squamous),TBCK,0.1459822
+"Myocyte (cardiac, cytoplasmic)",TBCK,0.14471766
+"Myocyte (sk. muscle, cytoplasmic)",TBCK,0.1176469

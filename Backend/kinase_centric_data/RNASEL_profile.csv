@@ -1,0 +1,60 @@
+tissue,cell_type,gene_name,mean_expression,pct_expressing
+skin,Immune (myeloid),RNASEL,1.0,3.35195530726257
+lung,Immune (myeloid),RNASEL,1.0307692,3.1972454500737824
+skeletalmuscle,Glia,RNASEL,1.0,2.857142857142857
+heart,Fibroblast,RNASEL,1.037037,2.6165607838914613
+prostate,Fibroblast,RNASEL,1.0344827,2.539404553415061
+prostate,Epithelial cell,RNASEL,1.0295652,2.49209032202141
+esophagusmuscularis,Glia,RNASEL,1.0434783,2.3711340206185567
+prostate,Immune (lymphocyte),RNASEL,1.0625,2.346041055718475
+esophagusmuscularis,Immune (lymphocyte),RNASEL,1.0,2.3255813953488373
+prostate,Muscle,RNASEL,1.0444444,2.0062416406598307
+lung,Fibroblast,RNASEL,1.0,1.9647696476964769
+lung,Immune (lymphocyte),RNASEL,1.0,1.9310344827586208
+skeletalmuscle,Adipocyte,RNASEL,1.0,1.8867924528301887
+prostate,Immune (myeloid),RNASEL,1.0526316,1.8482490272373544
+heart,Immune (myeloid),RNASEL,1.0084746,1.844038130957962
+skin,Epithelial cell,RNASEL,1.0,1.827242524916944
+lung,Epithelial cell,RNASEL,1.0114416,1.8151609553478716
+heart,Muscle,RNASEL,1.0184332,1.798740053050398
+esophagusmuscularis,Immune (myeloid),RNASEL,1.018868,1.7887276409044883
+esophagusmucosa,Epithelial cell,RNASEL,1.0394737,1.6526529428819947
+heart,Immune (lymphocyte),RNASEL,1.0,1.5759312320916905
+skin,Fibroblast,RNASEL,1.0,1.5122873345935728
+skeletalmuscle,Immune (myeloid),RNASEL,1.0,1.4925373134328357
+skin,Melanocyte,RNASEL,1.0,1.4705882352941175
+heart,Endothelial cell,RNASEL,1.0,1.466928618205632
+esophagusmucosa,Immune (lymphocyte),RNASEL,1.0384616,1.4301430143014302
+esophagusmucosa,Fibroblast,RNASEL,1.0,1.4209591474245116
+prostate,Endothelial cell,RNASEL,1.025,1.4154281670205235
+esophagusmucosa,Muscle,RNASEL,1.0,1.3972055888223551
+breast,Immune (myeloid),RNASEL,1.0,1.3966480446927374
+skin,Epithelial cell (keratinocyte),RNASEL,1.1111112,1.386748844375963
+skeletalmuscle,Fibroblast,RNASEL,1.0,1.3627187079407803
+breast,Muscle,RNASEL,1.0,1.3157894736842104
+esophagusmucosa,Stromal,RNASEL,1.3076923,1.314459049544995
+lung,Endothelial cell,RNASEL,1.0,1.3109978150036417
+esophagusmuscularis,Muscle,RNASEL,1.042328,1.2711009482816598
+breast,Epithelial cell,RNASEL,1.0273973,1.2588377306432144
+breast,Fibroblast,RNASEL,1.0,1.221001221001221
+esophagusmuscularis,Fibroblast,RNASEL,1.0162601,1.1816697089057546
+esophagusmuscularis,Adipocyte,RNASEL,1.0,1.1428571428571428
+skin,Other,RNASEL,1.0,1.106194690265487
+skin,Muscle,RNASEL,1.0,1.0752688172043012
+esophagusmucosa,Immune (myeloid),RNASEL,1.0714285,1.0014306151645207
+skeletalmuscle,Immune (lymphocyte),RNASEL,1.0,1.0
+skeletalmuscle,Endothelial cell,RNASEL,1.0,0.9767092411720512
+esophagusmucosa,Endothelial cell,RNASEL,1.0,0.940572894399316
+breast,Adipocyte,RNASEL,1.0714285,0.7950028392958546
+breast,Endothelial cell,RNASEL,1.0,0.681044267877412
+heart,Glia,RNASEL,1.0,0.6711409395973155
+esophagusmuscularis,Endothelial cell,RNASEL,1.0,0.6276619592019727
+heart,Adipocyte,RNASEL,1.0,0.5181347150259068
+skin,Endothelial cell,RNASEL,1.2,0.4887585532746823
+skeletalmuscle,Muscle,RNASEL,1.018868,0.2348145850870586
+esophagusmuscularis,Neuron,RNASEL,0.0,0.0
+esophagusmucosa,Glia,RNASEL,0.0,0.0
+prostate,Glia,RNASEL,0.0,0.0
+lung,Muscle,RNASEL,0.0,0.0
+skin,Adipocyte,RNASEL,0.0,0.0
+skin,Immune (lymphocyte),RNASEL,0.0,0.0

@@ -1,0 +1,44 @@
+cell_type,gene_name,expression
+Pericyte/SMC,AXL,0.81884444
+Fibroblast,AXL,0.7311798
+Immune (alveolar macrophage),AXL,0.6628159
+Schwann cell,AXL,0.53930664
+Myocyte (smooth muscle),AXL,0.44957903
+Satellite cell,AXL,0.39902222
+Immune (DC/macrophage),AXL,0.29459983
+Myofibroblast,AXL,0.28636304
+Epithelial cell (alveolar type I),AXL,0.19359575
+Myoepithelial (basal),AXL,0.17863081
+Immune (mast cell),AXL,0.17758605
+Epithelial cell (Hillock),AXL,0.17178106
+Epithelial cell (basal),AXL,0.1664054
+ICCs,AXL,0.14657614
+Epithelial cell (ciliated),AXL,0.12602916
+Immune (DC),AXL,0.11194895
+Epithelial cell (club),AXL,0.10379924
+Adipocyte,AXL,0.092457466
+Neuronal,AXL,0.08638911
+Myocyte (cardiac),AXL,0.08584991
+"Myocyte (sk. muscle, cytoplasmic)",AXL,0.08366987
+"Myocyte (cardiac, cytoplasmic)",AXL,0.081867956
+Epithelial cell (alveolar type II),AXL,0.06322028
+Epithelial cell (basal keratinocyte),AXL,0.059870385
+Epithelial cell (suprabasal),AXL,0.041339643
+Immune (Langerhans),AXL,0.040927958
+Epithelial cell (squamous),AXL,0.037021376
+Epithelial cell (luminal),AXL,0.035227843
+Neuroendocrine,AXL,0.03488005
+Mucous cell,AXL,0.03164669
+Sebaceous gland cell,AXL,0.030736163
+Endothelial cell (vascular),AXL,0.027629154
+Endothelial cell (lymphatic),AXL,0.02632841
+Epithelial cell (cornified keratinocyte),AXL,0.021470219
+Immune (T cell),AXL,0.019311946
+Immune (NK cell),AXL,0.019030394
+Sweat gland cell,AXL,0.016569432
+Immune (B cell),AXL,0.015214426
+Myocyte (NMJ-rich),AXL,0.015187027
+Epithelial cell (suprabasal keratinocyte),AXL,0.009724759
+Myocyte (sk. muscle),AXL,0.0079285875
+Melanocyte,AXL,0.007458151
+Epithelial cell (mature keratinocyte),AXL,0.006466652

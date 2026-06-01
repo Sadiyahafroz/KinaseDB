@@ -1,0 +1,60 @@
+tissue,cell_type,gene_name,mean_expression,pct_expressing
+lung,Immune (myeloid),KSR1,1.3200363,18.08493195605837
+esophagusmucosa,Immune (myeloid),KSR1,1.2108843,10.515021459227468
+esophagusmucosa,Epithelial cell,KSR1,1.1731533,9.12583357494926
+esophagusmuscularis,Endothelial cell,KSR1,1.0996978,7.419861017709034
+esophagusmucosa,Fibroblast,KSR1,1.0670103,6.891651865008881
+skin,Epithelial cell,KSR1,1.2926829,6.810631229235881
+lung,Fibroblast,KSR1,1.0736842,6.436314363143632
+esophagusmucosa,Muscle,KSR1,1.09375,6.387225548902195
+esophagusmuscularis,Adipocyte,KSR1,1.0,6.285714285714287
+esophagusmucosa,Stromal,KSR1,1.1,6.066734074823053
+esophagusmuscularis,Immune (lymphocyte),KSR1,1.1111112,5.980066445182724
+esophagusmucosa,Immune (lymphocyte),KSR1,1.1682243,5.885588558855885
+esophagusmucosa,Endothelial cell,KSR1,1.0751879,5.686190679777683
+breast,Immune (myeloid),KSR1,1.2105263,5.307262569832402
+breast,Endothelial cell,KSR1,1.0869565,5.221339387060159
+heart,Endothelial cell,KSR1,1.0851064,4.924688932547479
+prostate,Endothelial cell,KSR1,1.1014493,4.883227176220808
+lung,Endothelial cell,KSR1,1.0615385,4.734158776402039
+heart,Immune (lymphocyte),KSR1,1.0625,4.584527220630372
+lung,Muscle,KSR1,1.0,4.294478527607362
+lung,Immune (lymphocyte),KSR1,1.032258,4.275862068965517
+heart,Fibroblast,KSR1,1.0860759,4.25325724130505
+heart,Immune (myeloid),KSR1,1.0590405,4.235036724488201
+heart,Adipocyte,KSR1,1.0,4.145077720207254
+prostate,Immune (myeloid),KSR1,1.1190476,4.085603112840467
+esophagusmuscularis,Immune (myeloid),KSR1,1.0789474,3.847451906851165
+prostate,Fibroblast,KSR1,1.0952381,3.677758318739054
+lung,Epithelial cell,KSR1,1.0936073,3.638629283489096
+breast,Fibroblast,KSR1,1.137931,3.5409035409035408
+skin,Fibroblast,KSR1,1.0,3.402646502835539
+breast,Muscle,KSR1,1.0,3.289473684210526
+skin,Muscle,KSR1,1.0,3.225806451612903
+prostate,Muscle,KSR1,1.125,3.2099866250557287
+skeletalmuscle,Adipocyte,KSR1,1.0,3.1446540880503147
+skin,Endothelial cell,KSR1,1.125,3.1280547409579667
+skeletalmuscle,Immune (myeloid),KSR1,1.0,3.120759837177748
+esophagusmucosa,Glia,KSR1,1.0,3.076923076923077
+heart,Glia,KSR1,1.0,3.02013422818792
+prostate,Glia,KSR1,1.5,2.985074626865672
+prostate,Epithelial cell,KSR1,1.080597,2.9038269839206
+esophagusmuscularis,Glia,KSR1,1.1071428,2.88659793814433
+skin,Other,KSR1,1.2307693,2.8761061946902653
+skeletalmuscle,Endothelial cell,KSR1,1.0789474,2.854996243425996
+prostate,Immune (lymphocyte),KSR1,1.0526316,2.785923753665689
+esophagusmuscularis,Muscle,KSR1,1.094763,2.696886138946802
+esophagusmuscularis,Fibroblast,KSR1,1.0467626,2.670765683543088
+skin,Immune (lymphocyte),KSR1,1.0,2.666666666666667
+skeletalmuscle,Immune (lymphocyte),KSR1,1.0,2.0
+breast,Adipocyte,KSR1,1.0571429,1.9875070982396368
+heart,Muscle,KSR1,1.0683761,1.9396551724137927
+breast,Epithelial cell,KSR1,1.1188118,1.7416795999310226
+skin,Epithelial cell (keratinocyte),KSR1,1.1212121,1.694915254237288
+skin,Immune (myeloid),KSR1,1.0,1.675977653631285
+skeletalmuscle,Muscle,KSR1,1.0106101,1.670284878826813
+skin,Adipocyte,KSR1,1.0,1.6129032258064515
+skeletalmuscle,Fibroblast,KSR1,1.0,1.1440107671601614
+skin,Melanocyte,KSR1,1.0,1.1029411764705883
+esophagusmuscularis,Neuron,KSR1,0.0,0.0
+skeletalmuscle,Glia,KSR1,0.0,0.0

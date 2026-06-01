@@ -1,0 +1,44 @@
+cell_type,gene_name,expression
+Adipocyte,CAMK1,0.2817433
+Endothelial cell (lymphatic),CAMK1,0.18628353
+Neuronal,CAMK1,0.17348714
+Myocyte (smooth muscle),CAMK1,0.15085545
+Immune (DC/macrophage),CAMK1,0.14656603
+Pericyte/SMC,CAMK1,0.12455127
+Immune (mast cell),CAMK1,0.10918504
+Myofibroblast,CAMK1,0.09957335
+Endothelial cell (vascular),CAMK1,0.09705608
+Fibroblast,CAMK1,0.08477369
+Immune (Langerhans),CAMK1,0.08455182
+Schwann cell,CAMK1,0.081380874
+ICCs,CAMK1,0.07265471
+Epithelial cell (luminal),CAMK1,0.068817794
+Epithelial cell (club),CAMK1,0.068437986
+Epithelial cell (Hillock),CAMK1,0.06687146
+Immune (NK cell),CAMK1,0.065588534
+Epithelial cell (alveolar type I),CAMK1,0.06395342
+Immune (alveolar macrophage),CAMK1,0.061477665
+Epithelial cell (alveolar type II),CAMK1,0.06035027
+Epithelial cell (basal),CAMK1,0.0573443
+Myocyte (NMJ-rich),CAMK1,0.05278278
+Myocyte (cardiac),CAMK1,0.048814278
+"Myocyte (cardiac, cytoplasmic)",CAMK1,0.048573513
+Immune (B cell),CAMK1,0.044703614
+Immune (T cell),CAMK1,0.04423601
+Satellite cell,CAMK1,0.033665974
+Epithelial cell (ciliated),CAMK1,0.032771684
+Myoepithelial (basal),CAMK1,0.029665856
+Myocyte (sk. muscle),CAMK1,0.026336346
+Mucous cell,CAMK1,0.026150405
+"Myocyte (sk. muscle, cytoplasmic)",CAMK1,0.023424765
+Melanocyte,CAMK1,0.022365104
+Sweat gland cell,CAMK1,0.019834174
+Sebaceous gland cell,CAMK1,0.019002557
+Epithelial cell (suprabasal),CAMK1,0.010381269
+Epithelial cell (squamous),CAMK1,0.009357775
+Epithelial cell (basal keratinocyte),CAMK1,0.007066973
+Epithelial cell (cornified keratinocyte),CAMK1,0.0
+Immune (DC),CAMK1,0.0
+Epithelial cell (mature keratinocyte),CAMK1,0.0
+Epithelial cell (suprabasal keratinocyte),CAMK1,0.0
+Neuroendocrine,CAMK1,0.0

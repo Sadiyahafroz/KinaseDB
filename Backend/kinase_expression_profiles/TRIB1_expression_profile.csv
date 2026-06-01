@@ -1,0 +1,44 @@
+cell_type,gene_name,expression
+Immune (DC),TRIB1,0.30655545
+Epithelial cell (squamous),TRIB1,0.26394695
+Adipocyte,TRIB1,0.1544643
+Epithelial cell (suprabasal),TRIB1,0.10445863
+"Myocyte (cardiac, cytoplasmic)",TRIB1,0.096261546
+Endothelial cell (lymphatic),TRIB1,0.082518764
+Myocyte (cardiac),TRIB1,0.076208375
+Neuroendocrine,TRIB1,0.073009044
+"Myocyte (sk. muscle, cytoplasmic)",TRIB1,0.06249318
+Immune (alveolar macrophage),TRIB1,0.05401965
+Epithelial cell (luminal),TRIB1,0.05401882
+Immune (DC/macrophage),TRIB1,0.0526105
+Epithelial cell (club),TRIB1,0.049320456
+Myocyte (smooth muscle),TRIB1,0.04027768
+Epithelial cell (alveolar type II),TRIB1,0.039359532
+ICCs,TRIB1,0.037992105
+Sweat gland cell,TRIB1,0.03716301
+Melanocyte,TRIB1,0.035885938
+Schwann cell,TRIB1,0.034555174
+Epithelial cell (alveolar type I),TRIB1,0.02766914
+Endothelial cell (vascular),TRIB1,0.02607947
+Immune (B cell),TRIB1,0.025792139
+Epithelial cell (Hillock),TRIB1,0.020259047
+Mucous cell,TRIB1,0.020014824
+Pericyte/SMC,TRIB1,0.018579861
+Epithelial cell (basal),TRIB1,0.017371356
+Fibroblast,TRIB1,0.016984047
+Myofibroblast,TRIB1,0.013654238
+Myoepithelial (basal),TRIB1,0.012025674
+Epithelial cell (ciliated),TRIB1,0.011428949
+Myocyte (sk. muscle),TRIB1,0.009386823
+Satellite cell,TRIB1,0.008849174
+Immune (T cell),TRIB1,0.008715329
+Immune (NK cell),TRIB1,0.008450507
+Immune (mast cell),TRIB1,0.007840329
+Epithelial cell (basal keratinocyte),TRIB1,0.0038623712
+Epithelial cell (cornified keratinocyte),TRIB1,0.0
+Epithelial cell (suprabasal keratinocyte),TRIB1,0.0
+Epithelial cell (mature keratinocyte),TRIB1,0.0
+Immune (Langerhans),TRIB1,0.0
+Myocyte (NMJ-rich),TRIB1,0.0
+Neuronal,TRIB1,0.0
+Sebaceous gland cell,TRIB1,0.0

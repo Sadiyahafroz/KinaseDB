@@ -1,0 +1,230 @@
+tissue,cell_type,gene_name,mean_expression,pct_expressing
+adipose tissue,adipocytes,PRAG1,52.2,100.0
+adipose tissue,b-cells,PRAG1,6.6,100.0
+adipose tissue,dendritic cells,PRAG1,8.1,100.0
+adipose tissue,fibroblasts,PRAG1,0.15000000000000002,100.0
+adipose tissue,macrophages,PRAG1,4.666666666666667,100.0
+adipose tissue,monocytes,PRAG1,0.9,100.0
+adipose tissue,nk-cells,PRAG1,7.95,100.0
+adipose tissue,schwann cells,PRAG1,7.4,100.0
+adipose tissue,smooth muscle cells,PRAG1,0.0,0.0
+adipose tissue,t-cells,PRAG1,7.2857142857142865,100.0
+bone marrow,b-cells,PRAG1,25.95,100.0
+bone marrow,erythroid cells,PRAG1,1.5,100.0
+bone marrow,macrophages,PRAG1,7.1,100.0
+bone marrow,plasma cells,PRAG1,3.0,100.0
+bone marrow,t-cells,PRAG1,11.16,100.0
+brain,astrocytes,PRAG1,22.3,100.0
+brain,excitatory neurons,PRAG1,36.776923076923076,100.0
+brain,inhibitory neurons,PRAG1,7.207142857142857,100.0
+brain,microglial cells,PRAG1,33.1,100.0
+brain,oligodendrocyte precursor cells,PRAG1,10.8,100.0
+brain,oligodendrocytes,PRAG1,2.6,100.0
+breast,adipocytes,PRAG1,34.4,100.0
+breast,breast glandular cells,PRAG1,13.12857142857143,100.0
+breast,breast myoepithelial cells,PRAG1,8.6,100.0
+breast,endothelial cells,PRAG1,3.5,100.0
+breast,fibroblasts,PRAG1,1.7666666666666666,100.0
+breast,macrophages,PRAG1,9.600000000000001,100.0
+breast,smooth muscle cells,PRAG1,1.4,100.0
+breast,t-cells,PRAG1,10.24,100.0
+bronchus,basal respiratory cells,PRAG1,5.3,100.0
+bronchus,ciliated cells,PRAG1,3.6,100.0
+bronchus,club cells,PRAG1,8.120000000000001,100.0
+bronchus,ionocytes,PRAG1,10.3,100.0
+bronchus,smooth muscle cells,PRAG1,0.0,0.0
+colon,distal enterocytes,PRAG1,35.46666666666666,75.0
+colon,enteroendocrine cells,PRAG1,15.6,100.0
+colon,intestinal goblet cells,PRAG1,13.8,100.0
+colon,paneth cells,PRAG1,10.9,100.0
+colon,t-cells,PRAG1,4.9,100.0
+colon,undifferentiated cells,PRAG1,13.066666666666668,100.0
+endometrium,ciliated cells,PRAG1,2.9,100.0
+endometrium,endometrial stromal cells,PRAG1,1.6875,100.0
+endometrium,endothelial cells,PRAG1,8.1,100.0
+endometrium,glandular and luminal cells,PRAG1,1.881818181818182,100.0
+endometrium,macrophages,PRAG1,3.7,100.0
+endometrium,smooth muscle cells,PRAG1,6.2,100.0
+endometrium,t-cells,PRAG1,4.8,100.0
+esophagus,b-cells,PRAG1,35.4,100.0
+esophagus,basal squamous epithelial cells,PRAG1,7.3,100.0
+esophagus,endothelial cells,PRAG1,2.8,50.0
+esophagus,fibroblasts,PRAG1,0.4,33.33333333333333
+esophagus,macrophages,PRAG1,10.3,100.0
+esophagus,plasma cells,PRAG1,0.0,0.0
+esophagus,schwann cells,PRAG1,0.0,0.0
+esophagus,smooth muscle cells,PRAG1,0.0,0.0
+esophagus,squamous epithelial cells,PRAG1,4.866666666666666,100.0
+esophagus,t-cells,PRAG1,9.7,100.0
+eye,bipolar cells,PRAG1,0.0,0.0
+eye,cone photoreceptor cells,PRAG1,0.0,0.0
+eye,horizontal cells,PRAG1,1.9,100.0
+eye,muller glia cells,PRAG1,2.3000000000000003,75.0
+eye,rod photoreceptor cells,PRAG1,0.0,0.0
+fallopian tube,ciliated cells,PRAG1,9.9,100.0
+fallopian tube,endothelial cells,PRAG1,6.8,100.0
+fallopian tube,fibroblasts,PRAG1,2.4,83.33333333333334
+fallopian tube,granulocytes,PRAG1,17.9,100.0
+fallopian tube,lymphatic endothelial cells,PRAG1,16.8,100.0
+fallopian tube,macrophages,PRAG1,4.85,100.0
+fallopian tube,neutrophils,PRAG1,2.8,100.0
+fallopian tube,plasma cells,PRAG1,1.0,100.0
+fallopian tube,secretory cells,PRAG1,17.5,100.0
+fallopian tube,smooth muscle cells,PRAG1,2.8333333333333335,100.0
+fallopian tube,t-cells,PRAG1,5.924999999999999,100.0
+heart muscle,cardiomyocytes,PRAG1,0.425,80.0
+heart muscle,endothelial cells,PRAG1,61.55,100.0
+heart muscle,fibroblasts,PRAG1,0.0,0.0
+heart muscle,smooth muscle cells,PRAG1,7.3,100.0
+kidney,b-cells,PRAG1,5.2,100.0
+kidney,collecting duct cells,PRAG1,0.0,0.0
+kidney,distal tubular cells,PRAG1,0.0,0.0
+kidney,macrophages,PRAG1,2.7,100.0
+kidney,proximal tubular cells,PRAG1,2.925,100.0
+kidney,t-cells,PRAG1,2.7,100.0
+liver,b-cells,PRAG1,0.0,0.0
+liver,cholangiocytes,PRAG1,19.1,100.0
+liver,endothelial cells,PRAG1,22.7,100.0
+liver,erythroid cells,PRAG1,7.0,100.0
+liver,fibroblasts,PRAG1,28.5,100.0
+liver,hepatocytes,PRAG1,1.125,80.0
+liver,kupffer cells,PRAG1,4.925,100.0
+liver,plasma cells,PRAG1,1.5,100.0
+liver,smooth muscle cells,PRAG1,15.7,100.0
+liver,t-cells,PRAG1,10.049999999999999,100.0
+lung,alveolar cells type 1,PRAG1,21.45,100.0
+lung,alveolar cells type 2,PRAG1,5.366666666666667,75.0
+lung,b-cells,PRAG1,22.8,100.0
+lung,ciliated cells,PRAG1,4.0,50.0
+lung,club cells,PRAG1,9.0,100.0
+lung,endothelial cells,PRAG1,1.7600000000000002,100.0
+lung,fibroblasts,PRAG1,2.6,100.0
+lung,granulocytes,PRAG1,18.2,100.0
+lung,macrophages,PRAG1,14.728571428571428,100.0
+lung,smooth muscle cells,PRAG1,5.9,100.0
+lung,t-cells,PRAG1,7.5,100.0
+lymph node,b-cells,PRAG1,30.3,100.0
+lymph node,mixed cell types,PRAG1,9.9,100.0
+lymph node,t-cells,PRAG1,14.066666666666665,100.0
+ovary,endothelial cells,PRAG1,8.1,100.0
+ovary,granulosa cells,PRAG1,0.5,100.0
+ovary,lymphatic endothelial cells,PRAG1,5.5,100.0
+ovary,mixed immune cells,PRAG1,6.9,100.0
+ovary,oocytes,PRAG1,0.0,0.0
+ovary,ovarian stromal cells,PRAG1,3.433333333333333,100.0
+ovary,smooth muscle cells,PRAG1,0.8666666666666666,100.0
+pancreas,ductal cells,PRAG1,13.14,100.0
+pancreas,endothelial cells,PRAG1,2.6,100.0
+pancreas,exocrine glandular cells,PRAG1,9.08,100.0
+pancreas,fibroblasts,PRAG1,5.1,100.0
+pancreas,macrophages,PRAG1,6.2,100.0
+pancreas,mixed cell types,PRAG1,6.8,66.66666666666666
+pancreas,mixed immune cells,PRAG1,1.9,100.0
+pancreas,pancreatic endocrine cells,PRAG1,1.7,100.0
+pbmc,b-cells,PRAG1,9.2,100.0
+pbmc,dendritic cells,PRAG1,21.6,100.0
+pbmc,macrophages,PRAG1,4.3,100.0
+pbmc,monocytes,PRAG1,7.4,100.0
+pbmc,nk-cells,PRAG1,4.4,100.0
+pbmc,platelets,PRAG1,0.0,0.0
+pbmc,t-cells,PRAG1,20.979999999999997,100.0
+placenta,cytotrophoblasts,PRAG1,6.4142857142857155,100.0
+placenta,endothelial cells,PRAG1,4.5,100.0
+placenta,extravillous trophoblasts,PRAG1,7.366666666666666,100.0
+placenta,fibroblasts,PRAG1,7.966666666666666,100.0
+placenta,hofbauer cells,PRAG1,12.0,100.0
+placenta,mixed immune cells,PRAG1,2.0,100.0
+placenta,smooth muscle cells,PRAG1,5.659999999999999,83.33333333333334
+placenta,syncytiotrophoblasts,PRAG1,0.9,100.0
+placenta,t-cells,PRAG1,5.7,100.0
+prostate,basal prostatic cells,PRAG1,2.35,100.0
+prostate,club cells,PRAG1,6.3,100.0
+prostate,endothelial cells,PRAG1,4.0,100.0
+prostate,fibroblasts,PRAG1,0.7,100.0
+prostate,macrophages,PRAG1,16.9,100.0
+prostate,mixed cell types,PRAG1,3.4333333333333336,100.0
+prostate,prostatic glandular cells,PRAG1,1.4,50.0
+prostate,smooth muscle cells,PRAG1,1.8,100.0
+prostate,t-cells,PRAG1,7.8999999999999995,100.0
+rectum,distal enterocytes,PRAG1,31.1,100.0
+rectum,enteroendocrine cells,PRAG1,6.7,100.0
+rectum,intestinal goblet cells,PRAG1,16.65,100.0
+rectum,mixed immune cells,PRAG1,2.3,100.0
+rectum,paneth cells,PRAG1,8.7,100.0
+rectum,undifferentiated cells,PRAG1,8.25,100.0
+salivary gland,b-cells,PRAG1,32.85,100.0
+salivary gland,endothelial cells,PRAG1,10.5,100.0
+salivary gland,fibroblasts,PRAG1,1.5666666666666667,100.0
+salivary gland,macrophages,PRAG1,14.8,100.0
+salivary gland,mixed immune cells,PRAG1,21.8,100.0
+salivary gland,mucus glandular cells,PRAG1,14.95,100.0
+salivary gland,plasma cells,PRAG1,2.7,100.0
+salivary gland,salivary duct cells,PRAG1,16.8,100.0
+salivary gland,serous glandular cells,PRAG1,6.1,100.0
+salivary gland,smooth muscle cells,PRAG1,1.3,100.0
+salivary gland,t-cells,PRAG1,15.75,100.0
+skeletal muscle,endothelial cells,PRAG1,41.0,100.0
+skeletal muscle,fibroblasts,PRAG1,0.62,55.55555555555556
+skeletal muscle,macrophages,PRAG1,5.15,100.0
+skeletal muscle,mixed cell types,PRAG1,0.4,100.0
+skeletal muscle,skeletal myocytes,PRAG1,2.9,100.0
+skeletal muscle,smooth muscle cells,PRAG1,11.2,100.0
+skeletal muscle,t-cells,PRAG1,6.8,100.0
+skin,b-cells,PRAG1,1.7,100.0
+skin,basal keratinocytes,PRAG1,2.7,100.0
+skin,endothelial cells,PRAG1,4.266666666666667,100.0
+skin,fibroblasts,PRAG1,0.30000000000000004,50.0
+skin,granulocytes,PRAG1,0.0,0.0
+skin,langerhans cells,PRAG1,6.0,100.0
+skin,macrophages,PRAG1,10.0,100.0
+skin,melanocytes,PRAG1,0.0,0.0
+skin,smooth muscle cells,PRAG1,0.8,33.33333333333333
+skin,suprabasal keratinocytes,PRAG1,4.5,100.0
+skin,t-cells,PRAG1,3.2,100.0
+small intestine,enteroendocrine cells,PRAG1,17.2,100.0
+small intestine,intestinal goblet cells,PRAG1,19.299999999999997,100.0
+small intestine,mixed immune cells,PRAG1,0.0,0.0
+small intestine,paneth cells,PRAG1,6.9,100.0
+small intestine,proximal enterocytes,PRAG1,21.86,100.0
+small intestine,undifferentiated cells,PRAG1,8.433333333333332,100.0
+spleen,b-cells,PRAG1,13.95,100.0
+spleen,macrophages,PRAG1,0.0,0.0
+spleen,plasma cells,PRAG1,1.0,100.0
+spleen,t-cells,PRAG1,6.4,80.0
+stomach,b-cells,PRAG1,16.9,100.0
+stomach,fibroblasts,PRAG1,0.0,0.0
+stomach,gastric mucus-secreting cells,PRAG1,4.1,100.0
+stomach,macrophages,PRAG1,0.0,0.0
+stomach,plasma cells,PRAG1,2.1,100.0
+stomach,t-cells,PRAG1,9.774999999999999,100.0
+testis,early spermatids,PRAG1,1.3,100.0
+testis,endothelial cells,PRAG1,12.8,100.0
+testis,late spermatids,PRAG1,1.04,71.42857142857143
+testis,leydig cells,PRAG1,0.0,0.0
+testis,macrophages,PRAG1,12.4,100.0
+testis,peritubular cells,PRAG1,0.0,0.0
+testis,sertoli cells,PRAG1,0.0,0.0
+testis,spermatocytes,PRAG1,0.39999999999999997,100.0
+testis,spermatogonia,PRAG1,1.25,100.0
+thymus,b-cells,PRAG1,30.049999999999997,100.0
+thymus,endothelial cells,PRAG1,14.333333333333334,100.0
+thymus,fibroblasts,PRAG1,1.5999999999999999,100.0
+thymus,macrophages,PRAG1,8.2,100.0
+thymus,mesothelial cells,PRAG1,4.2,100.0
+thymus,plasma cells,PRAG1,1.65,66.66666666666666
+thymus,smooth muscle cells,PRAG1,1.4000000000000001,100.0
+thymus,t-cells,PRAG1,19.225,100.0
+tongue,basal keratinocytes,PRAG1,10.280000000000001,100.0
+tongue,endothelial cells,PRAG1,5.7,100.0
+tongue,granulocytes,PRAG1,24.3,100.0
+tongue,macrophages,PRAG1,6.8,100.0
+tongue,serous glandular cells,PRAG1,0.0,0.0
+tongue,smooth muscle cells,PRAG1,0.0,0.0
+tongue,suprabasal keratinocytes,PRAG1,9.4,100.0
+tongue,t-cells,PRAG1,9.45,100.0
+vascular,endothelial cells,PRAG1,14.766666666666666,75.0
+vascular,fibroblasts,PRAG1,0.6666666666666666,100.0
+vascular,macrophages,PRAG1,11.2,100.0
+vascular,schwann cells,PRAG1,0.5,100.0
+vascular,smooth muscle cells,PRAG1,0.5999999999999999,66.66666666666666
+vascular,t-cells,PRAG1,11.3,100.0

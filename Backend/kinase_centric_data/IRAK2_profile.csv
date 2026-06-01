@@ -1,0 +1,60 @@
+tissue,cell_type,gene_name,mean_expression,pct_expressing
+esophagusmuscularis,Adipocyte,IRAK2,1.1304348,13.142857142857142
+skeletalmuscle,Muscle,IRAK2,1.2897768,12.307828629657523
+skin,Adipocyte,IRAK2,1.1428572,11.29032258064516
+skin,Endothelial cell,IRAK2,1.2222222,8.797653958944283
+esophagusmucosa,Epithelial cell,IRAK2,1.2570693,8.458973615540737
+lung,Endothelial cell,IRAK2,1.1125541,8.4122359796067
+esophagusmuscularis,Neuron,IRAK2,1.0,8.0
+lung,Immune (myeloid),IRAK2,1.123431,7.837350385309066
+esophagusmuscularis,Endothelial cell,IRAK2,1.1354467,7.778524994395876
+breast,Adipocyte,IRAK2,1.097561,6.984667802385008
+prostate,Epithelial cell,IRAK2,1.2462217,6.882503358904348
+prostate,Endothelial cell,IRAK2,1.1604278,6.617126680820948
+breast,Endothelial cell,IRAK2,1.0357143,6.3564131668558455
+lung,Muscle,IRAK2,1.0,6.134969325153374
+prostate,Glia,IRAK2,1.0,5.970149253731343
+breast,Muscle,IRAK2,1.0,5.921052631578947
+breast,Immune (myeloid),IRAK2,1.0,5.865921787709497
+esophagusmucosa,Immune (myeloid),IRAK2,1.1875,5.722460658082976
+skeletalmuscle,Glia,IRAK2,1.0,5.714285714285714
+esophagusmucosa,Endothelial cell,IRAK2,1.0786517,5.707567336468576
+heart,Adipocyte,IRAK2,1.3636364,5.699481865284974
+lung,Epithelial cell,IRAK2,1.1071428,5.466251298026998
+skeletalmuscle,Immune (myeloid),IRAK2,1.1081082,5.020352781546811
+skeletalmuscle,Endothelial cell,IRAK2,1.0923077,4.883546205860256
+prostate,Immune (lymphocyte),IRAK2,1.09375,4.69208211143695
+esophagusmuscularis,Glia,IRAK2,1.1777778,4.639175257731959
+lung,Fibroblast,IRAK2,1.0757576,4.471544715447155
+esophagusmucosa,Stromal,IRAK2,1.1590909,4.448938321536906
+prostate,Immune (myeloid),IRAK2,1.0454545,4.280155642023346
+heart,Muscle,IRAK2,1.0833334,4.277188328912467
+esophagusmuscularis,Immune (myeloid),IRAK2,1.2439024,4.151198110023625
+skin,Immune (lymphocyte),IRAK2,1.0,4.0
+heart,Endothelial cell,IRAK2,1.1513158,3.98166339227243
+heart,Immune (lymphocyte),IRAK2,1.1481482,3.8681948424068766
+lung,Immune (lymphocyte),IRAK2,1.0714285,3.8620689655172415
+skeletalmuscle,Fibroblast,IRAK2,1.0497738,3.718034993270525
+esophagusmuscularis,Immune (lymphocyte),IRAK2,1.0,3.654485049833888
+esophagusmuscularis,Muscle,IRAK2,1.0589318,3.651893200618737
+heart,Immune (myeloid),IRAK2,1.2241379,3.625566494764807
+skin,Epithelial cell,IRAK2,1.0,3.488372093023256
+prostate,Muscle,IRAK2,1.1025641,3.4774855104770395
+skin,Immune (myeloid),IRAK2,1.1666666,3.35195530726257
+esophagusmucosa,Immune (lymphocyte),IRAK2,1.1525424,3.2453245324532456
+heart,Fibroblast,IRAK2,1.0631229,3.241089695272962
+skeletalmuscle,Adipocyte,IRAK2,1.0,3.1446540880503147
+esophagusmuscularis,Fibroblast,IRAK2,1.0648148,3.112690940532232
+skeletalmuscle,Immune (lymphocyte),IRAK2,1.0,3.0
+skin,Melanocyte,IRAK2,1.125,2.941176470588235
+breast,Epithelial cell,IRAK2,1.0476191,2.897051215726849
+skin,Other,IRAK2,1.0,2.8761061946902653
+heart,Glia,IRAK2,1.0,2.348993288590604
+skin,Epithelial cell (keratinocyte),IRAK2,1.0476191,2.157164869029276
+prostate,Fibroblast,IRAK2,1.0454545,1.926444833625219
+skin,Fibroblast,IRAK2,1.0,1.890359168241966
+breast,Fibroblast,IRAK2,1.1333333,1.831501831501832
+skin,Muscle,IRAK2,1.0,1.6129032258064515
+esophagusmucosa,Muscle,IRAK2,1.0,1.596806387225549
+esophagusmucosa,Fibroblast,IRAK2,1.0625,1.1367673179396092
+esophagusmucosa,Glia,IRAK2,0.0,0.0

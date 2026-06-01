@@ -1,0 +1,60 @@
+tissue,cell_type,gene_name,mean_expression,pct_expressing
+heart,Glia,CAMKV,1.0,0.3355704697986577
+skin,Epithelial cell,CAMKV,1.0,0.1661129568106312
+prostate,Endothelial cell,CAMKV,1.0,0.035385704175513
+esophagusmuscularis,Muscle,CAMKV,1.0,0.0201762055282803
+lung,Epithelial cell,CAMKV,1.0,0.0166147455867082
+skeletalmuscle,Muscle,CAMKV,1.0,0.0088609277391342
+prostate,Epithelial cell,CAMKV,1.0,0.0043340701252546
+breast,Fibroblast,CAMKV,0.0,0.0
+breast,Immune (myeloid),CAMKV,0.0,0.0
+breast,Muscle,CAMKV,0.0,0.0
+breast,Adipocyte,CAMKV,0.0,0.0
+esophagusmucosa,Immune (lymphocyte),CAMKV,0.0,0.0
+esophagusmucosa,Glia,CAMKV,0.0,0.0
+esophagusmucosa,Immune (myeloid),CAMKV,0.0,0.0
+esophagusmucosa,Muscle,CAMKV,0.0,0.0
+esophagusmuscularis,Endothelial cell,CAMKV,0.0,0.0
+esophagusmuscularis,Fibroblast,CAMKV,0.0,0.0
+esophagusmucosa,Stromal,CAMKV,0.0,0.0
+esophagusmuscularis,Adipocyte,CAMKV,0.0,0.0
+esophagusmuscularis,Immune (lymphocyte),CAMKV,0.0,0.0
+esophagusmuscularis,Glia,CAMKV,0.0,0.0
+esophagusmuscularis,Neuron,CAMKV,0.0,0.0
+esophagusmucosa,Endothelial cell,CAMKV,0.0,0.0
+esophagusmucosa,Epithelial cell,CAMKV,0.0,0.0
+esophagusmucosa,Fibroblast,CAMKV,0.0,0.0
+breast,Endothelial cell,CAMKV,0.0,0.0
+breast,Epithelial cell,CAMKV,0.0,0.0
+heart,Immune (lymphocyte),CAMKV,0.0,0.0
+heart,Fibroblast,CAMKV,0.0,0.0
+heart,Endothelial cell,CAMKV,0.0,0.0
+heart,Adipocyte,CAMKV,0.0,0.0
+esophagusmuscularis,Immune (myeloid),CAMKV,0.0,0.0
+lung,Immune (lymphocyte),CAMKV,0.0,0.0
+lung,Fibroblast,CAMKV,0.0,0.0
+heart,Immune (myeloid),CAMKV,0.0,0.0
+lung,Muscle,CAMKV,0.0,0.0
+lung,Immune (myeloid),CAMKV,0.0,0.0
+prostate,Fibroblast,CAMKV,0.0,0.0
+prostate,Glia,CAMKV,0.0,0.0
+prostate,Immune (lymphocyte),CAMKV,0.0,0.0
+prostate,Immune (myeloid),CAMKV,0.0,0.0
+heart,Muscle,CAMKV,0.0,0.0
+lung,Endothelial cell,CAMKV,0.0,0.0
+skeletalmuscle,Adipocyte,CAMKV,0.0,0.0
+prostate,Muscle,CAMKV,0.0,0.0
+skeletalmuscle,Glia,CAMKV,0.0,0.0
+skeletalmuscle,Endothelial cell,CAMKV,0.0,0.0
+skeletalmuscle,Immune (lymphocyte),CAMKV,0.0,0.0
+skeletalmuscle,Immune (myeloid),CAMKV,0.0,0.0
+skin,Adipocyte,CAMKV,0.0,0.0
+skeletalmuscle,Fibroblast,CAMKV,0.0,0.0
+skin,Endothelial cell,CAMKV,0.0,0.0
+skin,Epithelial cell (keratinocyte),CAMKV,0.0,0.0
+skin,Fibroblast,CAMKV,0.0,0.0
+skin,Immune (lymphocyte),CAMKV,0.0,0.0
+skin,Immune (myeloid),CAMKV,0.0,0.0
+skin,Melanocyte,CAMKV,0.0,0.0
+skin,Muscle,CAMKV,0.0,0.0
+skin,Other,CAMKV,0.0,0.0

@@ -1,0 +1,44 @@
+cell_type,gene_name,expression
+Adipocyte,TEX14,0.36386377
+Myoepithelial (basal),TEX14,0.3513426
+Epithelial cell (ciliated),TEX14,0.30624837
+Immune (alveolar macrophage),TEX14,0.29341143
+Mucous cell,TEX14,0.2644578
+ICCs,TEX14,0.2527669
+Sweat gland cell,TEX14,0.20386922
+Immune (mast cell),TEX14,0.20345509
+Immune (B cell),TEX14,0.1887725
+Immune (DC),TEX14,0.18801226
+Endothelial cell (vascular),TEX14,0.18676654
+Myocyte (smooth muscle),TEX14,0.17585073
+Epithelial cell (alveolar type II),TEX14,0.17298533
+Melanocyte,TEX14,0.16085146
+Epithelial cell (luminal),TEX14,0.1605156
+Epithelial cell (alveolar type I),TEX14,0.15935692
+Pericyte/SMC,TEX14,0.15933721
+Immune (Langerhans),TEX14,0.1394658
+Sebaceous gland cell,TEX14,0.13810271
+Immune (DC/macrophage),TEX14,0.13766286
+Fibroblast,TEX14,0.12756176
+Epithelial cell (suprabasal keratinocyte),TEX14,0.123797774
+Epithelial cell (suprabasal),TEX14,0.11682398
+Epithelial cell (cornified keratinocyte),TEX14,0.11257934
+Satellite cell,TEX14,0.108921446
+Epithelial cell (club),TEX14,0.10885144
+Myocyte (cardiac),TEX14,0.10866292
+Epithelial cell (basal keratinocyte),TEX14,0.10734496
+Myocyte (NMJ-rich),TEX14,0.10135571
+Epithelial cell (mature keratinocyte),TEX14,0.0988772
+Schwann cell,TEX14,0.09525552
+Immune (T cell),TEX14,0.09273343
+Myofibroblast,TEX14,0.090031795
+Immune (NK cell),TEX14,0.08804609
+Myocyte (sk. muscle),TEX14,0.081046954
+Endothelial cell (lymphatic),TEX14,0.07660262
+Epithelial cell (Hillock),TEX14,0.07617624
+Epithelial cell (basal),TEX14,0.07600886
+Neuroendocrine,TEX14,0.045067217
+Epithelial cell (squamous),TEX14,0.043060668
+"Myocyte (cardiac, cytoplasmic)",TEX14,0.019693542
+"Myocyte (sk. muscle, cytoplasmic)",TEX14,0.008136899
+Neuronal,TEX14,0.0

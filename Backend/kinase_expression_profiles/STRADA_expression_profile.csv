@@ -1,0 +1,44 @@
+cell_type,gene_name,expression
+Immune (Langerhans),STRADA,0.20773764
+Immune (DC),STRADA,0.04400232
+Sweat gland cell,STRADA,0.042989224
+Epithelial cell (suprabasal keratinocyte),STRADA,0.041460805
+Epithelial cell (mature keratinocyte),STRADA,0.030713266
+Immune (NK cell),STRADA,0.023577219
+Epithelial cell (basal keratinocyte),STRADA,0.020383008
+Myofibroblast,STRADA,0.018408032
+Myoepithelial (basal),STRADA,0.017715072
+Melanocyte,STRADA,0.016993396
+Epithelial cell (ciliated),STRADA,0.015691187
+Epithelial cell (suprabasal),STRADA,0.014016895
+Sebaceous gland cell,STRADA,0.013984533
+Schwann cell,STRADA,0.012723247
+Epithelial cell (squamous),STRADA,0.011599054
+Immune (alveolar macrophage),STRADA,0.011104724
+Endothelial cell (lymphatic),STRADA,0.009638317
+Endothelial cell (vascular),STRADA,0.00797015
+Epithelial cell (luminal),STRADA,0.007641725
+Immune (mast cell),STRADA,0.00756166
+Myocyte (smooth muscle),STRADA,0.007471154
+Epithelial cell (club),STRADA,0.00719481
+Epithelial cell (basal),STRADA,0.0070871674
+Epithelial cell (Hillock),STRADA,0.006695546
+Epithelial cell (alveolar type II),STRADA,0.0056661777
+"Myocyte (cardiac, cytoplasmic)",STRADA,0.0053415117
+Myocyte (cardiac),STRADA,0.0049166796
+Fibroblast,STRADA,0.004395537
+Epithelial cell (alveolar type I),STRADA,0.003860656
+Immune (DC/macrophage),STRADA,0.0037078208
+Immune (T cell),STRADA,0.0036731688
+Mucous cell,STRADA,0.0032928027
+Pericyte/SMC,STRADA,0.0019020776
+Adipocyte,STRADA,0.0012422117
+Myocyte (sk. muscle),STRADA,0.00055453746
+Epithelial cell (cornified keratinocyte),STRADA,0.0
+Immune (B cell),STRADA,0.0
+ICCs,STRADA,0.0
+Myocyte (NMJ-rich),STRADA,0.0
+"Myocyte (sk. muscle, cytoplasmic)",STRADA,0.0
+Neuroendocrine,STRADA,0.0
+Neuronal,STRADA,0.0
+Satellite cell,STRADA,0.0

@@ -1,0 +1,40 @@
+tissue,cell_type,gene_name,mean_expression,pct_expressing
+breast,adipocytes,RPS6KA5,10.55,100.0
+breast,breast glandular cells,RPS6KA5,39.31428571428571,100.0
+breast,breast myoepithelial cells,RPS6KA5,36.3,100.0
+breast,endothelial cells,RPS6KA5,8.8,100.0
+breast,fibroblasts,RPS6KA5,14.233333333333334,100.0
+breast,macrophages,RPS6KA5,25.7,100.0
+breast,smooth muscle cells,RPS6KA5,15.8,100.0
+breast,t-cells,RPS6KA5,35.78000000000001,100.0
+lung,alveolar cells type 1,RPS6KA5,1.6,100.0
+lung,alveolar cells type 2,RPS6KA5,9.6,100.0
+lung,b-cells,RPS6KA5,32.2,100.0
+lung,ciliated cells,RPS6KA5,24.6,100.0
+lung,club cells,RPS6KA5,16.7,100.0
+lung,endothelial cells,RPS6KA5,7.719999999999999,100.0
+lung,fibroblasts,RPS6KA5,3.2,100.0
+lung,granulocytes,RPS6KA5,110.9,100.0
+lung,macrophages,RPS6KA5,21.185714285714287,100.0
+lung,smooth muscle cells,RPS6KA5,12.9,100.0
+lung,t-cells,RPS6KA5,33.9,100.0
+prostate,basal prostatic cells,RPS6KA5,34.7,100.0
+prostate,club cells,RPS6KA5,30.3,100.0
+prostate,endothelial cells,RPS6KA5,30.15,100.0
+prostate,fibroblasts,RPS6KA5,14.5,100.0
+prostate,macrophages,RPS6KA5,19.7,100.0
+prostate,mixed cell types,RPS6KA5,29.866666666666664,100.0
+prostate,prostatic glandular cells,RPS6KA5,14.6,100.0
+prostate,smooth muscle cells,RPS6KA5,19.5,100.0
+prostate,t-cells,RPS6KA5,31.5,100.0
+skin,b-cells,RPS6KA5,16.9,100.0
+skin,basal keratinocytes,RPS6KA5,64.0,100.0
+skin,endothelial cells,RPS6KA5,36.900000000000006,100.0
+skin,fibroblasts,RPS6KA5,29.625,100.0
+skin,granulocytes,RPS6KA5,72.2,100.0
+skin,langerhans cells,RPS6KA5,29.95,100.0
+skin,macrophages,RPS6KA5,25.6,100.0
+skin,melanocytes,RPS6KA5,36.1,100.0
+skin,smooth muscle cells,RPS6KA5,48.833333333333336,100.0
+skin,suprabasal keratinocytes,RPS6KA5,69.3,100.0
+skin,t-cells,RPS6KA5,65.2,100.0

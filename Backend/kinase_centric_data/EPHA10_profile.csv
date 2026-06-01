@@ -1,0 +1,60 @@
+tissue,cell_type,gene_name,mean_expression,pct_expressing
+esophagusmuscularis,Neuron,EPHA10,1.3333334,12.0
+lung,Muscle,EPHA10,1.0,1.8404907975460123
+heart,Glia,EPHA10,1.0,1.342281879194631
+esophagusmuscularis,Glia,EPHA10,1.0769231,1.3402061855670102
+skin,Endothelial cell,EPHA10,1.0,1.270772238514174
+lung,Epithelial cell,EPHA10,1.0144404,1.150571131879543
+heart,Muscle,EPHA10,1.0148149,1.1190318302387268
+heart,Adipocyte,EPHA10,1.0,1.0362694300518136
+lung,Immune (myeloid),EPHA10,1.0363636,0.9017871782259386
+breast,Epithelial cell,EPHA10,1.0208334,0.8277289187790998
+lung,Immune (lymphocyte),EPHA10,1.0,0.8275862068965517
+esophagusmucosa,Stromal,EPHA10,1.0,0.7077856420626896
+prostate,Epithelial cell,EPHA10,1.044586,0.6804490096649763
+skin,Epithelial cell,EPHA10,1.0,0.6644518272425249
+esophagusmuscularis,Immune (lymphocyte),EPHA10,1.0,0.6644518272425249
+esophagusmuscularis,Adipocyte,EPHA10,1.0,0.5714285714285714
+breast,Endothelial cell,EPHA10,1.0,0.5675368898978433
+skin,Immune (myeloid),EPHA10,1.0,0.5586592178770949
+esophagusmuscularis,Muscle,EPHA10,1.0,0.5582083529490887
+prostate,Muscle,EPHA10,1.0833334,0.5349977708426215
+lung,Endothelial cell,EPHA10,1.0,0.5098324836125273
+skeletalmuscle,Muscle,EPHA10,1.0190476,0.46519870630455
+heart,Immune (myeloid),EPHA10,1.0,0.4219409282700421
+skeletalmuscle,Fibroblast,EPHA10,1.0,0.4037685060565276
+skeletalmuscle,Endothelial cell,EPHA10,1.0,0.3756574004507889
+esophagusmucosa,Epithelial cell,EPHA10,1.0,0.3696723688025514
+esophagusmuscularis,Endothelial cell,EPHA10,1.0,0.3586639766868415
+esophagusmuscularis,Immune (myeloid),EPHA10,1.0,0.3374957813027337
+esophagusmuscularis,Fibroblast,EPHA10,1.0,0.3266404073398021
+prostate,Immune (lymphocyte),EPHA10,1.0,0.2932551319648094
+heart,Fibroblast,EPHA10,1.0,0.2907289759879401
+prostate,Endothelial cell,EPHA10,1.125,0.2830856334041047
+skeletalmuscle,Immune (myeloid),EPHA10,1.0,0.2713704206241519
+prostate,Fibroblast,EPHA10,1.0,0.2626970227670753
+heart,Endothelial cell,EPHA10,1.0,0.2488539620170268
+skin,Other,EPHA10,1.0,0.2212389380530973
+skin,Epithelial cell (keratinocyte),EPHA10,1.0,0.2054442732408834
+lung,Fibroblast,EPHA10,1.0,0.2032520325203252
+skin,Fibroblast,EPHA10,1.0,0.1890359168241966
+esophagusmucosa,Endothelial cell,EPHA10,1.0,0.1710132535271483
+heart,Immune (lymphocyte),EPHA10,1.0,0.1432664756446991
+breast,Fibroblast,EPHA10,1.0,0.1221001221001221
+breast,Adipocyte,EPHA10,1.0,0.1135718341851221
+esophagusmucosa,Immune (lymphocyte),EPHA10,1.0,0.11001100110011
+esophagusmucosa,Immune (myeloid),EPHA10,1.0,0.0715307582260371
+esophagusmucosa,Fibroblast,EPHA10,1.0,0.0355239786856127
+esophagusmucosa,Glia,EPHA10,0.0,0.0
+esophagusmucosa,Muscle,EPHA10,0.0,0.0
+breast,Immune (myeloid),EPHA10,0.0,0.0
+breast,Muscle,EPHA10,0.0,0.0
+prostate,Glia,EPHA10,0.0,0.0
+skeletalmuscle,Adipocyte,EPHA10,0.0,0.0
+prostate,Immune (myeloid),EPHA10,0.0,0.0
+skeletalmuscle,Glia,EPHA10,0.0,0.0
+skeletalmuscle,Immune (lymphocyte),EPHA10,0.0,0.0
+skin,Adipocyte,EPHA10,0.0,0.0
+skin,Immune (lymphocyte),EPHA10,0.0,0.0
+skin,Melanocyte,EPHA10,0.0,0.0
+skin,Muscle,EPHA10,0.0,0.0

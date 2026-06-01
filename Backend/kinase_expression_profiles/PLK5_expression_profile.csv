@@ -1,0 +1,44 @@
+cell_type,gene_name,expression
+ICCs,PLK5,0.032401267
+Epithelial cell (alveolar type I),PLK5,0.030480072
+Melanocyte,PLK5,0.026403556
+Immune (mast cell),PLK5,0.026400685
+Immune (alveolar macrophage),PLK5,0.02506435
+Myofibroblast,PLK5,0.02476363
+Fibroblast,PLK5,0.024660842
+Immune (DC/macrophage),PLK5,0.022829352
+Epithelial cell (ciliated),PLK5,0.02234817
+Adipocyte,PLK5,0.022300586
+Epithelial cell (basal keratinocyte),PLK5,0.021650663
+Epithelial cell (alveolar type II),PLK5,0.02090112
+Epithelial cell (mature keratinocyte),PLK5,0.020437099
+Epithelial cell (suprabasal keratinocyte),PLK5,0.020165602
+Satellite cell,PLK5,0.017189186
+Myocyte (cardiac),PLK5,0.017117128
+Epithelial cell (suprabasal),PLK5,0.01602612
+Epithelial cell (club),PLK5,0.01572368
+Myocyte (sk. muscle),PLK5,0.015205067
+Immune (B cell),PLK5,0.015024665
+Myocyte (smooth muscle),PLK5,0.0147368265
+Endothelial cell (vascular),PLK5,0.013748446
+Epithelial cell (basal),PLK5,0.013427297
+Epithelial cell (luminal),PLK5,0.011878648
+Sebaceous gland cell,PLK5,0.011245003
+Epithelial cell (Hillock),PLK5,0.009879519
+Schwann cell,PLK5,0.009694009
+"Myocyte (sk. muscle, cytoplasmic)",PLK5,0.009001295
+Endothelial cell (lymphatic),PLK5,0.008317309
+Immune (T cell),PLK5,0.0079414155
+Immune (NK cell),PLK5,0.006846182
+Pericyte/SMC,PLK5,0.0062659755
+Epithelial cell (squamous),PLK5,0.005031683
+Mucous cell,PLK5,0.003987406
+"Myocyte (cardiac, cytoplasmic)",PLK5,0.0010160595
+Epithelial cell (cornified keratinocyte),PLK5,0.0
+Immune (Langerhans),PLK5,0.0
+Immune (DC),PLK5,0.0
+Myocyte (NMJ-rich),PLK5,0.0
+Myoepithelial (basal),PLK5,0.0
+Neuroendocrine,PLK5,0.0
+Neuronal,PLK5,0.0
+Sweat gland cell,PLK5,0.0

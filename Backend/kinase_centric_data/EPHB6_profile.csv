@@ -1,0 +1,60 @@
+tissue,cell_type,gene_name,mean_expression,pct_expressing
+skin,Other,EPHB6,1.574074,23.893805309734518
+skin,Epithelial cell (keratinocyte),EPHB6,1.4166666,21.57164869029276
+esophagusmucosa,Stromal,EPHB6,1.1568627,10.313447927199192
+prostate,Epithelial cell,EPHB6,1.2875363,7.476270966064232
+skin,Epithelial cell,EPHB6,1.3488373,7.142857142857142
+esophagusmucosa,Fibroblast,EPHB6,1.105,7.104795737122557
+prostate,Muscle,EPHB6,1.1082803,6.999554168524298
+prostate,Fibroblast,EPHB6,1.0877193,4.99124343257443
+esophagusmucosa,Epithelial cell,EPHB6,1.0576923,4.899971006088721
+skin,Fibroblast,EPHB6,1.0526316,3.5916824196597354
+breast,Muscle,EPHB6,1.2,3.289473684210526
+prostate,Glia,EPHB6,1.0,2.985074626865672
+skin,Immune (lymphocyte),EPHB6,1.0,2.666666666666667
+skin,Melanocyte,EPHB6,1.0,2.5735294117647056
+esophagusmucosa,Muscle,EPHB6,1.2727273,2.19560878243513
+lung,Fibroblast,EPHB6,1.0344827,1.9647696476964769
+skeletalmuscle,Adipocyte,EPHB6,1.0,1.8867924528301887
+breast,Epithelial cell,EPHB6,1.1052631,1.6382134850836352
+breast,Adipocyte,EPHB6,1.0,1.2492901760363428
+breast,Immune (myeloid),EPHB6,1.0,1.11731843575419
+skin,Immune (myeloid),EPHB6,2.0,1.11731843575419
+heart,Adipocyte,EPHB6,1.0,1.0362694300518136
+esophagusmuscularis,Fibroblast,EPHB6,1.0222223,0.8646363723700643
+heart,Fibroblast,EPHB6,1.0138888,0.7752772693011737
+breast,Fibroblast,EPHB6,1.0,0.7326007326007326
+esophagusmucosa,Immune (myeloid),EPHB6,1.1,0.7153075822603719
+heart,Immune (myeloid),EPHB6,1.0227273,0.687607438662291
+skeletalmuscle,Immune (myeloid),EPHB6,1.0,0.6784260515603799
+heart,Glia,EPHB6,1.0,0.6711409395973155
+skeletalmuscle,Fibroblast,EPHB6,1.0,0.6561238223418573
+lung,Muscle,EPHB6,1.0,0.6134969325153374
+esophagusmuscularis,Adipocyte,EPHB6,1.0,0.5714285714285714
+esophagusmucosa,Immune (lymphocyte),EPHB6,1.0,0.5500550055005501
+skin,Muscle,EPHB6,4.0,0.5376344086021506
+esophagusmucosa,Endothelial cell,EPHB6,1.0,0.470286447199658
+breast,Endothelial cell,EPHB6,1.0,0.4540295119182747
+esophagusmuscularis,Immune (myeloid),EPHB6,1.0,0.4387445156935539
+heart,Muscle,EPHB6,1.0192307,0.4310344827586206
+heart,Immune (lymphocyte),EPHB6,1.0,0.4297994269340974
+lung,Immune (myeloid),EPHB6,1.0384616,0.426299393343171
+skin,Endothelial cell,EPHB6,1.0,0.3910068426197458
+esophagusmuscularis,Muscle,EPHB6,1.0425532,0.3160938866097249
+prostate,Immune (myeloid),EPHB6,1.0,0.2918287937743191
+esophagusmuscularis,Glia,EPHB6,1.0,0.2061855670103093
+prostate,Endothelial cell,EPHB6,1.2,0.1769285208775654
+prostate,Immune (lymphocyte),EPHB6,1.0,0.1466275659824047
+lung,Immune (lymphocyte),EPHB6,1.0,0.1379310344827586
+skeletalmuscle,Muscle,EPHB6,1.0,0.1107615967391786
+esophagusmuscularis,Endothelial cell,EPHB6,1.0,0.0672494956287827
+lung,Epithelial cell,EPHB6,1.0,0.0498442367601246
+heart,Endothelial cell,EPHB6,1.0,0.0392927308447937
+lung,Endothelial cell,EPHB6,1.0,0.0364166059723233
+esophagusmuscularis,Neuron,EPHB6,0.0,0.0
+esophagusmucosa,Glia,EPHB6,0.0,0.0
+esophagusmuscularis,Immune (lymphocyte),EPHB6,0.0,0.0
+skin,Adipocyte,EPHB6,0.0,0.0
+skeletalmuscle,Endothelial cell,EPHB6,0.0,0.0
+skeletalmuscle,Glia,EPHB6,0.0,0.0
+skeletalmuscle,Immune (lymphocyte),EPHB6,0.0,0.0

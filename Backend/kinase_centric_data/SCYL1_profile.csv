@@ -1,0 +1,60 @@
+tissue,cell_type,gene_name,mean_expression,pct_expressing
+esophagusmucosa,Stromal,SCYL1,1.0985916,7.17896865520728
+heart,Muscle,SCYL1,1.0735981,7.095490716180371
+prostate,Muscle,SCYL1,1.1347518,6.286223807400802
+prostate,Glia,SCYL1,1.0,5.970149253731343
+esophagusmuscularis,Adipocyte,SCYL1,1.0,5.714285714285714
+esophagusmuscularis,Muscle,SCYL1,1.0741627,5.622435940547447
+skin,Other,SCYL1,1.08,5.530973451327434
+lung,Immune (myeloid),SCYL1,1.0542169,5.44351533038203
+esophagusmucosa,Epithelial cell,SCYL1,1.0662162,5.363873586546825
+prostate,Epithelial cell,SCYL1,1.0801336,5.192216010055042
+heart,Adipocyte,SCYL1,1.0,5.181347150259067
+heart,Fibroblast,SCYL1,1.0759493,5.10390868956606
+prostate,Immune (myeloid),SCYL1,1.1,4.863813229571985
+esophagusmuscularis,Glia,SCYL1,1.0,4.22680412371134
+esophagusmuscularis,Fibroblast,SCYL1,1.0256411,4.121433374963974
+prostate,Fibroblast,SCYL1,1.0638298,4.115586690017513
+esophagusmuscularis,Neuron,SCYL1,1.0,4.0
+lung,Epithelial cell,SCYL1,1.0331906,3.879543094496365
+esophagusmucosa,Immune (myeloid),SCYL1,1.0,3.719599427753934
+esophagusmucosa,Muscle,SCYL1,1.0,3.592814371257485
+breast,Fibroblast,SCYL1,1.0,3.296703296703297
+esophagusmuscularis,Endothelial cell,SCYL1,1.0277778,3.2279757901815738
+prostate,Endothelial cell,SCYL1,1.0666667,3.1847133757961785
+breast,Adipocyte,SCYL1,1.0357143,3.1800113571834183
+skin,Epithelial cell,SCYL1,1.0526316,3.1561461794019934
+skeletalmuscle,Adipocyte,SCYL1,1.0,3.1446540880503147
+esophagusmucosa,Glia,SCYL1,1.0,3.076923076923077
+esophagusmucosa,Endothelial cell,SCYL1,1.0437956,2.9286019666524155
+lung,Fibroblast,SCYL1,1.0,2.913279132791328
+skeletalmuscle,Glia,SCYL1,1.0,2.857142857142857
+skeletalmuscle,Fibroblast,SCYL1,1.0180722,2.7927321668909824
+esophagusmuscularis,Immune (myeloid),SCYL1,1.0,2.564967937900776
+lung,Muscle,SCYL1,1.0,2.4539877300613497
+esophagusmucosa,Fibroblast,SCYL1,1.0447761,2.380106571936057
+skin,Epithelial cell (keratinocyte),SCYL1,1.0222223,2.311248073959938
+heart,Endothelial cell,SCYL1,1.0285715,2.2920759659463
+heart,Immune (myeloid),SCYL1,1.0152671,2.0471948741990937
+skeletalmuscle,Endothelial cell,SCYL1,1.0,2.02854996243426
+heart,Immune (lymphocyte),SCYL1,1.0,2.005730659025788
+breast,Muscle,SCYL1,1.0,1.973684210526316
+lung,Endothelial cell,SCYL1,1.0185186,1.9664967225054624
+esophagusmucosa,Immune (lymphocyte),SCYL1,1.0,1.9251925192519252
+skin,Fibroblast,SCYL1,1.0,1.890359168241966
+breast,Epithelial cell,SCYL1,1.0190476,1.810657009829281
+heart,Glia,SCYL1,1.0,1.6778523489932886
+skin,Immune (myeloid),SCYL1,1.0,1.675977653631285
+skin,Endothelial cell,SCYL1,1.1764706,1.6617790811339197
+lung,Immune (lymphocyte),SCYL1,1.0,1.6551724137931034
+skeletalmuscle,Immune (myeloid),SCYL1,1.0,1.6282225237449115
+skin,Adipocyte,SCYL1,1.0,1.6129032258064515
+prostate,Immune (lymphocyte),SCYL1,1.0,1.6129032258064515
+skin,Muscle,SCYL1,1.0,1.6129032258064515
+breast,Endothelial cell,SCYL1,1.0769231,1.4755959137343928
+skeletalmuscle,Muscle,SCYL1,1.0252101,1.0544504009569802
+breast,Immune (myeloid),SCYL1,1.0,0.8379888268156425
+esophagusmuscularis,Immune (lymphocyte),SCYL1,1.0,0.6644518272425249
+skeletalmuscle,Immune (lymphocyte),SCYL1,0.0,0.0
+skin,Immune (lymphocyte),SCYL1,0.0,0.0
+skin,Melanocyte,SCYL1,0.0,0.0

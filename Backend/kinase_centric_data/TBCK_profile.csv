@@ -1,0 +1,60 @@
+tissue,cell_type,gene_name,mean_expression,pct_expressing
+heart,Adipocyte,TBCK,1.3382353,35.233160621761655
+heart,Muscle,TBCK,1.4481367,26.690981432360743
+skeletalmuscle,Adipocyte,TBCK,1.2380953,26.41509433962264
+esophagusmuscularis,Adipocyte,TBCK,1.1860465,24.571428571428573
+esophagusmucosa,Stromal,TBCK,1.3703704,24.570273003033368
+esophagusmuscularis,Neuron,TBCK,1.3333334,24.0
+prostate,Epithelial cell,TBCK,1.3019073,23.85905603952672
+lung,Fibroblast,TBCK,1.2309941,23.170731707317078
+lung,Immune (myeloid),TBCK,1.268003,22.085587801278898
+lung,Epithelial cell,TBCK,1.2337255,21.18380062305296
+breast,Adipocyte,TBCK,1.2286501,20.61328790459966
+esophagusmucosa,Epithelial cell,TBCK,1.2647728,19.13598144389678
+prostate,Endothelial cell,TBCK,1.244898,19.07289455060156
+prostate,Muscle,TBCK,1.2957747,18.99242086491306
+prostate,Fibroblast,TBCK,1.2453704,18.914185639229423
+skin,Muscle,TBCK,1.2285714,18.817204301075268
+prostate,Immune (myeloid),TBCK,1.1957672,18.385214007782103
+skin,Epithelial cell,TBCK,1.2,18.27242524916944
+esophagusmucosa,Fibroblast,TBCK,1.188755,17.69094138543517
+esophagusmucosa,Endothelial cell,TBCK,1.1875,17.443351859769134
+esophagusmucosa,Muscle,TBCK,1.2209302,17.16566866267465
+breast,Epithelial cell,TBCK,1.1937172,16.468356613209174
+skin,Fibroblast,TBCK,1.1954023,16.446124763705104
+heart,Fibroblast,TBCK,1.1667778,16.14084203725638
+lung,Muscle,TBCK,1.2307693,15.950920245398772
+breast,Muscle,TBCK,1.0869565,15.13157894736842
+breast,Immune (myeloid),TBCK,1.2407408,15.083798882681563
+heart,Immune (myeloid),TBCK,1.1536864,15.049226441631506
+esophagusmucosa,Immune (myeloid),TBCK,1.1875,14.878397711015737
+skin,Endothelial cell,TBCK,1.16,14.66275659824047
+breast,Fibroblast,TBCK,1.1333333,14.652014652014651
+heart,Endothelial cell,TBCK,1.1586074,13.542894564505566
+breast,Endothelial cell,TBCK,1.1565218,13.053348467650396
+skin,Epithelial cell (keratinocyte),TBCK,1.1535434,13.045711350796095
+skin,Melanocyte,TBCK,1.1714286,12.867647058823527
+skin,Immune (myeloid),TBCK,1.173913,12.849162011173185
+esophagusmucosa,Immune (lymphocyte),TBCK,1.1621622,12.211221122112212
+lung,Endothelial cell,TBCK,1.1471472,12.126729788783685
+lung,Immune (lymphocyte),TBCK,1.091954,12.0
+prostate,Glia,TBCK,1.125,11.940298507462686
+esophagusmuscularis,Immune (myeloid),TBCK,1.082353,11.474856564292946
+skeletalmuscle,Fibroblast,TBCK,1.1040119,11.322341857335129
+skin,Adipocyte,TBCK,1.0,11.29032258064516
+esophagusmuscularis,Endothelial cell,TBCK,1.1332008,11.27549876709258
+esophagusmucosa,Glia,TBCK,1.1428572,10.76923076923077
+skin,Immune (lymphocyte),TBCK,1.0,10.666666666666668
+heart,Immune (lymphocyte),TBCK,1.054054,10.601719197707736
+esophagusmuscularis,Fibroblast,TBCK,1.089566,10.404457680853108
+esophagusmuscularis,Muscle,TBCK,1.1315104,10.33021723047952
+skeletalmuscle,Endothelial cell,TBCK,1.1481482,10.1427498121713
+skeletalmuscle,Immune (myeloid),TBCK,1.1351352,10.040705563093622
+heart,Glia,TBCK,1.1071428,9.395973154362416
+skeletalmuscle,Muscle,TBCK,1.104137,9.317265517699704
+esophagusmuscularis,Glia,TBCK,1.1954023,8.969072164948454
+prostate,Immune (lymphocyte),TBCK,1.0327868,8.944281524926687
+esophagusmuscularis,Immune (lymphocyte),TBCK,1.0,8.637873754152823
+skin,Other,TBCK,1.1538461,8.628318584070795
+skeletalmuscle,Immune (lymphocyte),TBCK,1.1428572,7.000000000000001
+skeletalmuscle,Glia,TBCK,1.0,5.714285714285714

@@ -1,0 +1,44 @@
+cell_type,gene_name,expression
+"Myocyte (cardiac, cytoplasmic)",SRM,0.4492667
+"Myocyte (sk. muscle, cytoplasmic)",SRM,0.29736355
+Myoepithelial (basal),SRM,0.25705817
+Epithelial cell (Hillock),SRM,0.22210695
+Neuronal,SRM,0.21545984
+Epithelial cell (basal),SRM,0.20897686
+Fibroblast,SRM,0.16862024
+Epithelial cell (luminal),SRM,0.15204726
+Myocyte (smooth muscle),SRM,0.15156257
+Epithelial cell (suprabasal),SRM,0.12798992
+Epithelial cell (club),SRM,0.112520956
+Immune (NK cell),SRM,0.107218035
+Sebaceous gland cell,SRM,0.10377876
+Immune (B cell),SRM,0.10157276
+Schwann cell,SRM,0.093871914
+Epithelial cell (ciliated),SRM,0.090937644
+Immune (alveolar macrophage),SRM,0.0902155
+Adipocyte,SRM,0.089394875
+Myofibroblast,SRM,0.08468546
+Endothelial cell (vascular),SRM,0.08017832
+Neuroendocrine,SRM,0.07994354
+Endothelial cell (lymphatic),SRM,0.07902589
+Immune (DC/macrophage),SRM,0.07880411
+Epithelial cell (alveolar type II),SRM,0.077210166
+Pericyte/SMC,SRM,0.07605356
+Immune (T cell),SRM,0.06422585
+Mucous cell,SRM,0.063751705
+Epithelial cell (alveolar type I),SRM,0.056804888
+Immune (mast cell),SRM,0.052539196
+Myocyte (cardiac),SRM,0.047020376
+Epithelial cell (mature keratinocyte),SRM,0.04344972
+Sweat gland cell,SRM,0.04025694
+Epithelial cell (suprabasal keratinocyte),SRM,0.036934208
+ICCs,SRM,0.035862118
+Epithelial cell (basal keratinocyte),SRM,0.035076786
+Satellite cell,SRM,0.034908757
+Melanocyte,SRM,0.034898683
+Epithelial cell (squamous),SRM,0.03283254
+Immune (DC),SRM,0.024855426
+Myocyte (sk. muscle),SRM,0.010741165
+Epithelial cell (cornified keratinocyte),SRM,0.0
+Immune (Langerhans),SRM,0.0
+Myocyte (NMJ-rich),SRM,0.0

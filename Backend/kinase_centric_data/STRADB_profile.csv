@@ -1,0 +1,60 @@
+tissue,cell_type,gene_name,mean_expression,pct_expressing
+heart,Muscle,STRADB,1.4045548,20.01823607427056
+esophagusmuscularis,Adipocyte,STRADB,1.1363636,12.571428571428571
+esophagusmuscularis,Neuron,STRADB,1.3333334,12.0
+heart,Adipocyte,STRADB,1.117647,8.808290155440414
+skeletalmuscle,Immune (lymphocyte),STRADB,1.0,8.0
+skeletalmuscle,Adipocyte,STRADB,1.0,7.547169811320755
+heart,Fibroblast,STRADB,1.060241,6.256056853666416
+prostate,Glia,STRADB,1.0,5.970149253731343
+esophagusmuscularis,Muscle,STRADB,1.068796,5.474477100006726
+heart,Immune (lymphocyte),STRADB,1.0294118,4.871060171919771
+esophagusmucosa,Stromal,STRADB,1.0217391,4.651162790697675
+esophagusmucosa,Epithelial cell,STRADB,1.0446571,4.544795592925486
+prostate,Epithelial cell,STRADB,1.0397286,4.472760369262774
+skeletalmuscle,Fibroblast,STRADB,1.0590551,4.27321668909825
+esophagusmuscularis,Glia,STRADB,1.0487804,4.22680412371134
+esophagusmuscularis,Fibroblast,STRADB,1.059633,4.188682870592756
+prostate,Fibroblast,STRADB,1.0652174,4.028021015761821
+skin,Epithelial cell (keratinocyte),STRADB,1.0779221,3.954802259887006
+heart,Endothelial cell,STRADB,1.0350877,3.732809430255403
+heart,Glia,STRADB,1.0909091,3.691275167785235
+lung,Immune (myeloid),STRADB,1.0093024,3.5251680603377604
+breast,Adipocyte,STRADB,1.0163934,3.463940942646224
+prostate,Muscle,STRADB,1.0131578,3.388319215336603
+lung,Epithelial cell,STRADB,1.0234568,3.364485981308411
+lung,Fibroblast,STRADB,1.0612245,3.3197831978319785
+esophagusmucosa,Glia,STRADB,1.0,3.076923076923077
+esophagusmucosa,Muscle,STRADB,1.0,2.9940119760479043
+esophagusmucosa,Fibroblast,STRADB,1.0243902,2.9129662522202486
+skeletalmuscle,Glia,STRADB,1.0,2.857142857142857
+prostate,Endothelial cell,STRADB,1.0256411,2.760084925690021
+breast,Muscle,STRADB,1.0,2.631578947368421
+skin,Melanocyte,STRADB,1.0,2.5735294117647056
+heart,Immune (myeloid),STRADB,1.0670732,2.5629004531958115
+esophagusmuscularis,Immune (myeloid),STRADB,1.0945946,2.497468781640229
+breast,Epithelial cell,STRADB,1.0839161,2.465942403862735
+skin,Fibroblast,STRADB,1.0769231,2.457466918714556
+esophagusmuscularis,Endothelial cell,STRADB,1.0392157,2.286482851378614
+skin,Epithelial cell,STRADB,1.0,2.1594684385382057
+esophagusmucosa,Endothelial cell,STRADB,1.010101,2.116289012398461
+lung,Endothelial cell,STRADB,1.0185186,1.9664967225054624
+prostate,Immune (lymphocyte),STRADB,1.0,1.906158357771261
+esophagusmucosa,Immune (myeloid),STRADB,1.0,1.859799713876967
+prostate,Immune (myeloid),STRADB,1.0,1.8482490272373544
+skin,Other,STRADB,1.125,1.7699115044247788
+breast,Fibroblast,STRADB,1.0,1.7094017094017095
+skin,Endothelial cell,STRADB,1.0588236,1.6617790811339197
+esophagusmucosa,Immune (lymphocyte),STRADB,1.0,1.65016501650165
+breast,Endothelial cell,STRADB,1.1428572,1.5891032917139614
+skeletalmuscle,Endothelial cell,STRADB,1.0476191,1.5777610818933134
+lung,Immune (lymphocyte),STRADB,1.0909091,1.5172413793103448
+breast,Immune (myeloid),STRADB,1.0,1.3966480446927374
+skin,Immune (lymphocyte),STRADB,1.0,1.3333333333333337
+esophagusmuscularis,Immune (lymphocyte),STRADB,1.0,1.32890365448505
+skeletalmuscle,Muscle,STRADB,1.0657439,1.2804040583049046
+skin,Muscle,STRADB,1.0,1.0752688172043012
+skeletalmuscle,Immune (myeloid),STRADB,1.2,0.6784260515603799
+lung,Muscle,STRADB,1.0,0.6134969325153374
+skin,Immune (myeloid),STRADB,1.0,0.5586592178770949
+skin,Adipocyte,STRADB,0.0,0.0

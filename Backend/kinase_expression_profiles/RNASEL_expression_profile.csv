@@ -1,0 +1,44 @@
+cell_type,gene_name,expression
+Neuroendocrine,RNASEL,0.1823933
+ICCs,RNASEL,0.11080523
+Epithelial cell (Hillock),RNASEL,0.11072304
+Immune (mast cell),RNASEL,0.091802895
+Epithelial cell (club),RNASEL,0.08887233
+Immune (alveolar macrophage),RNASEL,0.08713518
+Immune (T cell),RNASEL,0.070915274
+Immune (B cell),RNASEL,0.06916816
+Immune (Langerhans),RNASEL,0.066622026
+Schwann cell,RNASEL,0.06551557
+Epithelial cell (basal keratinocyte),RNASEL,0.061897203
+Epithelial cell (alveolar type II),RNASEL,0.060053848
+Immune (DC/macrophage),RNASEL,0.057622604
+Sweat gland cell,RNASEL,0.056838453
+Epithelial cell (ciliated),RNASEL,0.056673434
+Fibroblast,RNASEL,0.056646645
+Melanocyte,RNASEL,0.05595858
+Epithelial cell (suprabasal),RNASEL,0.05421578
+Epithelial cell (luminal),RNASEL,0.053661942
+Myoepithelial (basal),RNASEL,0.05111516
+Epithelial cell (basal),RNASEL,0.050114352
+Epithelial cell (cornified keratinocyte),RNASEL,0.047875598
+Endothelial cell (vascular),RNASEL,0.04207514
+Myocyte (smooth muscle),RNASEL,0.040818624
+Epithelial cell (squamous),RNASEL,0.04014538
+Sebaceous gland cell,RNASEL,0.039287567
+Myocyte (cardiac),RNASEL,0.039254263
+Pericyte/SMC,RNASEL,0.038949456
+Mucous cell,RNASEL,0.037314188
+Epithelial cell (alveolar type I),RNASEL,0.033995416
+Immune (NK cell),RNASEL,0.031953886
+Myofibroblast,RNASEL,0.03114555
+Epithelial cell (suprabasal keratinocyte),RNASEL,0.027799213
+Adipocyte,RNASEL,0.025771866
+"Myocyte (cardiac, cytoplasmic)",RNASEL,0.019656897
+Endothelial cell (lymphatic),RNASEL,0.01634907
+Satellite cell,RNASEL,0.016296186
+Epithelial cell (mature keratinocyte),RNASEL,0.014849007
+"Myocyte (sk. muscle, cytoplasmic)",RNASEL,0.009850823
+Myocyte (sk. muscle),RNASEL,0.0069528166
+Immune (DC),RNASEL,0.0
+Myocyte (NMJ-rich),RNASEL,0.0
+Neuronal,RNASEL,0.0

@@ -1,0 +1,44 @@
+cell_type,gene_name,expression
+Epithelial cell (mature keratinocyte),EPHB6,1.0719186
+Epithelial cell (suprabasal keratinocyte),EPHB6,1.002401
+Epithelial cell (basal keratinocyte),EPHB6,0.45543373
+Epithelial cell (cornified keratinocyte),EPHB6,0.3980883
+Sebaceous gland cell,EPHB6,0.37144646
+Myofibroblast,EPHB6,0.25326002
+Epithelial cell (luminal),EPHB6,0.23408313
+Epithelial cell (Hillock),EPHB6,0.1974129
+Epithelial cell (basal),EPHB6,0.13556871
+Epithelial cell (suprabasal),EPHB6,0.12061741
+Myoepithelial (basal),EPHB6,0.104274966
+Epithelial cell (club),EPHB6,0.09278037
+Melanocyte,EPHB6,0.09082848
+Satellite cell,EPHB6,0.08990382
+Sweat gland cell,EPHB6,0.06229933
+Neuroendocrine,EPHB6,0.061088663
+Pericyte/SMC,EPHB6,0.056588765
+Fibroblast,EPHB6,0.05624493
+Adipocyte,EPHB6,0.03793582
+Myocyte (smooth muscle),EPHB6,0.03427272
+Epithelial cell (squamous),EPHB6,0.033771988
+Mucous cell,EPHB6,0.028983679
+Immune (DC/macrophage),EPHB6,0.022461623
+Immune (T cell),EPHB6,0.015714834
+Schwann cell,EPHB6,0.014175453
+Immune (NK cell),EPHB6,0.013586773
+Immune (mast cell),EPHB6,0.012980808
+Epithelial cell (ciliated),EPHB6,0.010795106
+Immune (alveolar macrophage),EPHB6,0.009355553
+"Myocyte (cardiac, cytoplasmic)",EPHB6,0.008437
+"Myocyte (sk. muscle, cytoplasmic)",EPHB6,0.008036852
+Endothelial cell (vascular),EPHB6,0.005731102
+Myocyte (cardiac),EPHB6,0.004681503
+Endothelial cell (lymphatic),EPHB6,0.0023449685
+Epithelial cell (alveolar type I),EPHB6,0.0013327657
+Epithelial cell (alveolar type II),EPHB6,0.00055763195
+Myocyte (sk. muscle),EPHB6,0.00054662925
+ICCs,EPHB6,0.0
+Immune (B cell),EPHB6,0.0
+Immune (DC),EPHB6,0.0
+Immune (Langerhans),EPHB6,0.0
+Myocyte (NMJ-rich),EPHB6,0.0
+Neuronal,EPHB6,0.0

@@ -1,0 +1,60 @@
+tissue,cell_type,gene_name,mean_expression,pct_expressing
+esophagusmuscularis,Neuron,PLK4,1.0,4.0
+skin,Epithelial cell (keratinocyte),PLK4,1.081081,1.900359527478172
+esophagusmucosa,Epithelial cell,PLK4,1.0569105,1.7831255436358364
+breast,Immune (myeloid),PLK4,1.0,1.675977653631285
+skeletalmuscle,Muscle,PLK4,1.0681819,1.36458287182668
+lung,Immune (myeloid),PLK4,1.0454545,1.0821446138711266
+heart,Adipocyte,PLK4,1.0,1.0362694300518136
+esophagusmucosa,Stromal,PLK4,1.1111112,0.910010111223458
+lung,Immune (lymphocyte),PLK4,1.0,0.8275862068965517
+skin,Melanocyte,PLK4,1.0,0.7352941176470588
+esophagusmucosa,Immune (myeloid),PLK4,1.0,0.7153075822603719
+esophagusmuscularis,Immune (myeloid),PLK4,1.0,0.6749915626054674
+breast,Muscle,PLK4,1.0,0.6578947368421052
+lung,Muscle,PLK4,2.0,0.6134969325153374
+prostate,Immune (myeloid),PLK4,1.0,0.5836575875486382
+heart,Muscle,PLK4,1.0571429,0.580238726790451
+skin,Immune (myeloid),PLK4,1.0,0.5586592178770949
+lung,Endothelial cell,PLK4,1.0,0.5462490895848506
+lung,Epithelial cell,PLK4,1.0155039,0.5358255451713396
+esophagusmucosa,Endothelial cell,PLK4,1.0,0.5344164172723386
+esophagusmuscularis,Glia,PLK4,1.0,0.5154639175257731
+skin,Epithelial cell,PLK4,1.0,0.4983388704318937
+esophagusmucosa,Immune (lymphocyte),PLK4,1.0,0.495049504950495
+lung,Fibroblast,PLK4,1.0,0.4742547425474254
+skin,Other,PLK4,1.0,0.4424778761061947
+heart,Immune (lymphocyte),PLK4,1.0,0.4297994269340974
+skeletalmuscle,Immune (myeloid),PLK4,1.0,0.4070556309362279
+breast,Endothelial cell,PLK4,1.0,0.340522133938706
+prostate,Endothelial cell,PLK4,1.0,0.3184713375796179
+heart,Immune (myeloid),PLK4,1.0,0.3125488357555868
+breast,Epithelial cell,PLK4,1.0,0.2931539920675978
+breast,Adipocyte,PLK4,1.0,0.2839295854628052
+prostate,Epithelial cell,PLK4,1.0,0.2513760672647683
+heart,Fibroblast,PLK4,1.0454545,0.2368902767309142
+heart,Endothelial cell,PLK4,1.1111112,0.2357563850687623
+esophagusmuscularis,Endothelial cell,PLK4,1.1,0.2241649854292759
+esophagusmucosa,Muscle,PLK4,1.0,0.1996007984031935
+skin,Endothelial cell,PLK4,1.0,0.1955034213098729
+prostate,Muscle,PLK4,1.0,0.1783325902808738
+prostate,Fibroblast,PLK4,1.0,0.1751313485113835
+skeletalmuscle,Fibroblast,PLK4,1.1,0.1682368775235531
+esophagusmuscularis,Muscle,PLK4,1.0,0.1681350460690026
+esophagusmuscularis,Fibroblast,PLK4,1.0,0.1537131328657892
+prostate,Immune (lymphocyte),PLK4,1.0,0.1466275659824047
+breast,Fibroblast,PLK4,1.0,0.1221001221001221
+skeletalmuscle,Endothelial cell,PLK4,1.0,0.0751314800901577
+esophagusmucosa,Fibroblast,PLK4,1.0,0.0710479573712255
+heart,Glia,PLK4,0.0,0.0
+esophagusmuscularis,Immune (lymphocyte),PLK4,0.0,0.0
+esophagusmuscularis,Adipocyte,PLK4,0.0,0.0
+esophagusmucosa,Glia,PLK4,0.0,0.0
+skeletalmuscle,Adipocyte,PLK4,0.0,0.0
+prostate,Glia,PLK4,0.0,0.0
+skeletalmuscle,Glia,PLK4,0.0,0.0
+skeletalmuscle,Immune (lymphocyte),PLK4,0.0,0.0
+skin,Adipocyte,PLK4,0.0,0.0
+skin,Fibroblast,PLK4,0.0,0.0
+skin,Immune (lymphocyte),PLK4,0.0,0.0
+skin,Muscle,PLK4,0.0,0.0

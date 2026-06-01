@@ -1,0 +1,60 @@
+tissue,cell_type,gene_name,mean_expression,pct_expressing
+esophagusmuscularis,Adipocyte,ULK4,1.290909,31.428571428571427
+lung,Immune (myeloid),ULK4,1.3819482,29.791769142482373
+lung,Fibroblast,ULK4,1.4918033,28.929539295392956
+skin,Epithelial cell,ULK4,2.13125,26.578073089701
+lung,Epithelial cell,ULK4,1.529496,26.12253374870197
+esophagusmucosa,Stromal,ULK4,1.3654618,25.176946410515672
+skin,Adipocyte,ULK4,1.1333333,24.193548387096776
+prostate,Muscle,ULK4,1.6806084,23.45073562193491
+lung,Endothelial cell,ULK4,1.2111486,21.55863073561544
+lung,Muscle,ULK4,1.382353,20.858895705521476
+esophagusmuscularis,Neuron,ULK4,1.0,20.0
+breast,Adipocyte,ULK4,1.7008547,19.931856899488924
+skin,Fibroblast,ULK4,1.2190477,19.848771266540645
+heart,Adipocyte,ULK4,1.3888888,18.65284974093264
+skeletalmuscle,Endothelial cell,ULK4,1.2723577,18.48234410217881
+esophagusmuscularis,Endothelial cell,ULK4,1.245478,17.350369872225958
+breast,Epithelial cell,ULK4,1.2070352,17.158130712191756
+prostate,Epithelial cell,ULK4,1.2368755,17.089238503878992
+esophagusmucosa,Endothelial cell,ULK4,1.2594937,16.8875587858059
+skin,Endothelial cell,ULK4,1.2267442,16.81329423264907
+skin,Muscle,ULK4,1.3870968,16.666666666666664
+esophagusmucosa,Immune (myeloid),ULK4,1.277533,16.237482117310442
+heart,Endothelial cell,ULK4,1.22841,16.227897838899803
+prostate,Fibroblast,ULK4,1.1891892,16.199649737302977
+esophagusmucosa,Fibroblast,ULK4,1.3506787,15.701598579040851
+lung,Immune (lymphocyte),ULK4,1.159292,15.586206896551724
+breast,Endothelial cell,ULK4,1.1666666,14.982973893303065
+esophagusmuscularis,Immune (myeloid),ULK4,1.1411765,14.343570705366185
+prostate,Endothelial cell,ULK4,1.2493827,14.331210191082802
+heart,Fibroblast,ULK4,1.1449165,14.19188112415204
+heart,Muscle,ULK4,1.222353,14.091511936339524
+skeletalmuscle,Adipocyte,ULK4,1.2727273,13.836477987421384
+prostate,Immune (myeloid),ULK4,1.1928571,13.618677042801556
+esophagusmuscularis,Fibroblast,ULK4,1.2008578,13.440292054952446
+breast,Immune (myeloid),ULK4,1.1458334,13.40782122905028
+skin,Immune (lymphocyte),ULK4,1.0,13.333333333333334
+esophagusmucosa,Immune (lymphocyte),ULK4,1.214876,13.31133113311331
+esophagusmucosa,Muscle,ULK4,1.265625,12.77445109780439
+skin,Immune (myeloid),ULK4,1.1363636,12.290502793296088
+skin,Other,ULK4,1.2181818,12.168141592920351
+esophagusmuscularis,Muscle,ULK4,1.1596873,12.045194700383348
+esophagusmucosa,Epithelial cell,ULK4,1.2066216,11.822267323861988
+breast,Fibroblast,ULK4,1.2083334,11.72161172161172
+heart,Immune (lymphocyte),ULK4,1.1375,11.461318051575931
+skin,Epithelial cell (keratinocyte),ULK4,1.1004566,11.248073959938369
+skeletalmuscle,Fibroblast,ULK4,1.1729324,11.187752355316286
+breast,Muscle,ULK4,1.3529412,11.18421052631579
+heart,Immune (myeloid),ULK4,1.1366906,10.861072042506642
+prostate,Glia,ULK4,1.0,10.44776119402985
+skeletalmuscle,Immune (myeloid),ULK4,1.1621622,10.040705563093622
+skin,Melanocyte,ULK4,1.1481482,9.926470588235292
+esophagusmuscularis,Immune (lymphocyte),ULK4,1.1481482,8.970099667774086
+esophagusmuscularis,Glia,ULK4,1.037037,8.350515463917525
+skeletalmuscle,Muscle,ULK4,1.109878,7.983695892959992
+esophagusmucosa,Glia,ULK4,1.0,7.6923076923076925
+prostate,Immune (lymphocyte),ULK4,1.0588236,7.47800586510264
+skeletalmuscle,Immune (lymphocyte),ULK4,1.2857143,7.000000000000001
+heart,Glia,ULK4,1.15,6.711409395973154
+skeletalmuscle,Glia,ULK4,1.0,2.857142857142857

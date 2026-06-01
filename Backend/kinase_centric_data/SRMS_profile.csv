@@ -1,0 +1,60 @@
+tissue,cell_type,gene_name,mean_expression,pct_expressing
+esophagusmuscularis,Neuron,SRM,2.0,8.0
+prostate,Muscle,SRM,1.0994152,7.623718234507357
+heart,Fibroblast,SRM,1.1209104,7.569721115537849
+prostate,Glia,SRM,1.0,7.462686567164178
+prostate,Epithelial cell,SRM,1.1465517,7.0385298834135135
+prostate,Endothelial cell,SRM,1.1082474,6.8648266100495405
+prostate,Immune (myeloid),SRM,1.1285714,6.809338521400778
+prostate,Fibroblast,SRM,1.0416666,6.304728546409807
+heart,Muscle,SRM,1.2590028,5.98474801061008
+esophagusmucosa,Epithelial cell,SRM,1.1065162,5.784285300086982
+skeletalmuscle,Glia,SRM,1.0,5.714285714285714
+heart,Glia,SRM,1.0,5.369127516778524
+breast,Muscle,SRM,1.0,5.263157894736842
+heart,Adipocyte,SRM,1.2,5.181347150259067
+skeletalmuscle,Fibroblast,SRM,1.0426229,5.131224764468372
+esophagusmuscularis,Muscle,SRM,1.110955,4.788486112045195
+esophagusmuscularis,Fibroblast,SRM,1.0733198,4.717071764818907
+esophagusmuscularis,Adipocyte,SRM,1.0,4.571428571428571
+breast,Endothelial cell,SRM,1.0256411,4.426787741203178
+skin,Other,SRM,1.1578947,4.20353982300885
+lung,Immune (myeloid),SRM,1.1515151,3.787506148548942
+breast,Fibroblast,SRM,1.0645162,3.785103785103785
+esophagusmucosa,Stromal,SRM,1.0833334,3.640040444893832
+breast,Epithelial cell,SRM,1.102439,3.5350922572857386
+esophagusmuscularis,Endothelial cell,SRM,1.0425532,3.160726294552791
+lung,Immune (lymphocyte),SRM,1.1363636,3.034482758620689
+esophagusmucosa,Fibroblast,SRM,1.0952381,2.984014209591474
+breast,Immune (myeloid),SRM,1.0,2.793296089385475
+breast,Adipocyte,SRM,1.0408163,2.782509937535491
+esophagusmucosa,Immune (myeloid),SRM,1.0857143,2.503576537911302
+lung,Muscle,SRM,1.0,2.4539877300613497
+lung,Epithelial cell,SRM,1.0340716,2.438213914849429
+heart,Immune (myeloid),SRM,1.0616438,2.281606501015784
+esophagusmucosa,Endothelial cell,SRM,1.0660378,2.265925609234716
+esophagusmucosa,Muscle,SRM,1.0909091,2.19560878243513
+skin,Epithelial cell,SRM,1.0,2.1594684385382057
+skin,Muscle,SRM,1.0,2.1505376344086025
+heart,Immune (lymphocyte),SRM,1.0,2.148997134670487
+skeletalmuscle,Endothelial cell,SRM,1.1071428,2.103681442524418
+skeletalmuscle,Adipocyte,SRM,1.3333334,1.8867924528301887
+esophagusmuscularis,Glia,SRM,1.0,1.7525773195876289
+lung,Fibroblast,SRM,1.0,1.6937669376693765
+skin,Adipocyte,SRM,1.0,1.6129032258064515
+prostate,Immune (lymphocyte),SRM,1.0,1.6129032258064515
+heart,Endothelial cell,SRM,1.0487804,1.6110019646365423
+esophagusmucosa,Immune (lymphocyte),SRM,1.0689656,1.5951595159515952
+esophagusmuscularis,Immune (myeloid),SRM,1.0681819,1.4849814377320285
+skin,Immune (lymphocyte),SRM,1.0,1.3333333333333337
+skin,Immune (myeloid),SRM,1.0,1.11731843575419
+skin,Melanocyte,SRM,1.3333334,1.1029411764705883
+skin,Epithelial cell (keratinocyte),SRM,1.0,1.078582434514638
+skeletalmuscle,Immune (lymphocyte),SRM,1.0,1.0
+lung,Endothelial cell,SRM,1.0,0.8011653313911145
+skeletalmuscle,Muscle,SRM,1.0764331,0.6955828275220416
+esophagusmuscularis,Immune (lymphocyte),SRM,1.0,0.6644518272425249
+skin,Fibroblast,SRM,1.0,0.5671077504725899
+skeletalmuscle,Immune (myeloid),SRM,1.0,0.5427408412483039
+skin,Endothelial cell,SRM,1.0,0.3910068426197458
+esophagusmucosa,Glia,SRM,0.0,0.0

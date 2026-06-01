@@ -1,0 +1,44 @@
+cell_type,gene_name,expression
+Myocyte (cardiac),DAPK3,0.5959467
+Myocyte (smooth muscle),DAPK3,0.38997367
+Epithelial cell (mature keratinocyte),DAPK3,0.36261192
+Epithelial cell (squamous),DAPK3,0.30436525
+Myofibroblast,DAPK3,0.2975953
+"Myocyte (cardiac, cytoplasmic)",DAPK3,0.27506182
+Pericyte/SMC,DAPK3,0.25076753
+Epithelial cell (cornified keratinocyte),DAPK3,0.21600245
+Myocyte (NMJ-rich),DAPK3,0.20261453
+Epithelial cell (alveolar type I),DAPK3,0.1761587
+Myocyte (sk. muscle),DAPK3,0.17325944
+Sweat gland cell,DAPK3,0.16891906
+Epithelial cell (luminal),DAPK3,0.16414751
+"Myocyte (sk. muscle, cytoplasmic)",DAPK3,0.1631105
+Endothelial cell (lymphatic),DAPK3,0.1619041
+Endothelial cell (vascular),DAPK3,0.15903287
+Epithelial cell (club),DAPK3,0.15176323
+Epithelial cell (suprabasal),DAPK3,0.14069843
+Epithelial cell (basal keratinocyte),DAPK3,0.13942815
+Mucous cell,DAPK3,0.12353652
+Melanocyte,DAPK3,0.12187162
+Myoepithelial (basal),DAPK3,0.11564998
+Immune (mast cell),DAPK3,0.11482258
+Epithelial cell (Hillock),DAPK3,0.11384706
+Schwann cell,DAPK3,0.11103233
+Epithelial cell (basal),DAPK3,0.10530494
+Neuroendocrine,DAPK3,0.104811795
+Immune (DC),DAPK3,0.10054862
+Adipocyte,DAPK3,0.09695445
+Satellite cell,DAPK3,0.09314334
+Fibroblast,DAPK3,0.09057104
+Sebaceous gland cell,DAPK3,0.07551228
+Immune (B cell),DAPK3,0.07119916
+ICCs,DAPK3,0.06731061
+Epithelial cell (alveolar type II),DAPK3,0.06555304
+Neuronal,DAPK3,0.06475707
+Epithelial cell (suprabasal keratinocyte),DAPK3,0.061909065
+Epithelial cell (ciliated),DAPK3,0.05576583
+Immune (NK cell),DAPK3,0.055210434
+Immune (alveolar macrophage),DAPK3,0.0428717
+Immune (T cell),DAPK3,0.041319087
+Immune (DC/macrophage),DAPK3,0.039146308
+Immune (Langerhans),DAPK3,0.0

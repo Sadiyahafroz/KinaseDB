@@ -1,0 +1,44 @@
+cell_type,gene_name,expression
+Epithelial cell (ciliated),NEK10,1.7062244
+Myocyte (cardiac),NEK10,0.8038966
+"Myocyte (cardiac, cytoplasmic)",NEK10,0.5988902
+Epithelial cell (luminal),NEK10,0.5594897
+"Myocyte (sk. muscle, cytoplasmic)",NEK10,0.4895675
+Neuronal,NEK10,0.48572072
+Myofibroblast,NEK10,0.41614872
+Immune (Langerhans),NEK10,0.36394036
+Immune (T cell),NEK10,0.32604608
+Myocyte (smooth muscle),NEK10,0.2974836
+Sweat gland cell,NEK10,0.28329155
+Myocyte (sk. muscle),NEK10,0.26664788
+Sebaceous gland cell,NEK10,0.2260836
+Immune (alveolar macrophage),NEK10,0.20055816
+Myocyte (NMJ-rich),NEK10,0.19413358
+Neuroendocrine,NEK10,0.19379485
+Epithelial cell (club),NEK10,0.16405265
+Myoepithelial (basal),NEK10,0.14585924
+Satellite cell,NEK10,0.14465949
+Immune (DC/macrophage),NEK10,0.1428456
+Immune (DC),NEK10,0.11505905
+Fibroblast,NEK10,0.11485482
+Pericyte/SMC,NEK10,0.11019271
+Epithelial cell (Hillock),NEK10,0.10613893
+Epithelial cell (alveolar type I),NEK10,0.0957669
+Melanocyte,NEK10,0.095603384
+Epithelial cell (alveolar type II),NEK10,0.09504251
+Endothelial cell (vascular),NEK10,0.08695012
+Immune (B cell),NEK10,0.083451085
+Epithelial cell (basal),NEK10,0.082619466
+Immune (NK cell),NEK10,0.08143744
+Endothelial cell (lymphatic),NEK10,0.08041647
+Epithelial cell (basal keratinocyte),NEK10,0.07882707
+Mucous cell,NEK10,0.07372302
+Epithelial cell (suprabasal),NEK10,0.06982718
+Schwann cell,NEK10,0.06933848
+ICCs,NEK10,0.06781345
+Immune (mast cell),NEK10,0.055319842
+Epithelial cell (squamous),NEK10,0.0375622
+Adipocyte,NEK10,0.033909574
+Epithelial cell (suprabasal keratinocyte),NEK10,0.015104487
+Epithelial cell (cornified keratinocyte),NEK10,0.0
+Epithelial cell (mature keratinocyte),NEK10,0.0

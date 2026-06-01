@@ -1,0 +1,44 @@
+cell_type,gene_name,expression
+Myocyte (cardiac),RAF1,0.8888613
+Epithelial cell (cornified keratinocyte),RAF1,0.80564225
+Myocyte (NMJ-rich),RAF1,0.7810153
+Myocyte (sk. muscle),RAF1,0.74417216
+Epithelial cell (squamous),RAF1,0.71232444
+Epithelial cell (suprabasal),RAF1,0.6949724
+Immune (DC),RAF1,0.6805085
+ICCs,RAF1,0.661567
+Myofibroblast,RAF1,0.608831
+Epithelial cell (mature keratinocyte),RAF1,0.59809124
+Mucous cell,RAF1,0.5935191
+Epithelial cell (club),RAF1,0.5382639
+Epithelial cell (alveolar type II),RAF1,0.53485924
+Immune (alveolar macrophage),RAF1,0.5338592
+"Myocyte (sk. muscle, cytoplasmic)",RAF1,0.5238023
+Epithelial cell (ciliated),RAF1,0.51346725
+Adipocyte,RAF1,0.5132917
+Neuroendocrine,RAF1,0.51159346
+Myocyte (smooth muscle),RAF1,0.49085402
+Epithelial cell (basal),RAF1,0.48595262
+Pericyte/SMC,RAF1,0.48545974
+Immune (B cell),RAF1,0.47957554
+Epithelial cell (alveolar type I),RAF1,0.47900555
+Neuronal,RAF1,0.475394
+Immune (DC/macrophage),RAF1,0.4669333
+Immune (T cell),RAF1,0.46603787
+Epithelial cell (luminal),RAF1,0.44723767
+Melanocyte,RAF1,0.4462489
+Fibroblast,RAF1,0.44342446
+Epithelial cell (Hillock),RAF1,0.43954104
+Schwann cell,RAF1,0.43395215
+Epithelial cell (basal keratinocyte),RAF1,0.43212616
+Myoepithelial (basal),RAF1,0.4250047
+Sebaceous gland cell,RAF1,0.42112076
+Endothelial cell (vascular),RAF1,0.4142727
+Endothelial cell (lymphatic),RAF1,0.4098704
+Immune (mast cell),RAF1,0.40842485
+"Myocyte (cardiac, cytoplasmic)",RAF1,0.4043464
+Satellite cell,RAF1,0.39325428
+Sweat gland cell,RAF1,0.37037134
+Epithelial cell (suprabasal keratinocyte),RAF1,0.3639993
+Immune (NK cell),RAF1,0.3540395
+Immune (Langerhans),RAF1,0.2692223

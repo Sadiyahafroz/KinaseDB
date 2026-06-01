@@ -1,0 +1,44 @@
+cell_type,gene_name,expression
+Myocyte (NMJ-rich),IRAK2,1.2014793
+Myocyte (sk. muscle),IRAK2,0.3961812
+Immune (DC),IRAK2,0.3605984
+Epithelial cell (Hillock),IRAK2,0.34725937
+Epithelial cell (club),IRAK2,0.2712336
+Epithelial cell (suprabasal),IRAK2,0.26419044
+Endothelial cell (lymphatic),IRAK2,0.23329638
+Epithelial cell (basal),IRAK2,0.22247316
+Immune (alveolar macrophage),IRAK2,0.21440509
+Immune (B cell),IRAK2,0.21292365
+Adipocyte,IRAK2,0.20622817
+Immune (NK cell),IRAK2,0.19798589
+Endothelial cell (vascular),IRAK2,0.19029702
+Epithelial cell (squamous),IRAK2,0.18046965
+Immune (Langerhans),IRAK2,0.17803504
+Neuronal,IRAK2,0.17142375
+Mucous cell,IRAK2,0.16915645
+Epithelial cell (alveolar type II),IRAK2,0.16780478
+Satellite cell,IRAK2,0.15092018
+Epithelial cell (ciliated),IRAK2,0.14748335
+Immune (DC/macrophage),IRAK2,0.14632209
+"Myocyte (sk. muscle, cytoplasmic)",IRAK2,0.14248618
+Schwann cell,IRAK2,0.13587552
+Epithelial cell (cornified keratinocyte),IRAK2,0.13134187
+Epithelial cell (alveolar type I),IRAK2,0.13089463
+Immune (T cell),IRAK2,0.12807159
+Epithelial cell (mature keratinocyte),IRAK2,0.12481596
+Myocyte (cardiac),IRAK2,0.117758654
+Sweat gland cell,IRAK2,0.11443373
+Myofibroblast,IRAK2,0.10989998
+Myocyte (smooth muscle),IRAK2,0.107786015
+ICCs,IRAK2,0.10727056
+Immune (mast cell),IRAK2,0.1057773
+Epithelial cell (luminal),IRAK2,0.10512491
+Fibroblast,IRAK2,0.10229677
+Melanocyte,IRAK2,0.099390194
+Epithelial cell (suprabasal keratinocyte),IRAK2,0.080235906
+Myoepithelial (basal),IRAK2,0.06724035
+Pericyte/SMC,IRAK2,0.061468266
+Sebaceous gland cell,IRAK2,0.055151172
+Epithelial cell (basal keratinocyte),IRAK2,0.052213132
+Neuroendocrine,IRAK2,0.037136197
+"Myocyte (cardiac, cytoplasmic)",IRAK2,0.021911547

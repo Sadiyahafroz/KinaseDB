@@ -1,0 +1,60 @@
+tissue,cell_type,gene_name,mean_expression,pct_expressing
+esophagusmuscularis,Adipocyte,NEK5,1,6.857142857
+esophagusmuscularis,Glia,NEK5,1.0612245,5.051546392
+lung,Epithelial cell,NEK5,1.3450705,4.718587747
+heart,Adipocyte,NEK5,1,4.663212435
+esophagusmuscularis,Neuron,NEK5,1,4
+heart,Fibroblast,NEK5,1.0659341,2.939592979
+heart,Muscle,NEK5,1.0911765,2.818302387
+esophagusmuscularis,Fibroblast,NEK5,1.0549828,2.795657604
+skeletalmuscle,Muscle,NEK5,1.0602007,2.649417394
+lung,Immune (myeloid),NEK5,1.0903226,2.54140023
+esophagusmuscularis,Muscle,NEK5,1.0640669,2.414419262
+skin,Melanocyte,NEK5,1,2.205882353
+lung,Fibroblast,NEK5,1,2.16802168
+heart,Endothelial cell,NEK5,1.0242424,2.161100196
+esophagusmucosa,Stromal,NEK5,1,2.123356926
+esophagusmuscularis,Endothelial cell,NEK5,1.032258,2.084734364
+lung,Endothelial cell,NEK5,1.0357143,2.039329934
+heart,Immune (lymphocyte),NEK5,1,2.005730659
+esophagusmucosa,Muscle,NEK5,1,1.996007984
+prostate,Epithelial cell,NEK5,1.0684327,1.963333767
+prostate,Muscle,NEK5,1.0909091,1.961658493
+breast,Epithelial cell,NEK5,1.0909091,1.896878772
+skeletalmuscle,Endothelial cell,NEK5,1.12,1.878287002
+lung,Muscle,NEK5,1,1.840490798
+skin,Fibroblast,NEK5,1.1111112,1.701323251
+heart,Glia,NEK5,1,1.677852349
+skin,Endothelial cell,NEK5,1,1.661779081
+esophagusmuscularis,Immune (myeloid),NEK5,1.0666667,1.518731016
+skeletalmuscle,Fibroblast,NEK5,1.0705882,1.430013459
+skin,Immune (lymphocyte),NEK5,1,1.333333333
+prostate,Endothelial cell,NEK5,1.027027,1.309271054
+prostate,Immune (myeloid),NEK5,1,1.26459144
+esophagusmucosa,Endothelial cell,NEK5,1.0508474,1.261222745
+skeletalmuscle,Adipocyte,NEK5,1,1.257861635
+breast,Endothelial cell,NEK5,1.1818181,1.248581158
+esophagusmucosa,Fibroblast,NEK5,1.0285715,1.243339254
+prostate,Fibroblast,NEK5,1,1.22591944
+heart,Immune (myeloid),NEK5,1.0298507,1.0470386
+prostate,Immune (lymphocyte),NEK5,1,1.026392962
+esophagusmuscularis,Immune (lymphocyte),NEK5,1,0.996677741
+skin,Epithelial cell,NEK5,1,0.996677741
+esophagusmucosa,Immune (myeloid),NEK5,1,0.929899857
+esophagusmucosa,Epithelial cell,NEK5,1.0085471,0.848071905
+breast,Adipocyte,NEK5,1,0.795002839
+skin,Epithelial cell (keratinocyte),NEK5,1,0.564971751
+breast,Immune (myeloid),NEK5,1,0.558659218
+lung,Immune (lymphocyte),NEK5,1,0.551724138
+skeletalmuscle,Immune (myeloid),NEK5,1.25,0.542740841
+breast,Fibroblast,NEK5,1.25,0.488400488
+esophagusmucosa,Immune (lymphocyte),NEK5,1,0.275027503
+skin,Other,NEK5,1,0.221238938
+breast,Muscle,NEK5,0,0
+esophagusmucosa,Glia,NEK5,0,0
+prostate,Glia,NEK5,0,0
+skeletalmuscle,Glia,NEK5,0,0
+skin,Adipocyte,NEK5,0,0
+skeletalmuscle,Immune (lymphocyte),NEK5,0,0
+skin,Immune (myeloid),NEK5,0,0
+skin,Muscle,NEK5,0,0

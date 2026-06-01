@@ -1,0 +1,44 @@
+cell_type,gene_name,expression
+Myocyte (NMJ-rich),STKLD1,0.086139135
+Sebaceous gland cell,STKLD1,0.07722614
+Sweat gland cell,STKLD1,0.050511304
+Epithelial cell (cornified keratinocyte),STKLD1,0.03892853
+Myocyte (sk. muscle),STKLD1,0.034710653
+Immune (alveolar macrophage),STKLD1,0.03126387
+Epithelial cell (alveolar type I),STKLD1,0.027647039
+Immune (DC),STKLD1,0.024855426
+Epithelial cell (alveolar type II),STKLD1,0.024488214
+Neuroendocrine,STKLD1,0.024404513
+Melanocyte,STKLD1,0.02439572
+Myoepithelial (basal),STKLD1,0.022456374
+Epithelial cell (basal keratinocyte),STKLD1,0.021585943
+Schwann cell,STKLD1,0.020473385
+Myocyte (cardiac),STKLD1,0.019705417
+Adipocyte,STKLD1,0.017680416
+Epithelial cell (luminal),STKLD1,0.01742709
+Epithelial cell (suprabasal keratinocyte),STKLD1,0.017372206
+Epithelial cell (club),STKLD1,0.017154008
+"Myocyte (sk. muscle, cytoplasmic)",STKLD1,0.01676273
+Epithelial cell (basal),STKLD1,0.013817607
+"Myocyte (cardiac, cytoplasmic)",STKLD1,0.013006714
+Mucous cell,STKLD1,0.012868652
+Epithelial cell (suprabasal),STKLD1,0.01279348
+Immune (mast cell),STKLD1,0.012184111
+Endothelial cell (vascular),STKLD1,0.012173368
+Myofibroblast,STKLD1,0.011698172
+Epithelial cell (squamous),STKLD1,0.011584551
+Endothelial cell (lymphatic),STKLD1,0.011308312
+Immune (T cell),STKLD1,0.011143635
+Epithelial cell (Hillock),STKLD1,0.011003346
+Fibroblast,STKLD1,0.010755504
+Epithelial cell (mature keratinocyte),STKLD1,0.009569468
+Myocyte (smooth muscle),STKLD1,0.009506424
+Epithelial cell (ciliated),STKLD1,0.00891857
+Immune (DC/macrophage),STKLD1,0.008764219
+Immune (NK cell),STKLD1,0.00787471
+Pericyte/SMC,STKLD1,0.00720388
+ICCs,STKLD1,0
+Immune (Langerhans),STKLD1,0
+Immune (B cell),STKLD1,0
+Neuronal,STKLD1,0
+Satellite cell,STKLD1,0

@@ -1,0 +1,60 @@
+tissue,cell_type,gene_name,mean_expression,pct_expressing
+skeletalmuscle,Glia,MAP3K4,1,22.85714286
+esophagusmucosa,Epithelial cell,MAP3K4,1.3236313,20.91910699
+skin,Epithelial cell (keratinocyte),MAP3K4,1.2295514,19.46584489
+skin,Immune (lymphocyte),MAP3K4,1.3571428,18.66666667
+skin,Other,MAP3K4,1.1898735,17.47787611
+heart,Muscle,MAP3K4,1.2554744,17.03415119
+heart,Adipocyte,MAP3K4,1.0666667,15.54404145
+skin,Epithelial cell,MAP3K4,1.2391304,15.28239203
+prostate,Glia,MAP3K4,1.1,14.92537313
+esophagusmucosa,Stromal,MAP3K4,1.1958042,14.45904954
+prostate,Epithelial cell,MAP3K4,1.1666666,13.57430763
+prostate,Fibroblast,MAP3K4,1.1699346,13.39754816
+esophagusmucosa,Immune (lymphocyte),MAP3K4,1.2396694,13.31133113
+esophagusmucosa,Glia,MAP3K4,1.125,12.30769231
+esophagusmucosa,Fibroblast,MAP3K4,1.1071428,11.93605684
+prostate,Muscle,MAP3K4,1.1304348,11.27953634
+lung,Immune (myeloid),MAP3K4,1.116618,11.24774553
+prostate,Endothelial cell,MAP3K4,1.0781759,10.86341118
+breast,Muscle,MAP3K4,1.125,10.52631579
+breast,Epithelial cell,MAP3K4,1.1046512,10.38110019
+breast,Fibroblast,MAP3K4,1.1325301,10.13431013
+lung,Epithelial cell,MAP3K4,1.0988468,10.08515057
+heart,Fibroblast,MAP3K4,1.0902256,10.0247658
+esophagusmucosa,Endothelial cell,MAP3K4,1.0879121,9.726378794
+skin,Fibroblast,MAP3K4,1.1041666,9.073724008
+esophagusmucosa,Immune (myeloid),MAP3K4,1.0731708,8.798283262
+esophagusmuscularis,Adipocyte,MAP3K4,1.0666667,8.571428571
+heart,Glia,MAP3K4,1.08,8.389261745
+esophagusmuscularis,Neuron,MAP3K4,1,8
+skin,Endothelial cell,MAP3K4,1.1111112,7.917888563
+lung,Immune (lymphocyte),MAP3K4,1.1403508,7.862068966
+prostate,Immune (myeloid),MAP3K4,1.1,7.782101167
+breast,Immune (myeloid),MAP3K4,1.1111112,7.541899441
+lung,Fibroblast,MAP3K4,1.0727273,7.452574526
+lung,Muscle,MAP3K4,1.1666666,7.36196319
+skin,Immune (myeloid),MAP3K4,1.0769231,7.262569832
+esophagusmuscularis,Glia,MAP3K4,1.115942,7.113402062
+skeletalmuscle,Adipocyte,MAP3K4,1.0909091,6.918238994
+prostate,Immune (lymphocyte),MAP3K4,1.0638298,6.891495601
+esophagusmucosa,Muscle,MAP3K4,1.0882353,6.786427146
+lung,Endothelial cell,MAP3K4,1.0446928,6.518572469
+skin,Muscle,MAP3K4,1.5,6.451612903
+heart,Endothelial cell,MAP3K4,1.0676229,6.391617551
+esophagusmuscularis,Endothelial cell,MAP3K4,1.0609319,6.254203093
+breast,Adipocyte,MAP3K4,1.0666667,5.962521295
+heart,Immune (lymphocyte),MAP3K4,1.0243902,5.873925501
+breast,Endothelial cell,MAP3K4,1.1020408,5.561861521
+skeletalmuscle,Endothelial cell,MAP3K4,1.1232877,5.484598047
+heart,Immune (myeloid),MAP3K4,1.0529412,5.313330208
+esophagusmuscularis,Fibroblast,MAP3K4,1.0474453,5.264674801
+skeletalmuscle,Immune (lymphocyte),MAP3K4,1.2,5
+esophagusmuscularis,Immune (lymphocyte),MAP3K4,1.2666667,4.983388704
+skin,Adipocyte,MAP3K4,1,4.838709677
+skin,Melanocyte,MAP3K4,1.1538461,4.779411765
+skeletalmuscle,Fibroblast,MAP3K4,1.061776,4.357335128
+esophagusmuscularis,Immune (myeloid),MAP3K4,1.0155039,4.353695579
+skeletalmuscle,Immune (myeloid),MAP3K4,1.09375,4.34192673
+esophagusmuscularis,Muscle,MAP3K4,1.0396396,3.732598023
+skeletalmuscle,Muscle,MAP3K4,1.039943,3.105755173

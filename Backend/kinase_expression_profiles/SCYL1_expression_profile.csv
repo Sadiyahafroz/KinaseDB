@@ -1,0 +1,44 @@
+cell_type,gene_name,expression
+"Myocyte (sk. muscle, cytoplasmic)",SCYL1,0.19148669
+Epithelial cell (squamous),SCYL1,0.17351368
+Myofibroblast,SCYL1,0.17054033
+Myocyte (smooth muscle),SCYL1,0.1675754
+"Myocyte (cardiac, cytoplasmic)",SCYL1,0.16376805
+Immune (DC),SCYL1,0.15942653
+Immune (alveolar macrophage),SCYL1,0.15168768
+Epithelial cell (cornified keratinocyte),SCYL1,0.14147745
+Myocyte (cardiac),SCYL1,0.14140448
+Fibroblast,SCYL1,0.12763986
+ICCs,SCYL1,0.12744904
+Epithelial cell (luminal),SCYL1,0.12639128
+Immune (B cell),SCYL1,0.12474513
+Epithelial cell (suprabasal),SCYL1,0.12453328
+Schwann cell,SCYL1,0.124061815
+Epithelial cell (club),SCYL1,0.120882206
+Epithelial cell (alveolar type II),SCYL1,0.11985807
+Sweat gland cell,SCYL1,0.116507046
+Myocyte (NMJ-rich),SCYL1,0.11356493
+Epithelial cell (basal),SCYL1,0.11255086
+Pericyte/SMC,SCYL1,0.10718275
+Epithelial cell (Hillock),SCYL1,0.107177004
+Epithelial cell (alveolar type I),SCYL1,0.10606432
+Adipocyte,SCYL1,0.10111954
+Endothelial cell (lymphatic),SCYL1,0.099398375
+Satellite cell,SCYL1,0.095980614
+Epithelial cell (suprabasal keratinocyte),SCYL1,0.08935575
+Immune (DC/macrophage),SCYL1,0.08509377
+Mucous cell,SCYL1,0.08472698
+Myoepithelial (basal),SCYL1,0.081342354
+Endothelial cell (vascular),SCYL1,0.08100729
+Immune (mast cell),SCYL1,0.080500074
+Immune (NK cell),SCYL1,0.07820555
+Neuronal,SCYL1,0.07688278
+Epithelial cell (basal keratinocyte),SCYL1,0.075757734
+Sebaceous gland cell,SCYL1,0.06700575
+Immune (T cell),SCYL1,0.05945867
+Neuroendocrine,SCYL1,0.057549566
+Epithelial cell (ciliated),SCYL1,0.046519548
+Epithelial cell (mature keratinocyte),SCYL1,0.028797911
+Myocyte (sk. muscle),SCYL1,0.025276963
+Melanocyte,SCYL1,0.0
+Immune (Langerhans),SCYL1,0.0

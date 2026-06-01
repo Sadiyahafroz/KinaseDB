@@ -1,0 +1,44 @@
+cell_type,gene_name,expression
+ICCs,STRADB,0.5308435
+Myocyte (cardiac),STRADB,0.50153464
+"Myocyte (cardiac, cytoplasmic)",STRADB,0.25671518
+"Myocyte (sk. muscle, cytoplasmic)",STRADB,0.21504842
+Neuronal,STRADB,0.21045464
+Satellite cell,STRADB,0.19414093
+Epithelial cell (club),STRADB,0.16084208
+Myocyte (smooth muscle),STRADB,0.15396883
+Immune (NK cell),STRADB,0.15359177
+Fibroblast,STRADB,0.15071881
+Epithelial cell (suprabasal keratinocyte),STRADB,0.14917883
+Mucous cell,STRADB,0.14621128
+Immune (mast cell),STRADB,0.14288734
+Epithelial cell (Hillock),STRADB,0.14274575
+Schwann cell,STRADB,0.1418954
+Myocyte (NMJ-rich),STRADB,0.13729826
+Adipocyte,STRADB,0.13650195
+Epithelial cell (basal keratinocyte),STRADB,0.13527152
+Epithelial cell (squamous),STRADB,0.12718122
+Myofibroblast,STRADB,0.11446835
+Epithelial cell (basal),STRADB,0.10977168
+Neuroendocrine,STRADB,0.10818943
+Epithelial cell (luminal),STRADB,0.1051991
+Pericyte/SMC,STRADB,0.10501762
+Epithelial cell (ciliated),STRADB,0.10233362
+Epithelial cell (suprabasal),STRADB,0.10114264
+Immune (alveolar macrophage),STRADB,0.10056386
+Epithelial cell (alveolar type II),STRADB,0.09488325
+Epithelial cell (alveolar type I),STRADB,0.094353184
+Immune (DC),STRADB,0.09381793
+Endothelial cell (vascular),STRADB,0.09234132
+Melanocyte,STRADB,0.08645957
+Immune (T cell),STRADB,0.0801204
+Epithelial cell (cornified keratinocyte),STRADB,0.07542529
+Sweat gland cell,STRADB,0.07313281
+Immune (DC/macrophage),STRADB,0.07079787
+Immune (B cell),STRADB,0.066245906
+Endothelial cell (lymphatic),STRADB,0.063887775
+Myoepithelial (basal),STRADB,0.054866266
+Sebaceous gland cell,STRADB,0.051621854
+Myocyte (sk. muscle),STRADB,0.030099632
+Epithelial cell (mature keratinocyte),STRADB,0.0139421215
+Immune (Langerhans),STRADB,0.0

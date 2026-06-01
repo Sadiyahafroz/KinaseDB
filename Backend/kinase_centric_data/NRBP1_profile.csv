@@ -1,0 +1,60 @@
+tissue,cell_type,gene_name,mean_expression,pct_expressing
+esophagusmucosa,Epithelial cell,NRBP1,1.6557627,19.056248187880545
+esophagusmucosa,Stromal,NRBP1,1.1484375,12.942366026289182
+skin,Other,NRBP1,1.2,12.168141592920351
+prostate,Muscle,NRBP1,1.1125,10.699955416852433
+skin,Melanocyte,NRBP1,1.16,9.191176470588236
+esophagusmuscularis,Adipocyte,NRBP1,1.0666667,8.571428571428571
+esophagusmuscularis,Neuron,NRBP1,1.5,8.0
+esophagusmuscularis,Muscle,NRBP1,1.1226575,7.895621763400364
+prostate,Epithelial cell,NRBP1,1.1008596,7.562952368569323
+esophagusmucosa,Immune (myeloid),NRBP1,1.0476191,7.510729613733906
+esophagusmucosa,Muscle,NRBP1,1.1351352,7.385229540918163
+heart,Muscle,NRBP1,1.099099,7.360742705570292
+breast,Adipocyte,NRBP1,1.0465117,7.325383304940375
+skin,Immune (myeloid),NRBP1,1.0,7.262569832402235
+esophagusmucosa,Fibroblast,NRBP1,1.0797873,6.678507992895204
+prostate,Fibroblast,NRBP1,1.04,6.567425569176883
+prostate,Immune (myeloid),NRBP1,1.0298507,6.51750972762646
+skeletalmuscle,Adipocyte,NRBP1,1.1,6.289308176100629
+skin,Epithelial cell (keratinocyte),NRBP1,1.0840336,6.111967128916281
+breast,Muscle,NRBP1,1.3333334,5.921052631578947
+skin,Endothelial cell,NRBP1,1.1206896,5.669599217986314
+prostate,Endothelial cell,NRBP1,1.0526316,5.37862703467799
+esophagusmucosa,Endothelial cell,NRBP1,1.123506,5.36554082941428
+lung,Immune (myeloid),NRBP1,1.0584415,5.050008198065257
+heart,Fibroblast,NRBP1,1.0600859,5.017766770754819
+heart,Adipocyte,NRBP1,1.1111112,4.66321243523316
+esophagusmuscularis,Immune (lymphocyte),NRBP1,1.1428572,4.651162790697675
+heart,Immune (lymphocyte),NRBP1,1.032258,4.441260744985674
+lung,Epithelial cell,NRBP1,1.0464015,4.386292834890966
+skin,Muscle,NRBP1,1.125,4.301075268817205
+breast,Epithelial cell,NRBP1,1.0813009,4.242110708742887
+breast,Immune (myeloid),NRBP1,1.0666667,4.189944134078212
+esophagusmuscularis,Fibroblast,NRBP1,1.0321101,4.188682870592756
+esophagusmuscularis,Endothelial cell,NRBP1,1.0874317,4.10221923335575
+esophagusmuscularis,Immune (myeloid),NRBP1,1.0743802,4.0836989537630775
+esophagusmuscularis,Glia,NRBP1,1.1025641,4.020618556701031
+skin,Fibroblast,NRBP1,1.0,3.969754253308128
+prostate,Immune (lymphocyte),NRBP1,1.0,3.958944281524927
+lung,Fibroblast,NRBP1,1.0517242,3.9295392953929538
+skeletalmuscle,Fibroblast,NRBP1,1.0173913,3.869448183041723
+skeletalmuscle,Endothelial cell,NRBP1,1.0392157,3.831705484598046
+heart,Endothelial cell,NRBP1,1.0561403,3.732809430255403
+heart,Immune (myeloid),NRBP1,1.0508474,3.688076261915924
+breast,Endothelial cell,NRBP1,1.0,3.40522133938706
+esophagusmucosa,Immune (lymphocyte),NRBP1,1.0491803,3.3553355335533555
+skin,Adipocyte,NRBP1,1.0,3.225806451612903
+skeletalmuscle,Immune (lymphocyte),NRBP1,1.0,3.0
+prostate,Glia,NRBP1,1.0,2.985074626865672
+breast,Fibroblast,NRBP1,1.0416666,2.93040293040293
+lung,Immune (lymphocyte),NRBP1,1.0,2.896551724137931
+skeletalmuscle,Glia,NRBP1,1.0,2.857142857142857
+heart,Glia,NRBP1,1.125,2.684563758389262
+skeletalmuscle,Muscle,NRBP1,1.0909091,2.6804306410881216
+skin,Immune (lymphocyte),NRBP1,1.0,2.666666666666667
+skin,Epithelial cell,NRBP1,1.125,2.6578073089701
+skeletalmuscle,Immune (myeloid),NRBP1,1.0,2.03527815468114
+lung,Endothelial cell,NRBP1,1.02,1.820830298616169
+esophagusmucosa,Glia,NRBP1,1.0,1.5384615384615383
+lung,Muscle,NRBP1,1.0,1.2269938650306749

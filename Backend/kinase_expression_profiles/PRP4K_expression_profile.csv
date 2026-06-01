@@ -1,0 +1,44 @@
+cell_type,gene_name,expression
+Sebaceous gland cell,PRPF4B,0.6274237
+Epithelial cell (basal keratinocyte),PRPF4B,0.5372716
+Epithelial cell (suprabasal keratinocyte),PRPF4B,0.5262693
+Epithelial cell (mature keratinocyte),PRPF4B,0.5174718
+Immune (Langerhans),PRPF4B,0.51230055
+Sweat gland cell,PRPF4B,0.4894821
+Epithelial cell (suprabasal),PRPF4B,0.45037988
+Neuroendocrine,PRPF4B,0.4049008
+Myocyte (NMJ-rich),PRPF4B,0.39864457
+Epithelial cell (basal),PRPF4B,0.39657813
+Mucous cell,PRPF4B,0.39519224
+Immune (alveolar macrophage),PRPF4B,0.37151918
+Myofibroblast,PRPF4B,0.37056664
+Epithelial cell (cornified keratinocyte),PRPF4B,0.3548668
+Adipocyte,PRPF4B,0.3540158
+Epithelial cell (luminal),PRPF4B,0.3536756
+Immune (DC),PRPF4B,0.3482913
+Melanocyte,PRPF4B,0.33523113
+Epithelial cell (ciliated),PRPF4B,0.33420318
+Epithelial cell (Hillock),PRPF4B,0.33300287
+Immune (B cell),PRPF4B,0.33299494
+Epithelial cell (club),PRPF4B,0.33028463
+Immune (T cell),PRPF4B,0.32152462
+Myoepithelial (basal),PRPF4B,0.2858994
+Myocyte (cardiac),PRPF4B,0.28327984
+Myocyte (sk. muscle),PRPF4B,0.26594234
+Epithelial cell (alveolar type II),PRPF4B,0.26255742
+ICCs,PRPF4B,0.25564653
+Epithelial cell (alveolar type I),PRPF4B,0.2555532
+Immune (DC/macrophage),PRPF4B,0.25149816
+Endothelial cell (lymphatic),PRPF4B,0.2434329
+Endothelial cell (vascular),PRPF4B,0.23775671
+Myocyte (smooth muscle),PRPF4B,0.23536904
+Immune (mast cell),PRPF4B,0.22780101
+"Myocyte (sk. muscle, cytoplasmic)",PRPF4B,0.22466002
+Fibroblast,PRPF4B,0.21810748
+Pericyte/SMC,PRPF4B,0.20813312
+Immune (NK cell),PRPF4B,0.20652226
+Schwann cell,PRPF4B,0.18704635
+Satellite cell,PRPF4B,0.17569649
+"Myocyte (cardiac, cytoplasmic)",PRPF4B,0.1606356
+Epithelial cell (squamous),PRPF4B,0.15466933
+Neuronal,PRPF4B,0.0

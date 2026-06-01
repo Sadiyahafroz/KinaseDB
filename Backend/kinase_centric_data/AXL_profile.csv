@@ -1,0 +1,60 @@
+tissue,cell_type,gene_name,mean_expression,pct_expressing
+skeletalmuscle,Fibroblast,AXL,1.5034585,34.05114401076716
+skin,Muscle,AXL,1.4035088,30.64516129032258
+heart,Fibroblast,AXL,1.5446208,30.526542478733717
+prostate,Glia,AXL,1.3888888,26.86567164179105
+lung,Immune (myeloid),AXL,1.7441236,24.41383833415314
+prostate,Immune (myeloid),AXL,1.641129,24.12451361867704
+prostate,Fibroblast,AXL,1.3527273,24.08056042031524
+esophagusmucosa,Muscle,AXL,1.3055556,21.55688622754491
+prostate,Muscle,AXL,1.3268398,20.59741417744093
+esophagusmuscularis,Fibroblast,AXL,1.3986897,20.530310308386973
+lung,Muscle,AXL,1.2666667,18.404907975460123
+skin,Fibroblast,AXL,1.1702127,17.76937618147448
+esophagusmucosa,Fibroblast,AXL,1.255102,17.406749555950267
+breast,Muscle,AXL,1.3076923,17.105263157894736
+esophagusmucosa,Glia,AXL,1.0,16.923076923076923
+esophagusmuscularis,Glia,AXL,1.1717792,16.804123711340207
+heart,Glia,AXL,1.28,16.778523489932887
+esophagusmuscularis,Muscle,AXL,1.2587065,16.22166924473737
+skeletalmuscle,Glia,AXL,1.2,14.285714285714285
+breast,Fibroblast,AXL,1.2368422,13.91941391941392
+esophagusmucosa,Immune (myeloid),AXL,1.4342858,12.517882689556508
+esophagusmucosa,Stromal,AXL,1.159292,11.425682507583415
+breast,Immune (myeloid),AXL,1.2307693,10.893854748603353
+lung,Fibroblast,AXL,1.1409396,10.094850948509484
+esophagusmuscularis,Adipocyte,AXL,1.4375,9.142857142857142
+heart,Muscle,AXL,1.3181378,8.546087533156498
+esophagusmuscularis,Neuron,AXL,1.0,8.0
+skeletalmuscle,Immune (myeloid),AXL,1.0892857,7.598371777476255
+esophagusmuscularis,Immune (myeloid),AXL,1.1434977,7.526155923050962
+heart,Adipocyte,AXL,1.25,6.217616580310881
+heart,Immune (myeloid),AXL,1.1470588,5.313330207844976
+skin,Adipocyte,AXL,1.0,4.838709677419355
+prostate,Epithelial cell,AXL,1.1626331,4.477094439388029
+lung,Epithelial cell,AXL,1.0583614,3.700934579439252
+skin,Other,AXL,1.0666667,3.3185840707964607
+skeletalmuscle,Adipocyte,AXL,1.0,2.515723270440252
+breast,Endothelial cell,AXL,1.0526316,2.1566401816118046
+breast,Adipocyte,AXL,1.1621622,2.1010789324247585
+esophagusmucosa,Epithelial cell,AXL,1.0815603,2.04407074514352
+breast,Epithelial cell,AXL,1.1386138,1.7416795999310226
+skin,Immune (myeloid),AXL,1.0,1.675977653631285
+skin,Epithelial cell (keratinocyte),AXL,1.0769231,1.335387776065742
+skin,Immune (lymphocyte),AXL,1.0,1.3333333333333337
+esophagusmuscularis,Immune (lymphocyte),AXL,1.0,1.32890365448505
+skeletalmuscle,Muscle,AXL,1.3355932,1.3069868415223074
+lung,Endothelial cell,AXL,1.0,1.165331391114348
+skeletalmuscle,Endothelial cell,AXL,1.3333334,1.1269722013523666
+prostate,Endothelial cell,AXL,1.0967742,1.0969568294409058
+skeletalmuscle,Immune (lymphocyte),AXL,2.0,1.0
+skin,Endothelial cell,AXL,1.2222222,0.8797653958944283
+prostate,Immune (lymphocyte),AXL,1.0,0.8797653958944283
+esophagusmuscularis,Endothelial cell,AXL,1.1538461,0.8742434431741762
+skin,Epithelial cell,AXL,1.0,0.8305647840531563
+lung,Immune (lymphocyte),AXL,1.0,0.8275862068965517
+esophagusmucosa,Endothelial cell,AXL,1.0555556,0.7695596408721677
+heart,Endothelial cell,AXL,1.0555556,0.4715127701375246
+skin,Melanocyte,AXL,1.0,0.3676470588235294
+esophagusmucosa,Immune (lymphocyte),AXL,1.0,0.22002200220022
+heart,Immune (lymphocyte),AXL,0.0,0.0

@@ -1,0 +1,60 @@
+tissue,cell_type,gene_name,mean_expression,pct_expressing
+skin,Melanocyte,WNK3,1.0,4.411764705882353
+lung,Immune (myeloid),WNK3,1.0449438,4.377766847024103
+lung,Muscle,WNK3,1.0,4.294478527607362
+esophagusmucosa,Stromal,WNK3,1.03125,3.235591506572296
+skin,Adipocyte,WNK3,1.0,3.225806451612903
+heart,Muscle,WNK3,1.0634921,3.1332891246684347
+prostate,Epithelial cell,WNK3,1.0678926,3.064187578555021
+lung,Endothelial cell,WNK3,1.0952381,3.058994901675164
+lung,Epithelial cell,WNK3,1.0585831,3.0488058151609554
+prostate,Glia,WNK3,1.0,2.985074626865672
+breast,Fibroblast,WNK3,1.0,2.93040293040293
+heart,Fibroblast,WNK3,1.125,2.928825239582212
+skin,Immune (myeloid),WNK3,1.0,2.793296089385475
+lung,Fibroblast,WNK3,1.0,2.7777777777777777
+prostate,Muscle,WNK3,1.0166667,2.674988854213108
+esophagusmuscularis,Immune (myeloid),WNK3,1.1012658,2.6662166722915965
+heart,Adipocyte,WNK3,1.0,2.5906735751295336
+skin,Fibroblast,WNK3,1.0,2.457466918714556
+breast,Epithelial cell,WNK3,1.0791367,2.3969649939644766
+esophagusmucosa,Muscle,WNK3,1.0,2.19560878243513
+skin,Muscle,WNK3,1.0,2.1505376344086025
+skeletalmuscle,Adipocyte,WNK3,1.0,1.8867924528301887
+prostate,Endothelial cell,WNK3,1.0754716,1.875442321302194
+esophagusmucosa,Epithelial cell,WNK3,1.0470588,1.8483618440127572
+esophagusmuscularis,Muscle,WNK3,1.0183823,1.8293093012307484
+prostate,Fibroblast,WNK3,1.0,1.6637478108581436
+skin,Epithelial cell,WNK3,1.0,1.6611295681063123
+esophagusmuscularis,Endothelial cell,WNK3,1.0136986,1.6364043936337145
+heart,Endothelial cell,WNK3,1.0887097,1.624099541584807
+skin,Endothelial cell,WNK3,1.0625,1.564027370478983
+esophagusmuscularis,Fibroblast,WNK3,1.018868,1.5275242578537804
+lung,Immune (lymphocyte),WNK3,1.0,1.5172413793103448
+skeletalmuscle,Fibroblast,WNK3,1.0224719,1.497308209959623
+skeletalmuscle,Immune (myeloid),WNK3,1.0909091,1.4925373134328357
+breast,Adipocyte,WNK3,1.0769231,1.4764338444065872
+esophagusmuscularis,Glia,WNK3,1.1428572,1.443298969072165
+esophagusmucosa,Fibroblast,WNK3,1.0256411,1.3854351687388986
+esophagusmucosa,Immune (myeloid),WNK3,1.0,1.3590844062947067
+skeletalmuscle,Muscle,WNK3,1.0196079,1.355721944087546
+skin,Epithelial cell (keratinocyte),WNK3,1.0,1.2840267077555212
+esophagusmuscularis,Adipocyte,WNK3,2.0,1.1428571428571428
+breast,Endothelial cell,WNK3,1.0,1.021566401816118
+heart,Glia,WNK3,1.0,1.006711409395973
+esophagusmucosa,Endothelial cell,WNK3,1.0638298,1.0047028644719966
+skeletalmuscle,Immune (lymphocyte),WNK3,1.0,1.0
+skeletalmuscle,Endothelial cell,WNK3,1.0,0.9767092411720512
+skin,Other,WNK3,1.25,0.8849557522123894
+heart,Immune (myeloid),WNK3,1.0377358,0.828254414752305
+prostate,Immune (myeloid),WNK3,1.125,0.7782101167315175
+esophagusmuscularis,Immune (lymphocyte),WNK3,1.0,0.6644518272425249
+breast,Muscle,WNK3,1.0,0.6578947368421052
+breast,Immune (myeloid),WNK3,1.0,0.5586592178770949
+esophagusmucosa,Immune (lymphocyte),WNK3,1.0,0.495049504950495
+prostate,Immune (lymphocyte),WNK3,1.0,0.4398826979472141
+heart,Immune (lymphocyte),WNK3,1.0,0.1432664756446991
+esophagusmuscularis,Neuron,WNK3,0.0,0.0
+esophagusmucosa,Glia,WNK3,0.0,0.0
+skeletalmuscle,Glia,WNK3,0.0,0.0
+skin,Immune (lymphocyte),WNK3,0.0,0.0

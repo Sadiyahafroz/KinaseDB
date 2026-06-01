@@ -1,0 +1,44 @@
+cell_type,gene_name,expression
+Neuroendocrine,KSR2,1.1746713
+Epithelial cell (ciliated),KSR2,0.4436837
+Neuronal,KSR2,0.41346166
+Epithelial cell (alveolar type II),KSR2,0.37679178
+Epithelial cell (alveolar type I),KSR2,0.35155207
+Immune (alveolar macrophage),KSR2,0.301864
+ICCs,KSR2,0.2639802
+Epithelial cell (club),KSR2,0.22407898
+Myocyte (smooth muscle),KSR2,0.17842825
+Myocyte (NMJ-rich),KSR2,0.17036475
+Myocyte (cardiac),KSR2,0.16088146
+Sweat gland cell,KSR2,0.15879257
+Epithelial cell (luminal),KSR2,0.1556913
+Myocyte (sk. muscle),KSR2,0.15356982
+Epithelial cell (Hillock),KSR2,0.1434064
+Epithelial cell (cornified keratinocyte),KSR2,0.14010285
+Fibroblast,KSR2,0.12754272
+Epithelial cell (suprabasal keratinocyte),KSR2,0.12522063
+Immune (mast cell),KSR2,0.12113381
+Mucous cell,KSR2,0.12096856
+Pericyte/SMC,KSR2,0.119859494
+Epithelial cell (basal),KSR2,0.11149453
+Endothelial cell (vascular),KSR2,0.1101473
+Myoepithelial (basal),KSR2,0.10981616
+Myofibroblast,KSR2,0.1091447
+Adipocyte,KSR2,0.10859767
+Sebaceous gland cell,KSR2,0.10753909
+Satellite cell,KSR2,0.10640815
+Schwann cell,KSR2,0.10544466
+Immune (DC),KSR2,0.10454581
+Endothelial cell (lymphatic),KSR2,0.091368236
+Immune (T cell),KSR2,0.08572157
+Epithelial cell (suprabasal),KSR2,0.08553518
+Immune (Langerhans),KSR2,0.08436902
+Immune (NK cell),KSR2,0.07705023
+Immune (DC/macrophage),KSR2,0.074071705
+Epithelial cell (basal keratinocyte),KSR2,0.06966807
+Epithelial cell (mature keratinocyte),KSR2,0.061195813
+"Myocyte (sk. muscle, cytoplasmic)",KSR2,0.049678408
+Melanocyte,KSR2,0.03971093
+Epithelial cell (squamous),KSR2,0.02809576
+"Myocyte (cardiac, cytoplasmic)",KSR2,0.025628261
+Immune (B cell),KSR2,0.023422735

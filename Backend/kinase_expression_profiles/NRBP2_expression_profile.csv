@@ -1,0 +1,44 @@
+cell_type,gene_name,expression
+Melanocyte,NRBP2,0.34474003
+Epithelial cell (suprabasal keratinocyte),NRBP2,0.33296776
+Schwann cell,NRBP2,0.32945597
+Epithelial cell (cornified keratinocyte),NRBP2,0.31442088
+Myofibroblast,NRBP2,0.2935982
+Epithelial cell (mature keratinocyte),NRBP2,0.28781042
+Epithelial cell (alveolar type I),NRBP2,0.26711956
+Myoepithelial (basal),NRBP2,0.26288843
+Neuronal,NRBP2,0.25804177
+Adipocyte,NRBP2,0.249314
+Myocyte (smooth muscle),NRBP2,0.23272803
+Neuroendocrine,NRBP2,0.22636986
+Epithelial cell (basal keratinocyte),NRBP2,0.21977457
+Mucous cell,NRBP2,0.19113664
+Epithelial cell (suprabasal),NRBP2,0.17633478
+Immune (DC),NRBP2,0.1744631
+Pericyte/SMC,NRBP2,0.1548918
+Epithelial cell (basal),NRBP2,0.15456705
+ICCs,NRBP2,0.15022855
+Epithelial cell (luminal),NRBP2,0.14507279
+Epithelial cell (alveolar type II),NRBP2,0.13827851
+Epithelial cell (Hillock),NRBP2,0.11102165
+Myocyte (cardiac),NRBP2,0.11070855
+Endothelial cell (lymphatic),NRBP2,0.11055818
+Fibroblast,NRBP2,0.107138194
+Epithelial cell (club),NRBP2,0.105183594
+Epithelial cell (ciliated),NRBP2,0.088015504
+Epithelial cell (squamous),NRBP2,0.0835191
+Endothelial cell (vascular),NRBP2,0.077695556
+Sebaceous gland cell,NRBP2,0.07739306
+Immune (T cell),NRBP2,0.06381555
+Immune (mast cell),NRBP2,0.062701836
+Sweat gland cell,NRBP2,0.047666788
+Satellite cell,NRBP2,0.04447033
+Immune (DC/macrophage),NRBP2,0.041463982
+Immune (alveolar macrophage),NRBP2,0.037073337
+Immune (NK cell),NRBP2,0.03631701
+"Myocyte (cardiac, cytoplasmic)",NRBP2,0.032351993
+Immune (B cell),NRBP2,0.031766143
+"Myocyte (sk. muscle, cytoplasmic)",NRBP2,0.022024864
+Myocyte (sk. muscle),NRBP2,0.011763678
+Immune (Langerhans),NRBP2,0.0
+Myocyte (NMJ-rich),NRBP2,0.0

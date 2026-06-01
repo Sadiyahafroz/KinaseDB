@@ -1,0 +1,60 @@
+tissue,cell_type,gene_name,mean_expression,pct_expressing
+esophagusmuscularis,Adipocyte,CAMK1,1.1282052,22.285714285714285
+heart,Adipocyte,CAMK1,1.0,10.88082901554404
+breast,Adipocyte,CAMK1,1.0924855,9.82396365701306
+esophagusmuscularis,Neuron,CAMK1,1.5,8.0
+lung,Muscle,CAMK1,1.0,6.134969325153374
+prostate,Immune (myeloid),CAMK1,1.1481482,5.252918287937743
+esophagusmuscularis,Muscle,CAMK1,1.0876011,4.990248167327998
+prostate,Muscle,CAMK1,1.0454545,4.90414623272403
+esophagusmuscularis,Endothelial cell,CAMK1,1.0566038,4.75229769110065
+skin,Immune (myeloid),CAMK1,1.0,4.46927374301676
+heart,Immune (myeloid),CAMK1,1.0427046,4.3913111423659945
+esophagusmucosa,Immune (myeloid),CAMK1,1.0338984,4.220314735336195
+esophagusmucosa,Endothelial cell,CAMK1,1.0449438,3.80504489097905
+esophagusmucosa,Muscle,CAMK1,1.0,3.792415169660679
+esophagusmuscularis,Immune (myeloid),CAMK1,1.0458716,3.6787040161997977
+esophagusmucosa,Stromal,CAMK1,1.1428572,3.5389282103134483
+esophagusmuscularis,Fibroblast,CAMK1,1.0382353,3.2664040733980206
+skin,Adipocyte,CAMK1,1.0,3.225806451612903
+prostate,Endothelial cell,CAMK1,1.0340909,3.113941967445152
+prostate,Epithelial cell,CAMK1,1.042796,3.038183157803493
+prostate,Glia,CAMK1,1.0,2.985074626865672
+skeletalmuscle,Immune (myeloid),CAMK1,1.0,2.985074626865672
+heart,Endothelial cell,CAMK1,1.0442477,2.9600523903077933
+breast,Endothelial cell,CAMK1,1.0,2.9511918274687856
+skin,Endothelial cell,CAMK1,1.0,2.932551319648094
+lung,Fibroblast,CAMK1,1.0238096,2.845528455284553
+heart,Muscle,CAMK1,1.045045,2.7602785145888595
+lung,Immune (myeloid),CAMK1,1.1317365,2.7381537957042137
+skeletalmuscle,Endothelial cell,CAMK1,1.0,2.70473328324568
+esophagusmuscularis,Glia,CAMK1,1.0769231,2.6804123711340204
+heart,Fibroblast,CAMK1,1.0645162,2.670399483148487
+lung,Immune (lymphocyte),CAMK1,1.1578947,2.6206896551724137
+lung,Endothelial cell,CAMK1,1.0294118,2.4763292061179896
+prostate,Fibroblast,CAMK1,1.0,2.189141856392294
+skin,Muscle,CAMK1,1.0,2.1505376344086025
+lung,Epithelial cell,CAMK1,1.010352,2.006230529595016
+breast,Immune (myeloid),CAMK1,1.1428572,1.9553072625698324
+skeletalmuscle,Adipocyte,CAMK1,1.0,1.8867924528301887
+esophagusmucosa,Fibroblast,CAMK1,1.0566038,1.8827708703374777
+esophagusmucosa,Glia,CAMK1,1.0,1.5384615384615383
+breast,Fibroblast,CAMK1,1.0,1.465201465201465
+heart,Immune (lymphocyte),CAMK1,1.0,1.4326647564469914
+skeletalmuscle,Fibroblast,CAMK1,1.0361446,1.3963660834454912
+heart,Glia,CAMK1,1.0,1.342281879194631
+skin,Fibroblast,CAMK1,1.0,1.3232514177693762
+breast,Muscle,CAMK1,1.0,1.3157894736842104
+esophagusmucosa,Immune (lymphocyte),CAMK1,1.0,1.0451045104510452
+esophagusmuscularis,Immune (lymphocyte),CAMK1,1.0,0.9966777408637874
+esophagusmucosa,Epithelial cell,CAMK1,1.015625,0.9278051609162076
+skeletalmuscle,Muscle,CAMK1,1.0267379,0.8284967436090559
+skin,Melanocyte,CAMK1,1.0,0.7352941176470588
+breast,Epithelial cell,CAMK1,1.0714285,0.7242628039317124
+skin,Epithelial cell,CAMK1,1.0,0.6644518272425249
+prostate,Immune (lymphocyte),CAMK1,1.0,0.2932551319648094
+skin,Epithelial cell (keratinocyte),CAMK1,1.0,0.1540832049306625
+skeletalmuscle,Glia,CAMK1,0.0,0.0
+skeletalmuscle,Immune (lymphocyte),CAMK1,0.0,0.0
+skin,Immune (lymphocyte),CAMK1,0.0,0.0
+skin,Other,CAMK1,0.0,0.0

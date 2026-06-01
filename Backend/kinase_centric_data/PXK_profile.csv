@@ -1,0 +1,60 @@
+tissue,cell_type,gene_name,mean_expression,pct_expressing
+esophagusmuscularis,Adipocyte,PXK,1.1428572,20.0
+esophagusmuscularis,Neuron,PXK,1.2,20.0
+esophagusmucosa,Glia,PXK,1.3636364,16.923076923076923
+heart,Fibroblast,PXK,1.162116,12.619791105846884
+lung,Immune (myeloid),PXK,1.1282723,12.526643712083947
+heart,Adipocyte,PXK,1.125,12.43523316062176
+prostate,Fibroblast,PXK,1.1830986,12.43432574430823
+esophagusmuscularis,Glia,PXK,1.1880342,12.061855670103093
+heart,Glia,PXK,1.1818181,11.073825503355703
+prostate,Immune (myeloid),PXK,1.1818181,10.700389105058363
+esophagusmuscularis,Fibroblast,PXK,1.1437557,10.692669804976465
+prostate,Glia,PXK,1.0,10.44776119402985
+lung,Fibroblast,PXK,1.1208054,10.094850948509484
+skin,Melanocyte,PXK,1.074074,9.926470588235292
+skin,Immune (myeloid),PXK,1.0588236,9.497206703910614
+breast,Adipocyte,PXK,1.1636363,9.369676320272571
+heart,Immune (myeloid),PXK,1.1325504,9.313955305516489
+skeletalmuscle,Fibroblast,PXK,1.0804387,9.202557200538358
+esophagusmucosa,Fibroblast,PXK,1.1428572,9.200710479573711
+skin,Fibroblast,PXK,1.1702127,8.88468809073724
+skeletalmuscle,Immune (myeloid),PXK,1.15625,8.683853459972863
+lung,Epithelial cell,PXK,1.1998065,8.585669781931465
+esophagusmucosa,Immune (myeloid),PXK,1.15,8.583690987124463
+esophagusmucosa,Stromal,PXK,1.1547619,8.493427704752275
+heart,Muscle,PXK,1.1415385,8.081896551724139
+skin,Adipocyte,PXK,1.2,8.064516129032258
+skin,Epithelial cell,PXK,1.1111112,7.475083056478406
+esophagusmuscularis,Muscle,PXK,1.1321462,7.176003766225032
+prostate,Muscle,PXK,1.09375,7.133303611234954
+breast,Fibroblast,PXK,1.137931,7.0818070818070815
+skin,Other,PXK,1.03125,7.079646017699115
+skeletalmuscle,Immune (lymphocyte),PXK,1.5714285,7.000000000000001
+esophagusmucosa,Endothelial cell,PXK,1.1226994,6.968790081231295
+heart,Immune (lymphocyte),PXK,1.2,6.446991404011461
+skin,Epithelial cell (keratinocyte),PXK,1.112,6.4201335387776055
+esophagusmuscularis,Immune (myeloid),PXK,1.0947368,6.41241984475194
+prostate,Endothelial cell,PXK,1.0738636,6.227883934890304
+skin,Endothelial cell,PXK,1.0508474,5.7673509286412505
+esophagusmuscularis,Endothelial cell,PXK,1.0988142,5.671374131360682
+esophagusmucosa,Immune (lymphocyte),PXK,1.19,5.500550055005501
+breast,Endothelial cell,PXK,1.1458334,5.448354143019296
+lung,Immune (lymphocyte),PXK,1.051282,5.379310344827586
+skin,Immune (lymphocyte),PXK,1.0,5.333333333333334
+esophagusmucosa,Epithelial cell,PXK,1.1060606,5.262394897071615
+breast,Immune (myeloid),PXK,1.0,5.027932960893855
+lung,Endothelial cell,PXK,1.0367647,4.952658412235979
+skin,Muscle,PXK,1.0,4.838709677419355
+heart,Endothelial cell,PXK,1.0826211,4.597249508840864
+skeletalmuscle,Adipocyte,PXK,1.0,4.40251572327044
+skeletalmuscle,Muscle,PXK,1.0907238,4.346285056045368
+prostate,Epithelial cell,PXK,1.0723404,4.074025917739349
+esophagusmuscularis,Immune (lymphocyte),PXK,1.0833334,3.986710963455149
+prostate,Immune (lymphocyte),PXK,1.0769231,3.812316715542522
+skeletalmuscle,Endothelial cell,PXK,1.1224489,3.6814425244177302
+breast,Epithelial cell,PXK,1.0824176,3.1384721503707538
+lung,Muscle,PXK,1.0,3.067484662576687
+esophagusmucosa,Muscle,PXK,1.0666667,2.9940119760479043
+skeletalmuscle,Glia,PXK,1.0,2.857142857142857
+breast,Muscle,PXK,1.0,1.3157894736842104
