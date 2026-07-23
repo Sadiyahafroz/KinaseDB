@@ -47,6 +47,36 @@ function Home() {
     }
   };
 
+  /* ---------- BLAST search ---------- */
+  const handleBlastSearch = (e) => {
+    e.preventDefault();
+    setError("");
+    if (!blastSequence || !blastSequence.trim()) {
+      setError("Please enter a protein sequence for BLAST.");
+      return;
+    }
+    navigate("/blast-results", { state: { sequence: blastSequence.trim() } });
+  };
+
+  /* ---------- Batch search ---------- */
+  const handleBatchSearch = (e) => {
+    e.preventDefault();
+    setError("");
+    if (!batchInput || !batchInput.trim()) {
+      setError("Please enter one or more IDs for batch search.");
+      return;
+    }
+    const normalized = batchInput
+      .split(/[,;\s]+/)
+      .map((s) => s.trim())
+      .filter(Boolean)
+      .join(",");
+    const params = new URLSearchParams();
+    params.append("input", normalized);
+    params.append("type", "auto");
+    navigate(`/batch-results?${params.toString()}`);
+  };
+
   return (
     <div
       className="home-bg"
@@ -82,6 +112,98 @@ function Home() {
             analyze, and download curated kinase data for research and
             discovery.
           </p>
+
+          <form
+            onSubmit={handleSearch}
+            style={{
+              display: "flex",
+              gap: 8,
+              flexWrap: "wrap",
+              justifyContent: "center",
+              marginTop: 24,
+              width: "100%",
+              maxWidth: 760,
+              marginLeft: "auto",
+              marginRight: "auto",
+            }}
+          >
+            <input
+              value={uniprotId}
+              onChange={(e) => setUniprotId(e.target.value)}
+              placeholder="UniProt ID (e.g. P00533)"
+              aria-label="UniProt ID"
+              style={{ flex: "1 1 220px", minWidth: 200, padding: "13px 16px", fontSize: "1.05rem", border: "1px solid #b9cfdb", borderRadius: 8 }}
+            />
+            <input
+              value={geneName}
+              onChange={(e) => setGeneName(e.target.value)}
+              placeholder="or Gene name (e.g. EGFR)"
+              aria-label="Gene name"
+              style={{ flex: "1 1 220px", minWidth: 200, padding: "13px 16px", fontSize: "1.05rem", border: "1px solid #b9cfdb", borderRadius: 8 }}
+            />
+            <button
+              type="submit"
+              style={{ padding: "13px 30px", fontSize: "1.05rem", fontWeight: 600, background: "#0b4a63", color: "#fff", border: "none", borderRadius: 8, cursor: "pointer" }}
+            >
+              Search
+            </button>
+          </form>
+          {error && (
+            <div style={{ color: "#c0392b", marginTop: 10, fontWeight: 500 }}>{error}</div>
+          )}
+
+          <div
+            style={{
+              display: "flex",
+              gap: 16,
+              flexWrap: "wrap",
+              marginTop: 22,
+              width: "100%",
+              maxWidth: 760,
+              marginLeft: "auto",
+              marginRight: "auto",
+            }}
+          >
+            <form
+              onSubmit={handleBlastSearch}
+              style={{ flex: "1 1 340px", background: "rgba(255,255,255,0.92)", borderRadius: 10, padding: 16, textAlign: "left", border: "1px solid #cfe0e7" }}
+            >
+              <div style={{ fontWeight: 600, marginBottom: 8, color: "#0b4a63" }}>
+                BLAST — search by protein sequence
+              </div>
+              <textarea
+                value={blastSequence}
+                onChange={(e) => setBlastSequence(e.target.value)}
+                rows={3}
+                placeholder="Paste a protein sequence (single-letter amino acids)"
+                aria-label="Protein sequence for BLAST"
+                style={{ width: "100%", padding: "10px 12px", borderRadius: 8, border: "1px solid #b9cfdb", fontFamily: "monospace", fontSize: "0.9rem", boxSizing: "border-box", resize: "vertical" }}
+              />
+              <button type="submit" style={{ marginTop: 10, padding: "10px 24px", fontWeight: 600, background: "#0b4a63", color: "#fff", border: "none", borderRadius: 8, cursor: "pointer" }}>
+                Run BLAST
+              </button>
+            </form>
+
+            <form
+              onSubmit={handleBatchSearch}
+              style={{ flex: "1 1 340px", background: "rgba(255,255,255,0.92)", borderRadius: 10, padding: 16, textAlign: "left", border: "1px solid #cfe0e7" }}
+            >
+              <div style={{ fontWeight: 600, marginBottom: 8, color: "#0b4a63" }}>
+                Batch — search multiple IDs
+              </div>
+              <textarea
+                value={batchInput}
+                onChange={(e) => setBatchInput(e.target.value)}
+                rows={3}
+                placeholder="e.g. P22455, O00141, P54646 (comma, space or newline separated)"
+                aria-label="Identifiers for batch search"
+                style={{ width: "100%", padding: "10px 12px", borderRadius: 8, border: "1px solid #b9cfdb", fontSize: "0.9rem", boxSizing: "border-box", resize: "vertical" }}
+              />
+              <button type="submit" style={{ marginTop: 10, padding: "10px 24px", fontWeight: 600, background: "#0b4a63", color: "#fff", border: "none", borderRadius: 8, cursor: "pointer" }}>
+                Run Batch Search
+              </button>
+            </form>
+          </div>
         </div>
 
         {/* Feature cards summarizing site capabilities */}

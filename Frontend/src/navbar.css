@@ -8,14 +8,17 @@
   z-index: 1000;
 
   background: linear-gradient(
-      rgba(0, 70, 140, 0.75),
-      rgba(0, 70, 140, 0.75)
+      rgba(3, 37, 76, 0.92),
+      rgba(3, 37, 76, 0.92)
     ),
     url("/dna_navbar.jpg");
 
   background-size: cover;
   background-position: center;
   background-repeat: no-repeat;
+
+  border-bottom: 3px solid #0a2540;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.25);
 
   display: flex;
   align-items: center;
@@ -66,12 +69,13 @@
 .dropbtn {
   color: #ffffff;
   font-size: 1.1rem;
-  font-weight: 500;
+  font-weight: 600;
   text-decoration: none;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.6);
 
-  background: transparent;
+  background: rgba(4, 22, 44, 0.72);
   border: none;
-  padding: 10px 14px;
+  padding: 10px 16px;
   cursor: pointer;
 
   border-radius: 6px;
@@ -80,7 +84,7 @@
 
 .nav-link:hover,
 .dropbtn:hover {
-  background: rgba(255, 255, 255, 0.18);
+  background: rgba(13, 71, 161, 0.92);
 }
 
 /* ===== DROPDOWN ===== */

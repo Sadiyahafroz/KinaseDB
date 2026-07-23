@@ -9,6 +9,8 @@ import Kinase_Disease from "./Kinase_Disease";
 import KinaseTissue from "./KinaseTissue";
 import Tutorial from "./Tutorial";
 import Download from "./Download";
+import Contact from "./Contact";
+import ApiDocs from "./ApiDocs";
 
 /* =========================
   Helpers
@@ -49,6 +51,12 @@ function normalizeRow(r) {
       // try multiple possible keys returned by different APIs / CSVs
       (r.overall ?? r.kps_score ?? r.KPS_Score ?? r.kps?.overall ?? r.kps ?? null),
     tier: r.tier ?? r.tier_number ?? m.tier ?? "NA",
+    tierNum:
+      r.tier_number != null && r.tier_number !== ""
+        ? Number(r.tier_number)
+        : typeof r.tier === "string" && r.tier.match(/[123]/)
+        ? Number(r.tier.match(/[123]/)[0])
+        : null,
     nDiseases:
       r.kps?.n_diseases_contributing ?? r.n_diseases_contributing ?? "NA",
     bestDisease:
@@ -71,6 +79,7 @@ function GlobalKPSPage() {
   const [onlyWithPdb, setOnlyWithPdb] = useState(false);
   const [minKps, setMinKps] = useState(0);
   const [selectedGroups, setSelectedGroups] = useState({});
+  const [selectedTiers, setSelectedTiers] = useState({});
   const [sortDir, setSortDir] = useState("desc");
   const [page, setPage] = useState(1);
   const [showAll, setShowAll] = useState(false);
@@ -134,6 +143,12 @@ function GlobalKPSPage() {
       if (activeGroups.length && !activeGroups.includes(r.group))
         return false;
 
+      const activeTiers = Object.keys(selectedTiers).filter(
+        (t) => selectedTiers[t]
+      );
+      if (activeTiers.length && !activeTiers.includes(String(r.tierNum)))
+        return false;
+
       if (searchText) {
         const q = searchText.toLowerCase();
         const blob = `${r.uniprot} ${r.gene} ${r.protein} ${r.group} ${r.bestDisease}`.toLowerCase();
@@ -142,7 +157,7 @@ function GlobalKPSPage() {
 
       return true;
     });
-  }, [normalized, searchText, onlyWithPdb, minKps, selectedGroups]);
+  }, [normalized, searchText, onlyWithPdb, minKps, selectedGroups, selectedTiers]);
 
   const sorted = useMemo(() => {
     return [...filtered].sort((a, b) => {
@@ -204,6 +219,15 @@ function GlobalKPSPage() {
           </div>
         </div>
 
+        <div style={{ fontSize: "0.82rem", color: "#5a6b72", marginBottom: 10, lineHeight: 1.5 }}>
+          <strong>Group / Family / Subfamily</strong> follow the Manning kinase classification.{" "}
+          <strong>Tier (Priority)</strong> reflects the global KPS:{" "}
+          <strong>Tier 1</strong> ≥ 0.65 (high priority),{" "}
+          <strong>Tier 2</strong> 0.45–0.65 (emerging),{" "}
+          <strong>Tier 3</strong> &lt; 0.45 (exploratory). Click the{" "}
+          <strong>KPS Score</strong> header to sort.
+        </div>
+
         {drawerOpen && (
           <div
             style={{
@@ -242,6 +266,24 @@ function GlobalKPSPage() {
                   <input type="checkbox" checked={onlyWithPdb} onChange={(e) => setOnlyWithPdb(e.target.checked)} />
                   PDB available
                 </label>
+
+                <div style={{ marginTop: 12 }}>
+                  <label style={{ display: "block", marginBottom: 6, fontWeight: 600 }}>Priority tier</label>
+                  {[
+                    { n: "1", label: "Tier 1 — High priority (KPS ≥ 0.65)" },
+                    { n: "2", label: "Tier 2 — Emerging (0.45–0.65)" },
+                    { n: "3", label: "Tier 3 — Exploratory (< 0.45)" },
+                  ].map((t) => (
+                    <label key={t.n} style={{ display: "flex", alignItems: "center", gap: 8 }}>
+                      <input
+                        type="checkbox"
+                        checked={!!selectedTiers[t.n]}
+                        onChange={(e) => setSelectedTiers((p) => ({ ...p, [t.n]: e.target.checked }))}
+                      />
+                      {t.label}
+                    </label>
+                  ))}
+                </div>
               </div>
 
               <div style={{ flex: 1, minWidth: 240 }}>
@@ -264,7 +306,7 @@ function GlobalKPSPage() {
           </div>
         )}
 
-        <div style={{ overflowX: "hidden", overflowY: "auto", maxHeight: "75vh" }}>
+        <div style={{ overflowX: "auto", overflowY: "auto", maxHeight: "75vh" }}>
           <table style={{ width: "100%", borderCollapse: "collapse", fontSize: "0.95rem", border: "1.5px solid #9fb8c2" }}>
             <thead style={{ position: "sticky", top: 0, background: "#cfeefb", color: "#052934", fontWeight: 700, zIndex: 2 }}>
               <tr>
@@ -272,13 +314,13 @@ function GlobalKPSPage() {
                 <th style={{ textAlign: "left", padding: "12px 14px", width: 110, borderRight: "1px solid #c7dfe6" }}>UniProt ID</th>
                 <th style={{ textAlign: "left", padding: "12px 14px", width: 100, borderRight: "1px solid #c7dfe6" }}>Gene Symbol</th>
                 <th style={{ textAlign: "left", padding: "12px 14px", minWidth: 420, borderRight: "1px solid #c7dfe6" }}>Protein</th>
-                <th style={{ textAlign: "left", padding: "12px 14px", width: 90, borderRight: "1px solid #c7dfe6" }}>Group</th>
-                <th style={{ textAlign: "left", padding: "12px 14px", width: 90, borderRight: "1px solid #c7dfe6" }}>Family</th>
-                <th style={{ textAlign: "left", padding: "12px 14px", width: 90, borderRight: "1px solid #c7dfe6" }}>Subfamily</th>
+                <th title="Manning kinase group (e.g. TK, CMGC, AGC, CAMK)" style={{ textAlign: "left", padding: "12px 14px", width: 90, borderRight: "1px solid #c7dfe6", cursor: "help" }}>Group</th>
+                <th title="Kinase family within the Manning group" style={{ textAlign: "left", padding: "12px 14px", width: 90, borderRight: "1px solid #c7dfe6", cursor: "help" }}>Family</th>
+                <th title="Kinase subfamily within the family" style={{ textAlign: "left", padding: "12px 14px", width: 90, borderRight: "1px solid #c7dfe6", cursor: "help" }}>Subfamily</th>
                 <th style={{ textAlign: "left", padding: "12px 14px", width: 80, borderRight: "1px solid #c7dfe6" }}>PDB ID</th>
-                <th style={{ textAlign: "right", padding: "12px 14px", width: 90, borderRight: "1px solid #c7dfe6" }}>KPS Score</th>
+                <th onClick={() => setSortDir((d) => (d === "asc" ? "desc" : "asc"))} title="Kinase Prioritisation Score (0–1). Click to sort." style={{ textAlign: "right", padding: "12px 14px", width: 110, borderRight: "1px solid #c7dfe6", cursor: "pointer", userSelect: "none" }}>KPS Score {sortDir === "asc" ? "▲" : "▼"}</th>
                 <th style={{ textAlign: "left", padding: "12px 14px", width: 140, borderRight: "1px solid #c7dfe6" }}>Best Disease</th>
-                <th style={{ textAlign: "left", padding: "12px 14px", width: 140 }}>Tier (Priority)</th>
+                <th title="Priority tier from global KPS: Tier 1 ≥ 0.65, Tier 2 0.45–0.65, Tier 3 < 0.45" style={{ textAlign: "left", padding: "12px 14px", width: 140, cursor: "help" }}>Tier (Priority)</th>
               </tr>
             </thead>
             <tbody>
@@ -343,6 +385,8 @@ export default function AppRouter() {
       <Route path="/tutorial" element={<Tutorial />} />
       <Route path="/tutorial/:page" element={<Tutorial />} />
       <Route path="/download" element={<Download />} />
+      <Route path="/contact" element={<Contact />} />
+      <Route path="/rest-api" element={<ApiDocs />} />
     </Routes>
   );
 }

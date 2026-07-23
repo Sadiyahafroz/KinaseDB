@@ -627,7 +627,7 @@ const Kinase_Disease = () => {
       .attr("y", 28)
       .attr("text-anchor", "middle")
       .text(
-        `${selectedDiseaseMeta?.disease_name || "Disease"} → Kinase associations`
+        `${selectedDiseaseMeta?.disease_name || "Disease/phenotype"} → Kinase associations`
       );
   }, [
     selectedDisease,
@@ -644,7 +644,7 @@ const Kinase_Disease = () => {
       <div className="kd-container container">
         <div className="kd-topbar">
           <div className="kd-select-row">
-            <label className="kd-label">Select Disease:</label>
+            <label className="kd-label">Select Disease/Phenotype:</label>
             <select
               value={selectedDisease}
               onChange={(e) => setSelectedDisease(e.target.value)}
@@ -658,7 +658,7 @@ const Kinase_Disease = () => {
                   </option>
                 ))
               ) : (
-                <option value="">No diseases found</option>
+                <option value="">No disease/phenotype terms found</option>
               )}
             </select>
           </div>
@@ -732,6 +732,12 @@ const Kinase_Disease = () => {
           </div>
         </div>
 
+	<p className="small text-muted" style={{ margin: "8px 0 14px" }}>
+          Associations are derived from Open Targets and the Experimental Factor Ontology (EFO);
+          terms may include diseases, phenotypes, traits and measurement-related endpoints.
+        </p>
+
+
         {/* Graph + legend + tree download */}
         <div className="kd-chart-area">
           <div className="kd-chart-box">
@@ -781,7 +787,7 @@ const Kinase_Disease = () => {
         {/* Table view using visibleKinases */}
         <div className="kd-table-wrapper">
           <div className="kd-table-title-row">
-            <h3 className="kd-table-title">Kinase associations (table view)</h3>
+            <h3 className="kd-table-title">Kinase associations for selected disease/phenotype (table view)</h3>
 
             {visibleKinases.length > 0 && (
               <>
@@ -811,6 +817,10 @@ const Kinase_Disease = () => {
               </>
             )}
           </div>
+
+          <p className="small text-muted" style={{ margin: "4px 0 10px" }}>
+            Table entries may include EFO disease, phenotype, trait or measurement-related terms.
+          </p>
 
           <div className="kd-drug-legend">
             <span className="kd-drug-pill kd-drug-approved">Approved</span>

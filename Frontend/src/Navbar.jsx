@@ -244,7 +244,12 @@ function Navbar() {
             <li className="nav-item">
               <a className="nav-link" href="/download">Download</a>
             </li>
-            
+            <li className="nav-item">
+              <a className="nav-link" href="/rest-api">API</a>
+            </li>
+            <li className="nav-item">
+              <a className="nav-link" href="/contact">Contact</a>
+            </li>
 
             <li className="nav-item position-relative" ref={searchDropdownRef}>
               <button

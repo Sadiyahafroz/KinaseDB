@@ -331,8 +331,13 @@ function KinaseDiseaseSection({ uniprotId }) {
           marginBottom: 12,
         }}
       >
-        Disease associations for this kinase
+        Disease and phenotypic associations for this kinase
       </h3>
+      <p className="small text-muted" style={{ marginTop: -4, marginBottom: 12 }}>
+        Associations are derived from Open Targets and the Experimental Factor Ontology (EFO);
+        terms may include diseases, phenotypes, traits and measurement-related endpoints.
+      </p>
+
 
       {/* Drug pill legend */}
       <div className="kd-drug-legend" style={{ marginBottom: 12 }}>
@@ -354,7 +359,7 @@ function KinaseDiseaseSection({ uniprotId }) {
 
       {loading && (
         <div style={{ color: "#2366a8", fontWeight: 600 }}>
-          Loading disease associations...
+          Loading disease and phenotypic associations...
         </div>
       )}
       {error && (
@@ -363,7 +368,7 @@ function KinaseDiseaseSection({ uniprotId }) {
 
       {!loading && !error && rows.length === 0 && (
         <div style={{ color: "#2366a8", fontWeight: 600 }}>
-          No disease associations found in this dataset.
+          No disease or phenotypic associations found in this dataset.
         </div>
       )}
 

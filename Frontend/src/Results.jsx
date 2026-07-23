@@ -16,6 +16,17 @@ import { LINKS } from "./utils/externalLinks";
 const API_HOST = import.meta.env.VITE_API_HOST;
 const API_BASE = API_HOST ? `${API_HOST}/api` : "/api";
 
+// Evidence class for a kinase-substrate interaction (added in revision - Reviewer 3.1)
+function substrateEvidence(source, hasSite) {
+  const s = String(source || "").toLowerCase();
+  // OmniPath relationship records carry no phosphosite -> relationship-only.
+  // All other site-resolved records (PhosphoSitePlus / Kinet / Phosformer-curated
+  // reference set, which is experimentally curated) are experimental.
+  if (s.includes("omnipath") && !hasSite) return { label: "Relationship-only", color: "#4a4a4a", bg: "#eceff1" };
+  if (hasSite) return { label: "Experimental", color: "#0b6e4f", bg: "#e2f6ee" };
+  return { label: "Relationship-only", color: "#4a4a4a", bg: "#eceff1" };
+}
+
 // Helper for paginating arrays
 function paginate(array, page_size, page_number) {
   return array.slice((page_number - 1) * page_size, page_number * page_size);
@@ -52,6 +63,8 @@ function Results() {
 
   // State Management
   const [substrateDetails, setSubstrateDetails] = useState(null);
+  const [residueAnno, setResidueAnno] = useState(null);
+  const [signalingAnno, setSignalingAnno] = useState(null);
   const [substratePage, setSubstratePage] = useState(1);
   const [substrateLoading, setSubstrateLoading] = useState(false);
   const [substrateError, setSubstrateError] = useState(null);
@@ -69,6 +82,7 @@ function Results() {
   const [ligandInfo, setLigandInfo] = useState([]);
   const [ligandLoading, setLigandLoading] = useState(false);
   const [ligandError, setLigandError] = useState(null);
+  const [fallbackGeneName, setFallbackGeneName] = useState(null);
 
   const pdbToggleRef = useRef(null);
   const pdbMenuRef = useRef(null);
@@ -76,6 +90,11 @@ function Results() {
   const [alphafoldPocketMap, setAlphafoldPocketMap] = useState(null);
   const [modellerPocketMap, setModellerPocketMap] = useState(null);
   const [pendingHighlight, setPendingHighlight] = useState(null);
+
+  const resolvedGeneName =
+    (result && String(result["gene names (primary)"] || "").trim()) ||
+    fallbackGeneName ||
+    null;
 
   const highlightRefs = useRef({ small: null, large: null });
 
@@ -190,6 +209,14 @@ function Results() {
       .catch((err) => console.error("Failed to fetch kinase info:", err));
   }, [result && result.uniprot_id]);
 
+  // Fetch residue annotations + signaling context (Reviewer 3.1 / 3.2)
+  useEffect(() => {
+    if (!result || !result.uniprot_id) return;
+    const uid = result.uniprot_id;
+    fetch("/residue_annotations.json").then((r) => (r.ok ? r.json() : {})).then((j) => setResidueAnno(j[uid] || null)).catch(() => {});
+    fetch("/signaling_context.json").then((r) => (r.ok ? r.json() : {})).then((j) => setSignalingAnno(j[uid] || null)).catch(() => {});
+  }, [result && result.uniprot_id]);
+
   // Data Sources List
   const dataSources = [
     { name: "SugiyamaDB", url: "https://esbl.nhlbi.nih.gov/Databases/Kinase_Logos/" },
@@ -236,9 +263,9 @@ function Results() {
 
   // Fetch Kinase Mutations
   useEffect(() => {
-    if (!result || !result["gene names (primary)"]) return;
+    if (!result || !resolvedGeneName) return;
 
-    const primaryGene = result["gene names (primary)"];
+    const primaryGene = resolvedGeneName;
 
     let altGenes = [];
     if (result.All_Gene_Names) {
@@ -297,7 +324,38 @@ function Results() {
 
     tryNext();
 
-  }, [result]);
+  }, [result, resolvedGeneName]);
+
+  useEffect(() => {
+    if (!result || !result.uniprot_id) {
+      setFallbackGeneName(null);
+      return;
+    }
+
+    const primary = String(result["gene names (primary)"] || "").trim();
+    if (primary) {
+      setFallbackGeneName(null);
+      return;
+    }
+
+    const allGenes = String(result.All_Gene_Names || "")
+      .split(/[;,\s]+/)
+      .map((g) => g.trim())
+      .filter(Boolean);
+    if (allGenes.length > 0) {
+      setFallbackGeneName(allGenes[0]);
+      return;
+    }
+
+    const uniprot = result.uniprot_id;
+    fetch(`${API_BASE}/cosmic/${encodeURIComponent(uniprot)}/summary`)
+      .then((res) => (res.ok ? res.json() : null))
+      .then((payload) => {
+        const cosmicGene = String(payload?.summary?.GENE_NAME || "").trim();
+        setFallbackGeneName(cosmicGene || null);
+      })
+      .catch(() => setFallbackGeneName(null));
+  }, [result && result.uniprot_id, result && result["gene names (primary)"], result && result.All_Gene_Names]);
 
   // Helper: Parse Pocket Strings
   function parsePocketToNGLSelection(pocketString) {
@@ -444,7 +502,7 @@ function Results() {
 
     if (!window.NGL) {
       const script = document.createElement("script");
-      script.src = "https://unpkg.com/ngl@2.0.0-dev.40/dist/ngl.js";
+      script.src = "/ngl.js";
       script.async = true;
       script.onload = () => loadNGL();
       document.body.appendChild(script);
@@ -562,19 +620,19 @@ function Results() {
 
       try {
         if (currentPdbPath.includes('/PDB/uniprot_pdbs/') && result.pdb) {
-	  const pdbRes = await fetch(currentPdbPath, { method: "GET" });
-	  if (!pdbRes.ok) {
-	      if (!cancelled) setLigandInfo([]);
-	      return;
-	   }
-           const pdbText = await pdbRes.text();
-	   const isHtml = /^\s*<!doctype|^\s*<html|<meta\s|<script\s|<div\s/i.test(pdbText);
-	   // const hasPdbMarkers = /(^ATOM\s|^HETATM\s|^HEADER\s|^MODEL\s|^TER\s)/m.test(pdbText);
-	   // if (isHtml || !hasPdbMarkers) {
-	   if (isHtml) {
-		if (!cancelled) setLigandInfo([]);
-	        return;
-	   }
+          const pdbRes = await fetch(currentPdbPath, { method: "GET" });
+          if (!pdbRes.ok) {
+            if (!cancelled) setLigandInfo([]);
+            return;
+          }
+          const pdbText = await pdbRes.text();
+          const isHtml = /^\s*<!doctype|^\s*<html|<meta\s|<script\s|<div\s/i.test(pdbText);
+          // const hasPdbMarkers = /(^ATOM\s|^HETATM\s|^HEADER\s|^MODEL\s|^TER\s)/m.test(pdbText);
+          // if (isHtml || !hasPdbMarkers) {
+          if (isHtml) {
+            if (!cancelled) setLigandInfo([]);
+            return;
+          }
           const pdbId = String(result.pdb).trim().toUpperCase();
           const entryRes = await fetch(`https://data.rcsb.org/rest/v1/core/entry/${pdbId}`);
           if (!entryRes.ok) throw new Error(`RCSB entry fetch failed: ${entryRes.status}`);
@@ -609,7 +667,7 @@ function Results() {
             setLigandInfo(ligandItems.filter(Boolean).sort((a, b) => a.code.localeCompare(b.code)));
           }
         } else {
-	  setLigandInfo([]);
+          setLigandInfo([]);
           //const pdbRes = await fetch(currentPdbPath);
           //if (!pdbRes.ok) throw new Error(`PDB fetch failed: ${pdbRes.status}`);
           //const pdbText = await pdbRes.text();
@@ -932,7 +990,7 @@ function Results() {
 
                 {/* Info Rows - Responsive Flex Stacking */}
                 {[
-                  ["Gene Name", result["gene names (primary)"] ? <a href={LINKS.cosmic(result["gene names (primary)"])} target="_blank" rel="noreferrer" className="text-decoration-none fw-bold">{result["gene names (primary)"]}</a> : null, true],
+                  ["Gene Name", resolvedGeneName ? <a href={LINKS.cosmic(resolvedGeneName)} target="_blank" rel="noreferrer" className="text-decoration-none fw-bold">{resolvedGeneName}</a> : null, true],
                   ["Uniprot ID", <a href={LINKS.uniprot(result.uniprot_id)} target="_blank" rel="noreferrer" className="text-decoration-none fw-bold">{result.uniprot_id}</a>],
                   ["PDB", result.pdb ? <a href={LINKS.pdb(result.pdb)} target="_blank" rel="noreferrer" className="text-decoration-none fw-bold">{result.pdb}</a> : "Not Available"],
                   ["Protein Name", result["protein names"]],
@@ -1026,12 +1084,57 @@ function Results() {
         <div className="premium-card mt-4 mb-5">
           <KinaseAnnotationPanel result={result} />
 
+          {/* Functional residues & signaling context (Reviewer 3.1 / 3.2) */}
+          {(residueAnno || signalingAnno) && (
+            <div style={{ display: "flex", flexWrap: "wrap", gap: 16, margin: "16px 0" }}>
+              {residueAnno && (
+                <div style={{ flex: "1 1 340px", background: "#f7fbfd", border: "1px solid #dbe6ec", borderRadius: 8, padding: 14 }}>
+                  <h5 style={{ color: "#0b4a63", marginTop: 0 }}>Key functional residues</h5>
+                  <table style={{ width: "100%", fontSize: "0.86rem", borderCollapse: "collapse" }}>
+                    <tbody>
+                      {[
+                        ["Protein kinase domain", residueAnno.kinase_domain],
+                        ["ATP-binding pocket", residueAnno.atp],
+                        ["Catalytic active site", residueAnno.active_site],
+                        ["Glycine-rich (P-)loop", residueAnno.gloop],
+                        ["VAIK β3-lysine", residueAnno.vaik],
+                        ["HRD motif (catalytic loop)", residueAnno.hrd],
+                        ["DFG motif", residueAnno.dfg],
+                        ["Activation loop", residueAnno.aloop],
+                        ["Regulatory phosphosites (count)", residueAnno.nphos],
+                      ].filter(([, v]) => v && String(v).trim() && String(v) !== "0").map(([k, v]) => (
+                        <tr key={k}>
+                          <td style={{ padding: "4px 8px", color: "#456", borderBottom: "1px solid #eef3f6", whiteSpace: "nowrap" }}>{k}</td>
+                          <td style={{ padding: "4px 8px", fontFamily: "monospace", borderBottom: "1px solid #eef3f6" }}>{v}</td>
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
+                  <div style={{ fontSize: "0.72rem", color: "#789", marginTop: 6 }}>Positions in UniProt numbering, from curated UniProt features and kinase-domain motif detection.</div>
+                </div>
+              )}
+              {signalingAnno && (
+                <div style={{ flex: "1 1 340px", background: "#f7fbfd", border: "1px solid #dbe6ec", borderRadius: 8, padding: 14 }}>
+                  <h5 style={{ color: "#0b4a63", marginTop: 0 }}>Signaling context</h5>
+                  <div style={{ fontSize: "0.9rem", lineHeight: 1.7 }}>
+                    <div><strong>Reactome pathways:</strong> {signalingAnno.pathways || "0"}</div>
+                    {signalingAnno.top_pathways && <div style={{ color: "#456", fontSize: "0.82rem" }}>{signalingAnno.top_pathways}</div>}
+                    <div style={{ marginTop: 8 }}><strong>Protein interactors (STRING, high-confidence):</strong> {signalingAnno.ppi_total || "0"}</div>
+                    <div style={{ color: "#456", fontSize: "0.82rem" }}>experimentally supported: {signalingAnno.ppi_exp || "0"}</div>
+                  </div>
+                  <div style={{ fontSize: "0.72rem", color: "#789", marginTop: 6 }}>Pathways from Reactome; interactors from STRING (confidence ≥ 700), split by experimental vs predicted evidence.</div>
+                </div>
+              )}
+            </div>
+          )}
+
           {/* Substrate Details */}
           <h2 className="section-header mt-4">Substrate Details</h2>
           {substrateLoading && <div className="text-primary fw-bold">Loading substrate details...</div>}
           {substrateError && <div className="text-danger fw-bold">{substrateError}</div>}
 
           {substrateDetails && Object.keys(substrateDetails).length > 0 && (
+            <>
             <div className="table-responsive">
               <table className="table custom-table align-middle" style={{ minWidth: 800 }}>
                 <thead>
@@ -1043,6 +1146,7 @@ function Results() {
                     <th>Residue</th>
                     <th>Location</th>
                     <th>Source</th>
+                    <th title="Experimental = site-resolved, experimentally curated (PhosphoSitePlus / Kinet / Phosformer reference set); Relationship-only = OmniPath (no site)">Evidence</th>
                   </tr>
                 </thead>
                 <tbody>
@@ -1053,7 +1157,7 @@ function Results() {
                       return (
                         <tr key={substrate} className={rowClass}>
                           <td className="fw-bold"><a href={LINKS.phospho(substrate)} target="_blank" rel="noreferrer" className="text-decoration-none">{substrate}</a></td>
-                          <td colSpan="6" className="text-muted">Not available</td>
+                          <td colSpan="7" className="text-muted">Not available</td>
                         </tr>
                       );
                     }
@@ -1070,12 +1174,29 @@ function Results() {
                         <td>{row ? row["residue"] || "N/A" : "N/A"}</td>
                         <td>{row ? row["location_residue"] || "N/A" : "N/A"}</td>
                         <td>{row ? row["Data|source"] || "N/A" : "N/A"}</td>
+                        <td>
+                          {(() => {
+                            const hasSite = !!(row && row["residue"] && String(row["residue"]).trim() && String(row["residue"]).toUpperCase() !== "N/A");
+                            const ev = substrateEvidence(row && row["Data|source"], hasSite);
+                            return (
+                              <span style={{ fontSize: "0.76rem", fontWeight: 600, color: ev.color, background: ev.bg, padding: "2px 8px", borderRadius: 10, whiteSpace: "nowrap" }}>
+                                {ev.label}
+                              </span>
+                            );
+                          })()}
+                        </td>
                       </tr>
                     ));
                   })}
                 </tbody>
               </table>
             </div>
+            <div style={{ fontSize: "0.78rem", color: "#5a6b72", marginTop: 6, lineHeight: 1.5 }}>
+              <strong>Evidence:</strong>{" "}
+              <span style={{ fontWeight: 600, color: "#0b6e4f" }}>Experimental</span> — site-resolved, experimentally curated phosphorylation site (PhosphoSitePlus / Kinet / Phosformer reference set);{" "}
+              <span style={{ fontWeight: 600, color: "#4a4a4a" }}>Relationship-only</span> — interaction documented in OmniPath, without a specified phosphorylation site.
+            </div>
+            </>
           )}
 
 
@@ -1232,7 +1353,7 @@ function Results() {
             <div className="mt-5">
               <h2 className="section-header">Kinase - Disease & Phenotype Associations</h2>
               <div className="horizontal-scroll-container">
-                <KinaseTree kinaseId={result.uniprot_id} geneName={result["gene names (primary)"]} />
+                <KinaseTree kinaseId={result.uniprot_id} geneName={resolvedGeneName} />
               </div>
             </div>
           )}
@@ -1245,11 +1366,11 @@ function Results() {
           )}
 
           {/* Kinase Analysis Plots */}
-          {result && result["gene names (primary)"] && (
+          {result && resolvedGeneName && (
             <div className="mt-5">
               <h2 className="section-header">Kinase Analysis Plots</h2>
               <div className="horizontal-scroll-container">
-                <KinasePlot geneName={result["gene names (primary)"]} />
+                <KinasePlot geneName={resolvedGeneName} />
               </div>
             </div>
           )}

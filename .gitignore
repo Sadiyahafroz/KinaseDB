@@ -33,3 +33,9 @@ Frontend/tissue_centric_heatmaps_svg/
 Frontend/tissue_centric_svg_plots/
 Frontend/*.pdb
 Frontend/*.zip
+
+# revision deploy backups (not for VCS)
+Frontend/src.bak_*
+Backend/*.bak_*
+Backend/cosmic/*_OLD.tsv
+*.before_header_fix

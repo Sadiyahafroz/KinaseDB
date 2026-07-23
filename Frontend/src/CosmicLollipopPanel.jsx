@@ -52,9 +52,20 @@ function lollipopTraces(data, color, name) {
       hoverinfo: "skip", showlegend: false,
     },
     {
-      x: data.map((d) => d.x), y: data.map((d) => d.y),
-      mode: "markers", marker: { color, size: 7 }, name,
-      hovertemplate: `<b>Residue %{x}</b><br>Mutations: %{y}<extra>${name}</extra>`,
+      x: data.map((d) => d.x),
+      y: data.map((d) => d.y),
+      customdata: data.map((d) =>
+        d.aa
+          ? d.aa.split(";").slice(0, 10).join("<br>")
+          : "Mutation identities unavailable"
+      ),
+      mode: "markers",
+      marker: { color, size: 7 },
+      name,
+      hovertemplate:
+        `<b>Residue %{x}</b><br>` +
+        `COSMIC events: %{y}<br>` +
+        `%{customdata}<extra>${name}</extra>`,
     },
   ];
 }
@@ -85,9 +96,14 @@ export default function CosmicLollipopPanel({ uniprot, onResidueClick }) {
   if (!summary || !residues.length) return null;
 
   const cleaned = residues
-    .filter((r) => +r.total_mutation_count > 0)
-    .map((r)    => ({ x: +r.resnum, y: +r.total_mutation_count }))
-    .sort((a, b) => b.y - a.y);
+  .filter((r) => +r.total_mutation_count > 0)
+  .map((r) => ({
+    x: +r.resnum,
+    y: +r.total_mutation_count,
+    aa: r.aa_change_counts || "",
+    hotspot: r.hotspot_score_within_kinase ?? null,
+  }))
+  .sort((a, b) => b.y - a.y);
 
   if (!cleaned.length) return null;
 
