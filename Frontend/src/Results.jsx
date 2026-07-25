@@ -781,7 +781,10 @@ function Results() {
       // that used to fire when currentPdbPath resolved from null to the AlphaFold path mid-load.
       if (loadedPathRef.current.small === pdbPath && window.nglStage) {
         const comp = window.nglStage.compList && window.nglStage.compList[0];
-        if (comp && comp.structure) applyExperimentalToggles(comp, "small", pdbPath);
+        if (comp && comp.structure) {
+          setStructureLoading(false); // defensive: this structure is already rendered, never keep the spinner up over it
+          applyExperimentalToggles(comp, "small", pdbPath);
+        }
         return;
       }
 
@@ -810,11 +813,15 @@ function Results() {
       window.nglStage.loadFile(pdbPath, { defaultRepresentation: true })
         .then((component) => {
           clearTimeout(slowTimer);
+          // Always clear the spinner when THIS call's promise settles, even if its result turns
+          // out to be stale (superseded by a newer load) -- otherwise, if no later call's promise
+          // ever resolves with a matching token, the overlay is left stuck forever, hiding an
+          // already-successfully-rendered structure underneath it.
+          setStructureLoading(false);
           if (nglLoadTokenRef.current.small !== loadToken || loadedPathRef.current.small !== pdbPath) {
             try { component?.dispose?.(); } catch (e) { /* ignore */ }
             return;
           }
-          setStructureLoading(false);
           applyExperimentalToggles(component, "small", pdbPath);
           // Build reps + reliably frame the catalytic domain (AF full-length models are large;
           // without this the domain highlights render but sit microscopic inside the whole model).
@@ -822,8 +829,8 @@ function Results() {
         })
         .catch(() => {
           clearTimeout(slowTimer);
-          if (nglLoadTokenRef.current.small !== loadToken) return;
           setStructureLoading(false);
+          if (nglLoadTokenRef.current.small !== loadToken) return;
           loadedPathRef.current.small = "";
           if (nglDiv) nglDiv.innerHTML = '<div class="text-danger p-3">PDB file not found.</div>';
         });
@@ -1642,7 +1649,7 @@ function Results() {
 
           {/* Functional residues & signaling context (Reviewer 3.1 / 3.2) */}
           {(residueAnno || signalingAnno) && (
-            <div style={{ display: "flex", flexWrap: "wrap", gap: 16, margin: "16px 0" }}>
+            <div style={{ display: "flex", flexWrap: "wrap", alignItems: "flex-start", gap: 16, margin: "16px 0" }}>
               {residueAnno && (() => {
                 const alloSites = residueAnno.allosteric_sites || [];
                 const phos = residueAnno.regulatory_phosphosites || [];
@@ -1663,16 +1670,17 @@ function Results() {
                 ].filter((r) => r.value && String(r.value).trim() && String(r.value) !== "0");
                 const rowTd = { padding: "5px 8px", borderBottom: "1px solid #eef3f6" };
                 return (
-                <div style={{ flex: "1 1 360px", background: "#f7fbfd", border: "1px solid #dbe6ec", borderRadius: 8, padding: 14 }}>
+                <div style={{ flex: "1 1 360px", minWidth: 0, background: "#f7fbfd", border: "1px solid #dbe6ec", borderRadius: 8, padding: 14, maxHeight: 460, overflowY: "auto" }}>
                   <h5 style={{ color: "#0b4a63", marginTop: 0 }}>Key functional residues</h5>
-                  <table style={{ width: "100%", fontSize: "0.86rem", borderCollapse: "collapse" }}>
+                  <table style={{ width: "100%", fontSize: "0.86rem", borderCollapse: "collapse", tableLayout: "fixed" }}>
+                    <colgroup><col style={{ width: "42%" }} /><col style={{ width: "58%" }} /></colgroup>
                     <tbody>
                       {rows.map((r) => {
                         const feat = r.key ? FUNC_FEATURE_BY_KEY[r.key] : null;
                         const clickable = feat && annoResidueList(residueAnno, r.key) && funcOnUniprotModel;
                         return (
                           <tr key={r.label}>
-                            <td style={{ ...rowTd, color: "#456", whiteSpace: "nowrap" }}>
+                            <td style={{ ...rowTd, color: "#456" }}>
                               <span
                                 onClick={clickable ? () => focusFeature(r.key) : undefined}
                                 title={clickable ? "Show & zoom in 3D viewer" : undefined}
@@ -1684,7 +1692,7 @@ function Results() {
                                 <span style={{ textDecoration: clickable ? "underline dotted" : "none" }}>{r.label}</span>
                               </span>
                             </td>
-                            <td style={{ ...rowTd, fontFamily: "monospace" }}>{r.value}</td>
+                            <td style={{ ...rowTd, fontFamily: "monospace", wordBreak: "break-word", whiteSpace: "normal" }}>{r.value}</td>
                           </tr>
                         );
                       })}
@@ -1779,7 +1787,7 @@ function Results() {
                     </div>
                   : null;
                 return (
-                <div style={{ flex: "1 1 360px", background: "#f7fbfd", border: "1px solid #dbe6ec", borderRadius: 8, padding: 14 }}>
+                <div style={{ flex: "1 1 360px", minWidth: 0, background: "#f7fbfd", border: "1px solid #dbe6ec", borderRadius: 8, padding: 14, maxHeight: 460, overflowY: "auto" }}>
                   <h5 style={{ color: "#0b4a63", marginTop: 0 }}>Signaling context</h5>
 
                   <div style={secH}>Reactome pathways ({pw.count || 0})</div>
