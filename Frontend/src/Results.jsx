@@ -155,6 +155,8 @@ function Results() {
   const [showLigands, setShowLigands] = useState(false);
   const [showProteinSurface, setShowProteinSurface] = useState(false);
   const [showNGLModal, setShowNGLModal] = useState(false);
+  const [structureLoading, setStructureLoading] = useState(false);
+  const [structureLoadSlow, setStructureLoadSlow] = useState(false);
   const [funcEnabled, setFuncEnabled] = useState(defaultFuncEnabled); // R3.1 functional-residue 3D highlights
   const funcReprRefs = useRef({ small: {}, large: {} });   // {stageType: {featureKey: nglRepr}}
   const builtFuncKeyRef = useRef({ small: "", large: "" }); // which uid|pdb the reps were built for
@@ -796,19 +798,32 @@ function Results() {
       window.nglStage = new window.NGL.Stage("nglViewer", { backgroundColor: "white" });
       loadedPathRef.current.small = pdbPath;
       const loadToken = ++nglLoadTokenRef.current.small;
+      // Large multi-chain / long-sequence structures (e.g. PRKDC, TRRAP, ATM) can take noticeably
+      // longer to download and parse than the typical single-chain model. Without feedback this
+      // looks identical to a broken load, so show a spinner immediately and escalate the message
+      // if it's still going after a few seconds.
+      setStructureLoading(true);
+      setStructureLoadSlow(false);
+      const slowTimer = setTimeout(() => {
+        if (nglLoadTokenRef.current.small === loadToken) setStructureLoadSlow(true);
+      }, 4000);
       window.nglStage.loadFile(pdbPath, { defaultRepresentation: true })
         .then((component) => {
+          clearTimeout(slowTimer);
           if (nglLoadTokenRef.current.small !== loadToken || loadedPathRef.current.small !== pdbPath) {
             try { component?.dispose?.(); } catch (e) { /* ignore */ }
             return;
           }
+          setStructureLoading(false);
           applyExperimentalToggles(component, "small", pdbPath);
           // Build reps + reliably frame the catalytic domain (AF full-length models are large;
           // without this the domain highlights render but sit microscopic inside the whole model).
           buildFuncAndFocus(component, "small", pdbPath);
         })
         .catch(() => {
+          clearTimeout(slowTimer);
           if (nglLoadTokenRef.current.small !== loadToken) return;
+          setStructureLoading(false);
           loadedPathRef.current.small = "";
           if (nglDiv) nglDiv.innerHTML = '<div class="text-danger p-3">PDB file not found.</div>';
         });
@@ -1391,6 +1406,17 @@ function Results() {
 
                   {/* Actual Viewer Div */}
                   <div id="nglViewer"></div>
+
+                  {structureLoading && (
+                    <div style={{ position: "absolute", inset: 0, display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", background: "rgba(255,255,255,0.85)", zIndex: 4, pointerEvents: "none" }}>
+                      <div className="spinner-border text-primary" role="status" style={{ width: 32, height: 32 }} />
+                      <div style={{ marginTop: 8, fontSize: "0.82rem", color: "#456", textAlign: "center", padding: "0 12px" }}>
+                        {structureLoadSlow
+                          ? "Still loading — this structure is unusually large (e.g. multi-chain complex) and can take longer than most."
+                          : "Loading structure…"}
+                      </div>
+                    </div>
+                  )}
 
                   {/* Download Button */}
                   <div style={{ position: "absolute", right: 12, bottom: 12, zIndex: 1002 }}>
