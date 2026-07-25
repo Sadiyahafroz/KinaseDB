@@ -31,6 +31,41 @@ dotenv.config();
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 
+// ==============================
+// R1.3 — deprecated / secondary UniProt-accession & gene-alias resolution.
+// Loaded defensively: a missing or malformed map NEVER breaks startup or lookups.
+// Used only as a fallback AFTER an exact match returns nothing, so it cannot
+// change the behaviour of any identifier that already resolves today.
+// Regenerate with scripts/build_alias_map.py (also a stage of update_kinasedb.py).
+// ==============================
+let ALIAS_MAP = { by_accession: {}, by_gene_alias: {} };
+try {
+  const aliasPath = path.join(__dirname, '../uniprot_alias_map.json');
+  if (fs.existsSync(aliasPath)) {
+    const parsed = JSON.parse(fs.readFileSync(aliasPath, 'utf8'));
+    ALIAS_MAP = {
+      by_accession: parsed.by_accession || {},
+      by_gene_alias: parsed.by_gene_alias || {},
+    };
+    console.log(
+      `R1.3 alias map loaded: ${Object.keys(ALIAS_MAP.by_accession).length} deprecated accessions, ` +
+      `${Object.keys(ALIAS_MAP.by_gene_alias).length} gene aliases`
+    );
+  } else {
+    console.warn('R1.3 alias map not found; deprecated-ID resolution disabled (exact match unaffected)');
+  }
+} catch (e) {
+  console.warn('R1.3 alias map failed to load; continuing without it:', e && e.message);
+}
+const resolvePrimaryAccession = (id) => {
+  if (!id) return null;
+  return ALIAS_MAP.by_accession[String(id).trim().toUpperCase()] || null;
+};
+const resolveGeneAlias = (g) => {
+  if (!g) return null;
+  return ALIAS_MAP.by_gene_alias[String(g).trim().toUpperCase()] || null;
+};
+
 // Express app
 const app = express();
 app.use(cors());
@@ -39,6 +74,19 @@ app.use('/api', diseaseRoutes);
 app.use("/api/cosmic", cosmicRoutes);
 app.use("/api/global-kps", globalKpsRoutes);
 app.use("/api/download", downloadRoutes);
+
+// Large static data folders that live at the Frontend project root (not under
+// Frontend/public/), so they are NOT copied into the production build's dist/.
+// The dev server (`vite`) used to serve these directly since it exposes the
+// whole project root; the production server (`vite preview`) only serves
+// dist/, so these are proxied here instead (see Frontend/vite.config.js).
+const FRONTEND_ROOT = path.join(__dirname, '../../Frontend');
+['PDB', 'pdb_files', 'pocketData', 'pocket.txt',
+ 'kinase_centric_plots_svg', 'kinase_svg_plots',
+ 'tissue_centric_barcharts_svg', 'tissue_centric_heatmaps_svg', 'tissue_centric_svg_plots'
+].forEach((name) => {
+  app.use('/' + name, express.static(path.join(FRONTEND_ROOT, name)));
+});
 
 
 // MongoDB connection
@@ -118,13 +166,35 @@ app.get('/api/search', async (req, res) => {
         .json({ error: 'At least one search parameter (uniprot_id or gene_name) must be provided.' });
     }
 
-    const result = await UsableData.findOne(query);
+    let result = await UsableData.findOne(query);
+
+    // R1.3 fallback: only runs when the exact lookup found nothing. Resolve a
+    // deprecated/secondary UniProt accession or a gene-name alias to the current
+    // primary accession and retry once. Cannot affect identifiers that already match.
+    let resolvedFrom = null;
+    if (!result) {
+      let primary = null, kind = null, input = null;
+      if (uniprot_id && uniprot_id.trim() !== '') {
+        primary = resolvePrimaryAccession(uniprot_id);
+        kind = 'uniprot_accession'; input = uniprot_id.trim();
+      }
+      if (!primary && gene_name && gene_name.trim() !== '') {
+        primary = resolveGeneAlias(gene_name);
+        kind = 'gene_alias'; input = gene_name.trim();
+      }
+      if (primary) {
+        result = await UsableData.findOne({ uniprot_id: { $regex: `^${primary}$`, $options: 'i' } });
+        if (result) resolvedFrom = { input, kind, resolved_to: primary };
+      }
+    }
+
     if (!result) return res.status(404).json({ error: 'Not found' });
 
     const resultObj = result.toObject ? result.toObject() : result;
     res.json({
       ...resultObj,
       substrates: resultObj.substrates || null,
+      ...(resolvedFrom ? { resolved_from: resolvedFrom } : {}),
     });
   } catch (err) {
     console.error('Search error:', err);
@@ -1363,13 +1433,25 @@ app.get('/api/kinase', async (req, res) => {
     const uniprot = uniRaw.toUpperCase();
 
     // Use raw collection access so we don't need to rely on model import names.
-    const doc = await mongoose.connection.db
+    let doc = await mongoose.connection.db
       // .collection('usabledatas')
       .collection('UsableData')
       .findOne({ uniprot_id: uniprot }, { projection: { _id: 0 } });
 
+    // R1.3 fallback: only on miss — resolve a deprecated/secondary accession and retry.
+    let resolvedFrom = null;
+    if (!doc) {
+      const primary = resolvePrimaryAccession(uniprot);
+      if (primary) {
+        doc = await mongoose.connection.db
+          .collection('UsableData')
+          .findOne({ uniprot_id: primary.toUpperCase() }, { projection: { _id: 0 } });
+        if (doc) resolvedFrom = { input: uniRaw, kind: 'uniprot_accession', resolved_to: primary };
+      }
+    }
+
     if (!doc) return res.status(404).json({ error: 'not found', uniprot });
-    return res.json(doc);
+    return res.json(resolvedFrom ? { ...doc, resolved_from: resolvedFrom } : doc);
   } catch (err) {
     console.error('GET /api/kinase error', err);
     return res.status(500).json({ error: 'server error' });
