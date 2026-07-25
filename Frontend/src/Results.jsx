@@ -1246,6 +1246,7 @@ function Results() {
           <span style={{ fontWeight: 700, color: "#0b4a63" }}>Functional sites (3D):</span>
           <span style={{ color: "#a15c00" }}>shown on the AlphaFold model (full-length, UniProt-numbered).</span>
           <button type="button" onClick={() => setCurrentPdbPath(afPath.path)} className="btn btn-sm btn-primary py-0 px-2">Switch to AlphaFold</button>
+          <button type="button" onClick={resetView} className="btn btn-sm btn-outline-secondary py-0 px-2" title="Reset the 3D view to the whole kinase domain">Reset view</button>
         </div>
       );
     }
