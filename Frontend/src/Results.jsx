@@ -16,11 +16,28 @@ import { LINKS } from "./utils/externalLinks";
 const API_HOST = import.meta.env.VITE_API_HOST;
 const API_BASE = API_HOST ? `${API_HOST}/api` : "/api";
 
+// The residue-annotation (~0.7 MB) and signaling-context (~1.6 MB) tables are single JSON blobs
+// keyed by UniProt id. Fetching + parsing them on every kinase navigation is the dominant page
+// cost, so parse each once per session and reuse the in-memory map. A pending-promise guard also
+// collapses concurrent requests (both viewers mount at once) into a single network fetch/parse.
+const _jsonTableCache = {};
+const _jsonTablePending = {};
+function loadJsonTable(url) {
+  if (_jsonTableCache[url]) return Promise.resolve(_jsonTableCache[url]);
+  if (_jsonTablePending[url]) return _jsonTablePending[url];
+  const p = fetch(url)
+    .then((r) => (r.ok ? r.json() : {}))
+    .then((j) => { _jsonTableCache[url] = j || {}; delete _jsonTablePending[url]; return _jsonTableCache[url]; })
+    .catch(() => { delete _jsonTablePending[url]; return {}; });
+  _jsonTablePending[url] = p;
+  return p;
+}
+
 // Evidence class for a kinase-substrate interaction (added in revision - Reviewer 3.1)
 function substrateEvidence(source, hasSite) {
   const s = String(source || "").toLowerCase();
   // OmniPath relationship records carry no phosphosite -> relationship-only.
-  // All other site-resolved records (PhosphoSitePlus / Kinet / Phosformer-curated
+  // All other site-resolved records (PhosphoSitePlus / KiNet / Phosformer-curated
   // reference set, which is experimentally curated) are experimental.
   if (s.includes("omnipath") && !hasSite) return { label: "Relationship-only", color: "#4a4a4a", bg: "#eceff1" };
   if (hasSite) return { label: "Experimental", color: "#0b6e4f", bg: "#e2f6ee" };
@@ -30,6 +47,67 @@ function substrateEvidence(source, hasSite) {
 // Helper for paginating arrays
 function paginate(array, page_size, page_number) {
   return array.slice((page_number - 1) * page_size, page_number * page_size);
+}
+
+// ---- R3.1: key functional/structural residues -----------------------------------------
+// Shared palette so the annotation table swatches and the 3D highlights use identical colors.
+// Residue positions are UniProt numbering (matching the AlphaFold uniprot_pdbs models).
+function annoResidueList(anno, key) {
+  if (!anno) return null;
+  const toParts = (str) =>
+    String(str == null ? "" : str)
+      .split(/[;,\s]+/)
+      .map((s) => s.trim())
+      .filter((p) => /^\d+(-\d+)?$/.test(p));
+  let parts = [];
+  switch (key) {
+    case "gloop": parts = toParts(anno.glycine_rich_loop ?? anno.gloop); break;
+    case "vaik": parts = toParts(anno.vaik_lysine ?? anno.vaik); break;
+    case "gatekeeper": parts = toParts(anno.gatekeeper); break;
+    case "hinge": parts = toParts(anno.hinge); break;
+    case "catloop": parts = toParts(anno.catalytic_loop ?? anno.hrd_motif ?? anno.hrd); break;
+    case "dfg": parts = toParts(anno.dfg_motif ?? anno.dfg); break;
+    case "aloop": parts = toParts(anno.activation_loop ?? anno.aloop); break;
+    case "atp": parts = toParts(anno.atp_binding ?? anno.atp); break;
+    case "phos":
+      parts = (anno.regulatory_phosphosites || []).map((p) => String(p.pos)).filter(Boolean);
+      break;
+    case "allo": {
+      const nums = [];
+      (anno.allosteric_sites || []).forEach((s) => (s.residues || []).forEach((r) => nums.push(String(r.num))));
+      parts = nums;
+      break;
+    }
+    default: parts = [];
+  }
+  return parts.length ? parts : null;
+}
+
+// NGL selection string (e.g. "719-724 or 745") for a functional feature.
+function annoToNGLSelection(anno, key) {
+  const parts = annoResidueList(anno, key);
+  return parts ? parts.join(" or ") : null;
+}
+
+// Feature catalogue: order controls legend + table order.
+const FUNC_FEATURES = [
+  { key: "gloop", label: "Glycine-rich (P-)loop", color: "#2ca02c", repr: "licorice", defaultOn: true },
+  { key: "vaik", label: "VAIK β3-lysine", color: "#1f77b4", repr: "ball+stick", defaultOn: true },
+  { key: "gatekeeper", label: "Gatekeeper", color: "#d62728", repr: "ball+stick", defaultOn: true },
+  { key: "hinge", label: "Hinge", color: "#9467bd", repr: "licorice", defaultOn: false },
+  { key: "catloop", label: "Catalytic loop (HRD)", color: "#ff7f0e", repr: "licorice", defaultOn: false },
+  { key: "dfg", label: "DFG motif", color: "#e377c2", repr: "ball+stick", defaultOn: true },
+  { key: "aloop", label: "Activation loop", color: "#17becf", repr: "tube", defaultOn: true },
+  { key: "phos", label: "Regulatory phosphosites", color: "#8c6d1f", repr: "spacefill", defaultOn: true },
+  { key: "allo", label: "Allosteric site", color: "#e6194b", repr: "ball+stick", defaultOn: true },
+  { key: "atp", label: "ATP-binding pocket", color: "#7f7f7f", repr: "surface", defaultOn: false },
+];
+const FUNC_FEATURE_BY_KEY = FUNC_FEATURES.reduce((m, f) => { m[f.key] = f; return m; }, {});
+
+function defaultFuncEnabled() {
+  const o = {};
+  FUNC_FEATURES.forEach((f) => { o[f.key] = f.defaultOn; });
+  return o;
 }
 
 function parseResultFromSearchParams(searchParams) {
@@ -64,6 +142,7 @@ function Results() {
   // State Management
   const [substrateDetails, setSubstrateDetails] = useState(null);
   const [residueAnno, setResidueAnno] = useState(null);
+  const residueAnnoRef = useRef(null); // latest annotation for async NGL callbacks (avoids stale closures)
   const [signalingAnno, setSignalingAnno] = useState(null);
   const [substratePage, setSubstratePage] = useState(1);
   const [substrateLoading, setSubstrateLoading] = useState(false);
@@ -76,6 +155,15 @@ function Results() {
   const [showLigands, setShowLigands] = useState(false);
   const [showProteinSurface, setShowProteinSurface] = useState(false);
   const [showNGLModal, setShowNGLModal] = useState(false);
+  const [funcEnabled, setFuncEnabled] = useState(defaultFuncEnabled); // R3.1 functional-residue 3D highlights
+  const funcReprRefs = useRef({ small: {}, large: {} });   // {stageType: {featureKey: nglRepr}}
+  const builtFuncKeyRef = useRef({ small: "", large: "" }); // which uid|pdb the reps were built for
+  const loadedPathRef = useRef({ small: "", large: "" });   // pdb path currently loaded per stage (skip redundant reloads)
+  const surfaceReprRefs = useRef({ small: null, large: null }); // protein-surface repr per stage (toggled in place)
+  const pocketReprRefs = useRef({ small: null, large: null });  // experimental pocket repr per stage (toggled in place)
+  const nglLoadTokenRef = useRef({ small: 0, large: 0 }); // guards stale async structure loads after SPA/model changes
+  const domainFocusedRef = useRef(""); // one-time kinase-domain auto-focus key (uid|pdb)
+  const [pendingFocusSele, setPendingFocusSele] = useState(null); // feature to zoom to once modal is ready
   const [availablePdbs, setAvailablePdbs] = useState([]);
   const [currentPdbPath, setCurrentPdbPath] = useState(null);
   const [showPdbMenu, setShowPdbMenu] = useState(false);
@@ -120,7 +208,7 @@ function Results() {
         opacity: 0.9,
       });
       highlightRefs.current[type] = repr;
-      component.autoView(sel, 1000);
+      safeAutoView(component, sel, 1000);
     };
 
     applyHighlight(window.nglStage, 'small');
@@ -182,6 +270,221 @@ function Results() {
     }
   };
 
+  // R3.1: functional residues are UniProt-numbered and full-length. RCSB experimental entries are
+  // often fragments (e.g. EGFR 5XWD = ectodomain) with different numbering, so functional-site
+  // highlighting is anchored to the AlphaFold model. isUniprotModel is kept for the guard used
+  // elsewhere; isAlphaFoldModel is the preferred model for functional sites.
+  const isAlphaFoldModel = (pdbPath) => !!pdbPath && /alphafold_pdbs/.test(String(pdbPath));
+  // Predicted models (AlphaFold / Modeller) have no bound ligands and no experimental pocket; those
+  // toggles apply only to experimental (RCSB) structures.
+  const isPredictedModel = (pdbPath) => !!pdbPath && /(alphafold_pdbs|modeller_pdbs)/.test(String(pdbPath));
+
+  // NGL's autoView throws "getSize" if the viewer canvas isn't sized yet (timing on load); always guard it.
+  const safeAutoView = (comp, sele, dur) => {
+    if (!comp || typeof comp.autoView !== "function") return;
+    try { comp.autoView(sele, dur); } catch (e) { /* viewer not ready */ }
+  };
+
+  // Reliably frame a selection (kinase domain / functional residues). autoView silently no-ops if it
+  // fires before the WebGL canvas has non-zero size (a load-timing race) — that left the camera on the
+  // whole sprawling full-length AlphaFold model with the domain highlights microscopic ("nothing
+  // visible"). Retry on animation frames until the viewer is sized, then autoView once; a delayed
+  // fallback covers throttled rAF (e.g. background tabs). A per-stage token makes the LATEST focus
+  // call authoritative so an earlier "whole model" call (fired before annotations arrived) can't
+  // clobber the later "kinase domain" focus via its own delayed fallback. Always re-reads
+  // window.nglStage* so a disposed/reloaded stage is never touched.
+  const focusTokenRef = useRef({ small: 0, large: 0 });
+  const focusDomain = (stageType, sele) => {
+    const token = ++focusTokenRef.current[stageType];
+    const isCurrent = () => focusTokenRef.current[stageType] === token;
+    let n = 0;
+    const attempt = () => {
+      if (!isCurrent()) return;
+      const st = stageType === "large" ? window.nglStageLarge : window.nglStage;
+      const comp = st && st.compList && st.compList[0];
+      if (!comp || !st.viewer) return;
+      const sized = st.viewer.width > 0 && st.viewer.height > 0;
+      if (sized) { safeAutoView(comp, sele, 0); return; }
+      if (n++ < 40) requestAnimationFrame(attempt);
+    };
+    attempt();
+    setTimeout(() => {
+      if (!isCurrent()) return;
+      const st = stageType === "large" ? window.nglStageLarge : window.nglStage;
+      const comp = st && st.compList && st.compList[0];
+      if (comp) safeAutoView(comp, sele, 0);
+    }, 700);
+  };
+  const isUniprotModel = (pdbPath) =>
+    !pdbPath || /alphafold_pdbs|uniprot_pdbs|modeller_pdbs/.test(String(pdbPath));
+
+  const funcBuildKey = (pdbPath) => `${result ? result.uniprot_id : ""}|${pdbPath}`;
+
+  // Force the NGL viewer to repaint once any pending representation builds have finished.
+  const requestRenderFor = (stageType) => {
+    const stage = stageType === "large" ? window.nglStageLarge : window.nglStage;
+    try {
+      if (stage && stage.tasks && typeof stage.tasks.onZeroOnce === "function") {
+        stage.tasks.onZeroOnce(() => { try { stage.viewer.requestRender(); } catch (e) { /* ignore */ } });
+      }
+      if (stage && stage.viewer && stage.viewer.requestRender) stage.viewer.requestRender();
+    } catch (e) { /* ignore */ }
+  };
+
+  // Build the NGL representation for a single functional feature. Returns the repr (or null).
+  const buildOneFuncRep = (component, f, visible) => {
+    const sele = annoToNGLSelection(residueAnnoRef.current, f.key);
+    if (!sele) return null;
+    let params;
+    if (f.repr === "surface") {
+      params = { sele, color: f.color, opacity: 0.3, surfaceType: "av", side: "front", visible };
+    } else if (f.repr === "spacefill") {
+      params = { sele: `(${sele}) and .CA`, color: f.color, radius: 1.4, visible };
+    } else if (f.repr === "tube") {
+      params = { sele, color: f.color, radius: 0.6, visible };
+    } else if (f.repr === "cartoon") {
+      params = { sele, color: f.color, aspectRatio: 3, visible };
+    } else {
+      params = { sele, color: f.color, visible };
+    }
+    try { return component.addRepresentation(f.repr, params); } catch (e) { return null; }
+  };
+
+  // Build one NGL representation per functional feature ONCE (initial visibility per funcEnabled).
+  // Toggling then only flips visibility (setVisibility reliably repaints; add/remove churn does not).
+  // Molecular-surface reprs (ATP pocket) are the slowest to compute, so they are built lazily on first
+  // enable (see syncFunctionalVisibility) rather than on every page load while hidden.
+  const buildFunctionalReps = (component, stageType, pdbPath) => {
+    const prev = funcReprRefs.current[stageType] || {};
+    Object.values(prev).forEach((r) => { try { component.removeRepresentation(r); } catch (e) { /* ignore */ } });
+    funcReprRefs.current[stageType] = {};
+    // Functional sites are anchored to the AlphaFold model. If an AlphaFold model exists but this
+    // isn't it, don't draw them here (the controls show a "Switch to AlphaFold" prompt instead) —
+    // otherwise UniProt-numbered residues would appear on a possibly-fragmentary RCSB structure.
+    const hasAF = availablePdbs.some((it) => isAlphaFoldModel(it.path));
+    const modelOk = isAlphaFoldModel(pdbPath) || !hasAF;
+    if (!component || !residueAnnoRef.current) {
+      builtFuncKeyRef.current[stageType] = ""; // not ready — retry once anno/component arrive
+      requestRenderFor(stageType);
+      return;
+    }
+    if (!isUniprotModel(pdbPath) || !modelOk) {
+      builtFuncKeyRef.current[stageType] = funcBuildKey(pdbPath); // intentionally not drawn on this model
+      requestRenderFor(stageType);
+      return;
+    }
+    const map = {};
+    FUNC_FEATURES.forEach((f) => {
+      const vis = !!funcEnabled[f.key];
+      // Defer the expensive molecular-surface build until the feature is actually turned on.
+      if (f.repr === "surface" && !vis) return;
+      const r = buildOneFuncRep(component, f, vis);
+      if (r) map[f.key] = r;
+    });
+    funcReprRefs.current[stageType] = map;
+    builtFuncKeyRef.current[stageType] = funcBuildKey(pdbPath);
+    requestRenderFor(stageType);
+  };
+
+  // Match the on-screen reps to funcEnabled. Lazily builds any newly-enabled feature that has no rep
+  // yet (e.g. the ATP-pocket surface the first time it is switched on), then flips visibility.
+  const syncFunctionalVisibility = (stageType) => {
+    const stage = stageType === "large" ? window.nglStageLarge : window.nglStage;
+    const comp = stage && stage.compList && stage.compList[0];
+    const map = funcReprRefs.current[stageType] || (funcReprRefs.current[stageType] = {});
+    FUNC_FEATURES.forEach((f) => {
+      const want = !!funcEnabled[f.key];
+      if (want && !map[f.key] && comp && residueAnnoRef.current) {
+        const r = buildOneFuncRep(comp, f, true);
+        if (r) map[f.key] = r;
+      }
+      if (map[f.key]) { try { map[f.key].setVisibility(want); } catch (e) { /* ignore */ } }
+    });
+    requestRenderFor(stageType);
+  };
+
+  // Apply the experimental-structure toggles (default ligands / protein surface / pocket highlight) to
+  // an already-loaded component in place, so flipping them does NOT reload the whole structure.
+  const applyExperimentalToggles = (component, stageType, pdbPath) => {
+    if (!component) return;
+    toggleDefaultLigandRepresentation(component, showLigands);
+    // Protein surface
+    if (showProteinSurface && !surfaceReprRefs.current[stageType]) {
+      try { surfaceReprRefs.current[stageType] = component.addRepresentation("surface", getProteinSurfaceParams(component)); } catch (e) { /* ignore */ }
+    } else if (!showProteinSurface && surfaceReprRefs.current[stageType]) {
+      try { component.removeRepresentation(surfaceReprRefs.current[stageType]); } catch (e) { /* ignore */ }
+      surfaceReprRefs.current[stageType] = null;
+    }
+    // Experimental pocket highlight (RCSB models only; resolvePocketString returns null otherwise)
+    if (pocketReprRefs.current[stageType]) {
+      try { component.removeRepresentation(pocketReprRefs.current[stageType]); } catch (e) { /* ignore */ }
+      pocketReprRefs.current[stageType] = null;
+    }
+    if (showPocketHighlight) {
+      const pocketString = resolvePocketString(pdbPath);
+      if (pocketString) {
+        try {
+          const selectionString = parsePocketToNGLSelection(pocketString);
+          if (selectionString) {
+            pocketReprRefs.current[stageType] = component.addRepresentation("surface", { sele: selectionString, color: "blue", opacity: 0.5, surfaceType: "mesh", wireframe: true });
+          }
+        } catch (error) { console.warn("Error parsing pocket residues:", error); }
+      }
+    }
+    requestRenderFor(stageType);
+  };
+
+  // Build the functional reps and reliably frame the kinase domain for a freshly-available component.
+  // Reads the annotation from the ref (not a possibly-stale render closure), so it does the right
+  // thing whether the annotation arrived before or after the structure finished loading.
+  const buildFuncAndFocus = (component, stageType, pdbPath) => {
+    buildFunctionalReps(component, stageType, pdbPath);
+    const anno = residueAnnoRef.current;
+    const domSele = anno && anno.kinase_domain && isUniprotModel(pdbPath) ? anno.kinase_domain : undefined;
+    focusDomain(stageType, domSele);
+  };
+
+  const toggleFunc = (key) =>
+    setFuncEnabled((prev) => ({ ...prev, [key]: !prev[key] }));
+  const setAllFunc = (val) =>
+    setFuncEnabled(() => {
+      const o = {}; FUNC_FEATURES.forEach((f) => { o[f.key] = val; }); return o;
+    });
+
+  // Open the enlarged 3D viewer and zoom to a functional feature. Functional residues only render
+  // reliably on the AlphaFold model, so switch to it first if the user is on an RCSB/Modeller entry.
+  const alphafoldPdbPath = () => {
+    const af = availablePdbs.find((it) => isAlphaFoldModel(it.path));
+    return af ? af.path : null;
+  };
+  const focusFeature = (key) => {
+    const sele = annoToNGLSelection(residueAnno, key);
+    if (!sele) return;
+    if (!funcEnabled[key]) setFuncEnabled((prev) => ({ ...prev, [key]: true }));
+    const af = alphafoldPdbPath();
+    const onAf = isAlphaFoldModel(currentPdbPath || `/PDB/alphafold_pdbs/${result.uniprot_id}.pdb`);
+    if (af && !onAf) setCurrentPdbPath(af); // reload both viewers on the AlphaFold model
+    const largeComp = window.nglStageLarge && window.nglStageLarge.compList && window.nglStageLarge.compList[0];
+    if (showNGLModal && largeComp && (onAf || !af)) {
+      // The modal can be present but still have a zero-sized canvas after a resize or SPA
+      // transition. Reuse the bounded, size-aware focuser rather than issuing a one-shot
+      // autoView that can leave a full-length model framed.
+      focusDomain("large", sele);
+    } else {
+      setPendingFocusSele(sele);   // applied by the modal viewer once it has (re)loaded
+      setShowNGLModal(true);
+    }
+  };
+
+  // Reset the 3D view to the whole kinase domain (or full structure).
+  const resetView = () => {
+    const sele = (residueAnno && residueAnno.kinase_domain) || undefined;
+    [window.nglStage, window.nglStageLarge].forEach((stage) => {
+      const comp = stage && stage.compList && stage.compList[0];
+      if (comp) { try { comp.autoView(sele, 500); } catch (e) { /* ignore */ } }
+    });
+  };
+
   // Sync state with URL/Navigation
   useEffect(() => {
     if (location.state?.result) {
@@ -213,8 +516,12 @@ function Results() {
   useEffect(() => {
     if (!result || !result.uniprot_id) return;
     const uid = result.uniprot_id;
-    fetch("/residue_annotations.json").then((r) => (r.ok ? r.json() : {})).then((j) => setResidueAnno(j[uid] || null)).catch(() => {});
-    fetch("/signaling_context.json").then((r) => (r.ok ? r.json() : {})).then((j) => setSignalingAnno(j[uid] || null)).catch(() => {});
+    loadJsonTable("/residue_annotations.json").then((j) => {
+      const a = j[uid] || null;
+      residueAnnoRef.current = a; // keep a fresh handle for async NGL callbacks (avoid stale closures)
+      setResidueAnno(a);
+    });
+    loadJsonTable("/signaling_context.json").then((j) => setSignalingAnno(j[uid] || null));
   }, [result && result.uniprot_id]);
 
   // Data Sources List
@@ -462,42 +769,49 @@ function Results() {
     }, 100);
 
     function loadNGL() {
+      if (!result) return;
       const nglDiv = document.getElementById("nglViewer");
+      const pdbPath = currentPdbPath || `/PDB/alphafold_pdbs/${result.uniprot_id}.pdb`;
+
+      // Same structure already loaded OR loading (e.g. an experimental toggle changed, or
+      // currentPdbPath just settled to the model we already have): never reload + re-parse the PDB.
+      // loadedPathRef is set synchronously below, so this also collapses the redundant second load
+      // that used to fire when currentPdbPath resolved from null to the AlphaFold path mid-load.
+      if (loadedPathRef.current.small === pdbPath && window.nglStage) {
+        const comp = window.nglStage.compList && window.nglStage.compList[0];
+        if (comp && comp.structure) applyExperimentalToggles(comp, "small", pdbPath);
+        return;
+      }
+
       if (nglDiv) nglDiv.innerHTML = "";
       if (window.nglStage) {
         try { window.nglStage.removeAllComponents(); } catch (e) { /* ignore */ }
         window.nglStage = null;
       }
-      if (result) {
-        window.nglStage = new window.NGL.Stage("nglViewer", { backgroundColor: "white" });
-        const pdbPath = currentPdbPath || `/PDB/uniprot_pdbs/${result.uniprot_id}.pdb`;
-        window.nglStage.loadFile(pdbPath, { defaultRepresentation: true })
-          .then((component) => {
-            toggleDefaultLigandRepresentation(component, showLigands);
-            if (showProteinSurface) {
-              component.addRepresentation("surface", getProteinSurfaceParams(component));
-            }
-            const pocketString = resolvePocketString(pdbPath);
-            if (pocketString && showPocketHighlight) {
-              try {
-                const selectionString = parsePocketToNGLSelection(pocketString);
-                if (selectionString) {
-                  component.addRepresentation("surface", {
-                    sele: selectionString, color: "blue", opacity: 0.5, surfaceType: "mesh", wireframe: true,
-                  });
-                }
-              } catch (error) {
-                console.warn("Error parsing pocket residues:", error);
-              }
-            }
-            window.nglStage.autoView();
-          })
-          .catch(() => {
-            if (nglDiv) nglDiv.innerHTML = '<div class="text-danger p-3">PDB file not found.</div>';
-          });
-      } else {
-        if (nglDiv) nglDiv.innerHTML = '<div class="text-danger p-3">PDB not found.</div>';
-      }
+      funcReprRefs.current.small = {};
+      surfaceReprRefs.current.small = null;
+      pocketReprRefs.current.small = null;
+      builtFuncKeyRef.current.small = "";
+
+      window.nglStage = new window.NGL.Stage("nglViewer", { backgroundColor: "white" });
+      loadedPathRef.current.small = pdbPath;
+      const loadToken = ++nglLoadTokenRef.current.small;
+      window.nglStage.loadFile(pdbPath, { defaultRepresentation: true })
+        .then((component) => {
+          if (nglLoadTokenRef.current.small !== loadToken || loadedPathRef.current.small !== pdbPath) {
+            try { component?.dispose?.(); } catch (e) { /* ignore */ }
+            return;
+          }
+          applyExperimentalToggles(component, "small", pdbPath);
+          // Build reps + reliably frame the catalytic domain (AF full-length models are large;
+          // without this the domain highlights render but sit microscopic inside the whole model).
+          buildFuncAndFocus(component, "small", pdbPath);
+        })
+        .catch(() => {
+          if (nglLoadTokenRef.current.small !== loadToken) return;
+          loadedPathRef.current.small = "";
+          if (nglDiv) nglDiv.innerHTML = '<div class="text-danger p-3">PDB file not found.</div>';
+        });
     }
 
     if (!window.NGL) {
@@ -509,13 +823,29 @@ function Results() {
     } else {
       loadNGL();
     }
-    return () => {
-      if (window.nglStage) {
-        try { window.nglStage.removeAllComponents(); } catch (e) { /* ignore */ }
-        window.nglStage = null;
-      }
-    };
   }, [result, navigate, showPocketHighlight, showLigands, showProteinSurface, currentPdbPath]);
+
+  // Tear the small viewer down only on unmount (not on every re-run — that would destroy the stage
+  // the reload-guard relies on and force a reload on each toggle).
+  useEffect(() => () => {
+    if (window.nglStage) {
+      try { window.nglStage.removeAllComponents(); } catch (e) { /* ignore */ }
+      window.nglStage = null;
+    }
+    loadedPathRef.current.small = "";
+  }, []);
+
+  // When the kinase changes, drop the sticky model selection + load guards so the new kinase's
+  // structure is loaded fresh (currentPdbPath is otherwise retained across SPA navigations).
+  useEffect(() => {
+    setCurrentPdbPath(null);
+    loadedPathRef.current = { small: "", large: "" };
+    nglLoadTokenRef.current.small += 1;
+    nglLoadTokenRef.current.large += 1;
+    residueAnnoRef.current = null;
+    setResidueAnno(null);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [result && result.uniprot_id]);
 
   // Detect Available PDBs
   useEffect(() => {
@@ -529,7 +859,9 @@ function Results() {
         const checks = await Promise.all(candidateDirs.map(async (dir) => {
           const path = `${dir}/${uniprot}.pdb`;
           try {
-            const res = await fetch(path, { method: "GET" });
+            // Only the first bytes are needed to confirm this is a real PDB (and not a 404/SPA HTML
+            // fallback), so Range-limit the probe instead of downloading the whole ~360 KB model.
+            const res = await fetch(path, { headers: { Range: "bytes=0-16383" } });
             if (!res.ok) return null;
             const txt = await res.text();
             const isHtml = /^\s*<!doctype|^\s*<html|<meta\s|<script\s|<div\s/i.test(txt);
@@ -545,7 +877,8 @@ function Results() {
           setCurrentPdbPath((cur) => cur || fallback);
         } else {
           setAvailablePdbs(items);
-          setCurrentPdbPath((cur) => cur || items[0].path);
+          // Keep a valid current selection; otherwise pick the best model (AlphaFold first).
+          setCurrentPdbPath((cur) => (cur && items.some((it) => it.path === cur)) ? cur : items[0].path);
         }
       } catch (err) {
         const fallback = `/PDB/uniprot_pdbs/${uniprot}.pdb`;
@@ -553,7 +886,11 @@ function Results() {
         setCurrentPdbPath((cur) => cur || fallback);
       }
     })();
-  }, [result]);
+    // Key on the UniProt id only, not the whole result object — otherwise every result mutation
+    // (URL sync, late kinase-info/pdb merge) re-ran this and re-fetched all three candidate models.
+    // The available models depend only on the accession; result.pdb affects just the RCSB label.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [result && result.uniprot_id]);
 
   // Load Pocket Maps (UniProt / AlphaFold / Modeller)
   useEffect(() => {
@@ -761,35 +1098,102 @@ function Results() {
     modalDiv.innerHTML = "";
     if (window.nglStageLarge) { try { window.nglStageLarge.removeAllComponents(); } catch (e) { } window.nglStageLarge = null; }
 
+    funcReprRefs.current.large = {};
+    surfaceReprRefs.current.large = null;
+    pocketReprRefs.current.large = null;
+    builtFuncKeyRef.current.large = "";
     window.nglStageLarge = new window.NGL.Stage("nglViewerLarge", { backgroundColor: "white" });
-    const pdbPath = currentPdbPath || `/PDB/uniprot_pdbs/${result.uniprot_id}.pdb`;
+    const pdbPath = currentPdbPath || `/PDB/alphafold_pdbs/${result.uniprot_id}.pdb`;
+    loadedPathRef.current.large = pdbPath;
+    const loadToken = ++nglLoadTokenRef.current.large;
     window.nglStageLarge.loadFile(pdbPath, { defaultRepresentation: true }).then((component) => {
-      toggleDefaultLigandRepresentation(component, showLigands);
-      const pocketString = resolvePocketString(pdbPath);
-      if (showProteinSurface) {
-        component.addRepresentation("surface", getProteinSurfaceParams(component));
+      if (nglLoadTokenRef.current.large !== loadToken || loadedPathRef.current.large !== pdbPath) {
+        try { component?.dispose?.(); } catch (e) { /* ignore */ }
+        return;
       }
-      if (pocketString && showPocketHighlight) {
-        try {
-          const selectionString = parsePocketToNGLSelection(pocketString);
-          if (selectionString) {
-            component.addRepresentation("surface", { sele: selectionString, color: "blue", opacity: 0.5, surfaceType: "mesh", wireframe: true });
-          }
-        } catch (error) { console.warn("Error parsing pocket residues:", error); }
+      applyExperimentalToggles(component, "large", pdbPath);
+      if (pendingFocusSele) {
+        // a functional row/chip requested focus while opening the modal
+        buildFunctionalReps(component, "large", pdbPath);
+        focusDomain("large", pendingFocusSele);
+        setPendingFocusSele(null);
+      } else {
+        buildFuncAndFocus(component, "large", pdbPath);
       }
-      window.nglStageLarge.autoView();
       if (pendingHighlight) {
         setTimeout(() => highlightResidueInViewer(pendingHighlight), 100);
         setPendingHighlight(null);
       }
-    }).catch(() => { modalDiv.innerHTML = '<div class="text-danger p-3">PDB file not found.</div>'; });
+    }).catch(() => {
+      if (nglLoadTokenRef.current.large !== loadToken) return;
+      loadedPathRef.current.large = "";
+      modalDiv.innerHTML = '<div class="text-danger p-3">PDB file not found.</div>';
+    });
 
     return () => {
+      nglLoadTokenRef.current.large += 1;
       if (window.nglStageLarge) { try { window.nglStageLarge.removeAllComponents(); } catch (e) { } window.nglStageLarge = null; }
+      loadedPathRef.current.large = "";
       const largeDiv2 = document.getElementById("nglViewerLarge");
       if (largeDiv2) largeDiv2.innerHTML = "";
     };
-  }, [showNGLModal, result, showPocketHighlight, showLigands, showProteinSurface, currentPdbPath, uniprotPocketMap, alphafoldPocketMap, modellerPocketMap]);
+  }, [showNGLModal, result, currentPdbPath]);
+
+  // Keep the expanded viewer's experimental overlays in sync without reloading the structure.
+  useEffect(() => {
+    if (!showNGLModal) return;
+    const stage = window.nglStageLarge;
+    const comp = stage && stage.compList && stage.compList[0];
+    if (comp && comp.structure && loadedPathRef.current.large) {
+      applyExperimentalToggles(comp, "large", loadedPathRef.current.large);
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [showNGLModal, showPocketHighlight, showLigands, showProteinSurface, uniprotPocketMap, alphafoldPocketMap, modellerPocketMap]);
+
+  // R3.1: toggling a chip only flips visibility of the already-built reps. The reps themselves are
+  // (re)built by the load effects (which own the fresh component after a kinase/model change), so
+  // this effect must NOT build — otherwise it races the reload and paints onto a doomed component.
+  useEffect(() => {
+    syncFunctionalVisibility("small");
+    if (showNGLModal) syncFunctionalVisibility("large");
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [funcEnabled, showNGLModal]);
+
+  // Build functional reps + focus the domain when annotations arrive AFTER the structure loaded
+  // (no reload — operates on the already-loaded component, avoiding the reload race/getSize error).
+  useEffect(() => {
+    if (!residueAnno) return;
+    const pdbPath = currentPdbPath || (result ? `/PDB/alphafold_pdbs/${result.uniprot_id}.pdb` : null);
+    const key = funcBuildKey(pdbPath);
+    [["small", window.nglStage], ["large", window.nglStageLarge]].forEach(([stageType, stage]) => {
+      const comp = stage && stage.compList && stage.compList[0];
+      if (!comp) return;
+      if (builtFuncKeyRef.current[stageType] !== key) {
+        buildFuncAndFocus(comp, stageType, pdbPath);
+      }
+    });
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [residueAnno, currentPdbPath, showNGLModal]);
+
+  // NGL can throw a benign "getSize" from its async render/animation pipeline when a viewer is
+  // disposed (model reload) while a task is still in flight. It doesn't affect the rendered result;
+  // swallow just this one so it doesn't surface as an uncaught error.
+  useEffect(() => {
+    const onErr = (e) => {
+      const msg = (e && (e.message || (e.error && e.error.message))) || "";
+      if (/getSize/.test(msg)) { e.preventDefault && e.preventDefault(); e.stopImmediatePropagation && e.stopImmediatePropagation(); return true; }
+    };
+    window.addEventListener("error", onErr, true);
+    return () => window.removeEventListener("error", onErr, true);
+  }, []);
+
+  // Ligands / experimental-pocket highlight apply only to experimental (RCSB) structures — turn them
+  // off when the viewer is on a predicted (AlphaFold / Modeller) model.
+  useEffect(() => {
+    const path = currentPdbPath || (result ? `/PDB/alphafold_pdbs/${result.uniprot_id}.pdb` : null);
+    if (isPredictedModel(path)) { setShowLigands(false); setShowPocketHighlight(false); }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [currentPdbPath]);
 
   // PDB Menu click outside
   useEffect(() => {
@@ -814,9 +1218,92 @@ function Results() {
     );
   }
 
-  const currentPdbPathLocal = currentPdbPath || `/PDB/uniprot_pdbs/${result.uniprot_id}.pdb`;
+  const currentPdbPathLocal = currentPdbPath || `/PDB/alphafold_pdbs/${result.uniprot_id}.pdb`;
   const currentPocketDesc = resolvePocketString(currentPdbPathLocal);
-  const hasPocket = !!currentPocketDesc;
+  const predictedModel = isPredictedModel(currentPdbPathLocal);
+  // Experimental-only features: ligands & the experimental pocket highlight.
+  const hasPocket = !!currentPocketDesc && !predictedModel;
+
+  // R3.1: which functional features have annotation data for this kinase.
+  const funcHasData = (key) => !!(residueAnno && annoResidueList(residueAnno, key));
+  const availableFuncFeatures = residueAnno ? FUNC_FEATURES.filter((f) => funcHasData(f.key)) : [];
+  const missingFuncFeatures = residueAnno ? FUNC_FEATURES.filter((f) => !funcHasData(f.key)) : [];
+  const afPath = availablePdbs.find((it) => isAlphaFoldModel(it.path));
+  const onAlphaFold = isAlphaFoldModel(currentPdbPathLocal);
+  // Functional sites render on the AlphaFold model; allow other models only if no AF model exists.
+  const funcModelOk = onAlphaFold || !afPath;
+  // Functional highlighting is possible when an AlphaFold model exists (row-click switches to it)
+  // or the current model is already UniProt-numbered — used to enable the clickable panel rows.
+  const funcOnUniprotModel = !!afPath || isUniprotModel(currentPdbPathLocal);
+
+  // Clickable colour-coded legend / toggles shared by both viewers.
+  const renderFuncControls = (idPrefix) => {
+    if (!residueAnno) return null;
+    // Not on the AlphaFold model (and one exists): prompt to switch rather than show broken highlights.
+    if (!funcModelOk) {
+      return (
+        <div style={{ margin: "8px 0 2px", fontSize: "0.8rem", display: "flex", alignItems: "center", gap: 10, flexWrap: "wrap" }}>
+          <span style={{ fontWeight: 700, color: "#0b4a63" }}>Functional sites (3D):</span>
+          <span style={{ color: "#a15c00" }}>shown on the AlphaFold model (full-length, UniProt-numbered).</span>
+          <button type="button" onClick={() => setCurrentPdbPath(afPath.path)} className="btn btn-sm btn-primary py-0 px-2">Switch to AlphaFold</button>
+        </div>
+      );
+    }
+    return (
+      <div style={{ margin: "8px 0 2px", fontSize: "0.8rem" }}>
+        <div style={{ display: "flex", alignItems: "center", gap: 8, flexWrap: "wrap", marginBottom: 4 }}>
+          <span style={{ fontWeight: 700, color: "#0b4a63" }}>Functional sites (3D):</span>
+          <button type="button" onClick={() => setAllFunc(true)} className="btn btn-sm btn-outline-primary py-0 px-2">All</button>
+          <button type="button" onClick={() => setAllFunc(false)} className="btn btn-sm btn-outline-secondary py-0 px-2">None</button>
+          <button type="button" onClick={resetView} className="btn btn-sm btn-outline-secondary py-0 px-2" title="Reset the 3D view to the whole kinase domain">Reset view</button>
+        </div>
+        <div style={{ display: "flex", flexWrap: "wrap", gap: 6 }}>
+          {availableFuncFeatures.map((f) => {
+            const on = !!funcEnabled[f.key];
+            // OFF-but-available chips keep their colour cue (coloured ring + dot); clearly different from n/a.
+            return (
+              <button
+                key={idPrefix + f.key}
+                type="button"
+                onClick={() => toggleFunc(f.key)}
+                title={on ? "Hide in 3D" : "Show in 3D"}
+                style={{
+                  display: "inline-flex", alignItems: "center", gap: 5, cursor: "pointer",
+                  border: `1.5px solid ${f.color}`,
+                  background: on ? `${f.color}22` : "#fff",
+                  color: "#22333b",
+                  borderRadius: 14, padding: "2px 9px", fontSize: "0.78rem", lineHeight: 1.5,
+                  fontWeight: on ? 700 : 500, opacity: on ? 1 : 0.85,
+                }}
+              >
+                <span style={{ width: 11, height: 11, borderRadius: "50%", background: on ? f.color : "#fff", border: `2px solid ${f.color}`, display: "inline-block" }} />
+                {f.label}
+              </button>
+            );
+          })}
+          {/* Features with no annotation for this kinase: clearly greyed & disabled (dashed, "n/a"). */}
+          {missingFuncFeatures.map((f) => (
+            <span
+              key={idPrefix + "na-" + f.key}
+              title="Detail not available for this kinase"
+              style={{
+                display: "inline-flex", alignItems: "center", gap: 5, cursor: "not-allowed",
+                border: "1px dashed #cbd3d8", background: "#f1f3f5", color: "#aab4ba",
+                borderRadius: 14, padding: "2px 9px", fontSize: "0.78rem", lineHeight: 1.5,
+              }}
+            >
+              <span style={{ width: 11, height: 11, borderRadius: "50%", background: "#dfe4e7", display: "inline-block" }} />
+              {f.label} <span style={{ fontSize: "0.68rem", fontStyle: "italic" }}>n/a</span>
+            </span>
+          ))}
+        </div>
+        <div style={{ color: "#8a99a3", marginTop: 4, fontSize: "0.72rem" }}>
+          Coloured chips = available (outline = hidden, filled = shown). Dashed grey "n/a" = not available for this kinase.
+          {missingFuncFeatures.length > 0 ? "" : ""}
+        </div>
+      </div>
+    );
+  };
 
   const RARE_THRESHOLD = 0.01;
 
@@ -896,8 +1383,8 @@ function Results() {
                   {/* Download Button */}
                   <div style={{ position: "absolute", right: 12, bottom: 12, zIndex: 1002 }}>
                     <a
-                      href={currentPdbPath || `/PDB/uniprot_pdbs/${result.uniprot_id}.pdb`}
-                      download={(currentPdbPath || `/PDB/uniprot_pdbs/${result.uniprot_id}.pdb`).split('/').pop()}
+                      href={currentPdbPath || `/PDB/alphafold_pdbs/${result.uniprot_id}.pdb`}
+                      download={(currentPdbPath || `/PDB/alphafold_pdbs/${result.uniprot_id}.pdb`).split('/').pop()}
                       className="btn btn-primary btn-sm shadow-sm"
                       title="Download displayed PDB"
                     >
@@ -905,6 +1392,9 @@ function Results() {
                     </a>
                   </div>
                 </div>
+
+                {/* R3.1: functional-residue 3D highlight controls */}
+                {renderFuncControls("small")}
 
                 {/* Bottom Controls */}
                 <div className="viewer-controls-row mb-3">
@@ -922,11 +1412,13 @@ function Results() {
                     <div className="d-flex align-items-center gap-2">
                       <span className="fw-bold text-primary" style={{ fontSize: 14 }}>Ligands:</span>
                       <button
-                        onClick={() => setShowLigands((s) => !s)}
-                        className={`btn btn-sm ${showLigands ? 'btn-primary' : 'btn-secondary'}`}
-                        style={{ fontSize: 12, fontWeight: 600 }}
+                        onClick={() => { if (!predictedModel) setShowLigands((s) => !s); }}
+                        disabled={predictedModel}
+                        title={predictedModel ? "Ligands are present only in experimental (RCSB) structures" : ""}
+                        className={`btn btn-sm ${predictedModel ? 'btn-light' : (showLigands ? 'btn-primary' : 'btn-secondary')}`}
+                        style={{ fontSize: 12, fontWeight: 600, cursor: predictedModel ? 'not-allowed' : 'pointer', opacity: predictedModel ? 0.6 : 1 }}
                       >
-                        {showLigands ? "ON" : "OFF"}
+                        {predictedModel ? "n/a" : (showLigands ? "ON" : "OFF")}
                       </button>
                     </div>
                     {hasPocket && (
@@ -1017,7 +1509,33 @@ function Results() {
                       <a href={LINKS.ensemblProtein(id)} target="_blank" rel="noreferrer" className="text-decoration-none fw-bold">{id}</a>
                       {idx < result.ensembl_protein_id.split(';').length - 1 ? ', ' : ''}
                     </span>
-                  )) : null]
+                  )) : null],
+                  ["GO Annotations", (() => {
+                    const go = (signalingAnno && signalingAnno.go) || {};
+                    const goUrl = (id) => `https://www.ebi.ac.uk/QuickGO/term/${id}`;
+                    const sections = [["Biological process", go.bp], ["Molecular function", go.mf], ["Cellular component", go.cc]]
+                      .filter(([, g]) => g && Array.isArray(g.terms) && g.terms.length > 0);
+                    if (sections.length === 0) return null;
+                    return (
+                      <div style={{ fontWeight: "normal" }}>
+                        {sections.map(([label, g]) => (
+                          <div key={label} style={{ marginBottom: 6 }}>
+                            <span style={{ color: "#456", fontSize: "0.82rem" }}>
+                              {label} ({g.exp || 0} experimental{g.comp ? `, ${g.comp} computational` : ""}):
+                            </span>{" "}
+                            {g.terms.map((t, i) => (
+                              <span key={t.id || i}>
+                                <a href={goUrl(t.id)} target="_blank" rel="noreferrer" className="text-decoration-none">
+                                  {t.name || t.id}{t.exp ? "" : " (comp.)"}
+                                </a>
+                                {i < g.terms.length - 1 ? ", " : ""}
+                              </span>
+                            ))}
+                          </div>
+                        ))}
+                      </div>
+                    );
+                  })()]
                 ].map(([label, value, isBold], i) => (
                   <div key={i} className="info-row">
                     <div className="info-label">{label}:</div>
@@ -1084,6 +1602,201 @@ function Results() {
         <div className="premium-card mt-4 mb-5">
           <KinaseAnnotationPanel result={result} />
 
+          {/* Functional residues & signaling context (Reviewer 3.1 / 3.2) */}
+          {(residueAnno || signalingAnno) && (
+            <div style={{ display: "flex", flexWrap: "wrap", gap: 16, margin: "16px 0" }}>
+              {residueAnno && (() => {
+                const alloSites = residueAnno.allosteric_sites || [];
+                const phos = residueAnno.regulatory_phosphosites || [];
+                const nphos = phos.length || Number(residueAnno.nphos) || 0;
+                const aloopPhos = phos.filter((p) => p.in_activation_loop);
+                // Rows: key (optional) links a colour swatch + 3D focus to the FUNC_FEATURES palette.
+                const rows = [
+                  { label: "Protein kinase domain", value: residueAnno.kinase_domain },
+                  { key: "gloop", label: "Glycine-rich (P-)loop", value: residueAnno.glycine_rich_loop || residueAnno.gloop },
+                  { key: "vaik", label: "VAIK β3-lysine", value: residueAnno.vaik_lysine || residueAnno.vaik },
+                  { key: "gatekeeper", label: "Gatekeeper", value: residueAnno.gatekeeper },
+                  { key: "hinge", label: "Hinge region", value: residueAnno.hinge },
+                  { key: "catloop", label: "Catalytic loop (HRD)", value: residueAnno.catalytic_loop || residueAnno.hrd_motif || residueAnno.hrd },
+                  { label: "Catalytic Asp (active site)", value: residueAnno.catalytic_asp || residueAnno.active_site },
+                  { key: "dfg", label: "DFG motif", value: residueAnno.dfg_motif || residueAnno.dfg },
+                  { key: "aloop", label: "Activation loop", value: residueAnno.activation_loop || residueAnno.aloop },
+                  { key: "atp", label: "ATP-binding pocket", value: residueAnno.atp_binding || residueAnno.atp },
+                ].filter((r) => r.value && String(r.value).trim() && String(r.value) !== "0");
+                const rowTd = { padding: "5px 8px", borderBottom: "1px solid #eef3f6" };
+                return (
+                <div style={{ flex: "1 1 360px", background: "#f7fbfd", border: "1px solid #dbe6ec", borderRadius: 8, padding: 14 }}>
+                  <h5 style={{ color: "#0b4a63", marginTop: 0 }}>Key functional residues</h5>
+                  <table style={{ width: "100%", fontSize: "0.86rem", borderCollapse: "collapse" }}>
+                    <tbody>
+                      {rows.map((r) => {
+                        const feat = r.key ? FUNC_FEATURE_BY_KEY[r.key] : null;
+                        const clickable = feat && annoResidueList(residueAnno, r.key) && funcOnUniprotModel;
+                        return (
+                          <tr key={r.label}>
+                            <td style={{ ...rowTd, color: "#456", whiteSpace: "nowrap" }}>
+                              <span
+                                onClick={clickable ? () => focusFeature(r.key) : undefined}
+                                title={clickable ? "Show & zoom in 3D viewer" : undefined}
+                                style={{ display: "inline-flex", alignItems: "center", gap: 6, cursor: clickable ? "pointer" : "default" }}
+                              >
+                                {feat && (
+                                  <span style={{ width: 11, height: 11, borderRadius: "50%", background: feat.color, display: "inline-block", flex: "0 0 auto", opacity: funcOnUniprotModel && funcEnabled[r.key] ? 1 : 0.4 }} />
+                                )}
+                                <span style={{ textDecoration: clickable ? "underline dotted" : "none" }}>{r.label}</span>
+                              </span>
+                            </td>
+                            <td style={{ ...rowTd, fontFamily: "monospace" }}>{r.value}</td>
+                          </tr>
+                        );
+                      })}
+                      {alloSites.length > 0 && (
+                        <tr>
+                          <td style={{ ...rowTd, color: "#456", whiteSpace: "nowrap", verticalAlign: "top" }}>
+                            <span
+                              onClick={funcOnUniprotModel ? () => focusFeature("allo") : undefined}
+                              title={funcOnUniprotModel ? "Show & zoom in 3D viewer" : undefined}
+                              style={{ display: "inline-flex", alignItems: "center", gap: 6, cursor: funcOnUniprotModel ? "pointer" : "default" }}
+                            >
+                              <span style={{ width: 11, height: 11, borderRadius: "50%", background: FUNC_FEATURE_BY_KEY.allo.color, display: "inline-block", flex: "0 0 auto", opacity: funcOnUniprotModel && funcEnabled.allo ? 1 : 0.4 }} />
+                              <span style={{ textDecoration: funcOnUniprotModel ? "underline dotted" : "none" }}>Allosteric site</span>
+                            </span>
+                          </td>
+                          <td style={{ ...rowTd, fontFamily: "monospace" }}>
+                            {alloSites.map((s, i) => (
+                              <div key={i}>
+                                {(s.residues || []).length} pocket residues
+                                <span style={{ color: "#789", fontFamily: "sans-serif", fontSize: "0.74rem" }}>
+                                  {" "}({(s.residues || []).slice(0, 8).map((x) => `${x.aa}${x.num}`).join(", ")}
+                                  {(s.residues || []).length > 8 ? `, +${s.residues.length - 8}` : ""})
+                                </span>
+                                {s.n_structures && (
+                                  <div style={{ color: "#789", fontFamily: "sans-serif", fontSize: "0.72rem" }}>
+                                    consensus over {s.n_structures} holo structures{s.representative_pdb ? `, e.g. PDB ${s.representative_pdb}` : ""}
+                                  </div>
+                                )}
+                              </div>
+                            ))}
+                          </td>
+                        </tr>
+                      )}
+                      {nphos > 0 && (
+                        <tr>
+                          <td style={{ ...rowTd, color: "#456", whiteSpace: "nowrap", verticalAlign: "top" }}>
+                            <span
+                              onClick={phos.length && funcOnUniprotModel ? () => focusFeature("phos") : undefined}
+                              title={phos.length && funcOnUniprotModel ? "Show & zoom in 3D viewer" : undefined}
+                              style={{ display: "inline-flex", alignItems: "center", gap: 6, cursor: phos.length && funcOnUniprotModel ? "pointer" : "default" }}
+                            >
+                              <span style={{ width: 11, height: 11, borderRadius: "50%", background: FUNC_FEATURE_BY_KEY.phos.color, display: "inline-block", flex: "0 0 auto", opacity: funcOnUniprotModel && funcEnabled.phos ? 1 : 0.4 }} />
+                              <span style={{ textDecoration: phos.length && funcOnUniprotModel ? "underline dotted" : "none" }}>Regulatory phosphosites</span>
+                            </span>
+                          </td>
+                          <td style={{ ...rowTd, fontFamily: "monospace" }}>
+                            {nphos} site{nphos === 1 ? "" : "s"}
+                            {aloopPhos.length > 0 && (
+                              <span style={{ color: "#0b6e4f", fontFamily: "sans-serif", fontSize: "0.74rem" }}>
+                                {" "}({aloopPhos.map((p) => `${p.res}${p.pos}`).join(", ")} in activation loop)
+                              </span>
+                            )}
+                          </td>
+                        </tr>
+                      )}
+                    </tbody>
+                  </table>
+                  <div style={{ fontSize: "0.72rem", color: "#789", marginTop: 6 }}>
+                    UniProt numbering. Motifs (G-loop, VAIK Lys, gatekeeper, hinge, HRD, DFG, activation loop) from the KLIFS structural pocket alignment; active site & phosphosites from UniProt; allosteric pocket from holo-structure consensus. Click a labelled row or a chip above to highlight it in the 3D structure.
+                  </div>
+                </div>
+                );
+              })()}
+              {signalingAnno && (() => {
+                // Reviewer 3.2 — expanded signaling context from signaling_context.json (rich schema).
+                const s = signalingAnno;
+                const pw = s.pathways || {};
+                const pwTop = Array.isArray(pw.top) ? pw.top : [];
+                const pwSys = Array.isArray(pw.systems) ? pw.systems : [];
+                const go = s.go || {};
+                const ppi = s.ppi || {};
+                const ppiTop = Array.isArray(ppi.top) ? ppi.top : [];
+                const up = Array.isArray(s.upstream) ? s.upstream : [];
+                const down = s.downstream || {};
+                const downK = Array.isArray(down.kinases) ? down.kinases : [];
+                const reactomeUrl = (id) => `https://reactome.org/content/detail/${id}`;
+                const goUrl = (id) => `https://www.ebi.ac.uk/QuickGO/term/${id}`;
+                const stringUrl = (gene) => `https://string-db.org/cgi/network?identifiers=${encodeURIComponent(gene)}&species=9606`;
+                const kinaseHref = (k) => (k.inDb && k.uniprot) ? `/results?uniprot_id=${k.uniprot}` : (k.uniprot ? `https://www.uniprot.org/uniprotkb/${k.uniprot}` : null);
+                const chipStyle = { display: "inline-block", fontSize: "0.74rem", padding: "1px 7px", margin: "2px 3px 0 0", borderRadius: 11, border: "1px solid #cfe0e8", background: "#eef6fa", color: "#0b4a63", textDecoration: "none", whiteSpace: "nowrap" };
+                const chip = (label, href, key, ext) => href
+                  ? <a key={key} href={href} target={ext ? "_blank" : undefined} rel="noreferrer" style={chipStyle}>{label}</a>
+                  : <span key={key} style={chipStyle}>{label}</span>;
+                const chipList = (arr, max, render) => {
+                  const shown = arr.slice(0, max);
+                  return (<span>{shown.map(render)}{arr.length > max && <span style={{ fontSize: "0.74rem", color: "#789", marginLeft: 3 }}>+{arr.length - max} more</span>}</span>);
+                };
+                const secH = { fontWeight: 700, color: "#0b4a63", marginTop: 10, fontSize: "0.86rem" };
+                const goLine = (lab, g) => g && (g.exp || g.comp)
+                  ? <div style={{ fontSize: "0.8rem" }}><span style={{ color: "#456" }}>{lab}:</span> {g.exp || 0} experimental{g.comp ? `, ${g.comp} computational` : ""}
+                      {Array.isArray(g.terms) && g.terms.length > 0 && <div>{chipList(g.terms, 4, (t, i) => chip(t.name || t.id, goUrl(t.id), lab + i, true))}</div>}
+                    </div>
+                  : null;
+                return (
+                <div style={{ flex: "1 1 360px", background: "#f7fbfd", border: "1px solid #dbe6ec", borderRadius: 8, padding: 14 }}>
+                  <h5 style={{ color: "#0b4a63", marginTop: 0 }}>Signaling context</h5>
+
+                  <div style={secH}>Reactome pathways ({pw.count || 0})</div>
+                  {pwTop.length > 0 && <div>{chipList(pwTop, 8, (p, i) => chip(p.name || p.id, reactomeUrl(p.id), "pw" + i, true))}</div>}
+                  {pwSys.length > 0 && (
+                    <div style={{ fontSize: "0.78rem", color: "#456", marginTop: 3 }}>
+                      Pathway position: {pwSys.map((y) => `${y.name} (${y.n})`).join(" · ")}
+                    </div>
+                  )}
+
+                  {(go.bp || go.cc || go.mf) && (
+                    <>
+                      <div style={secH}>GO annotations</div>
+                      {goLine("Biological process", go.bp)}
+                      {goLine("Molecular function", go.mf)}
+                      {goLine("Cellular component", go.cc)}
+                    </>
+                  )}
+
+                  {(ppi.total != null) && (
+                    <>
+                      <div style={secH}>Protein interactors (STRING ≥ 700)</div>
+                      <div style={{ fontSize: "0.8rem", color: "#456" }}>
+                        <a href={stringUrl(s.gene || result.uniprot_id)} target="_blank" rel="noreferrer" style={{ color: "#0b6e4f" }}>{ppi.total} interactors</a>
+                        {" — "}{ppi.exp || 0} experimentally supported{ppi.predicted_only != null ? `, ${ppi.predicted_only} predicted-only` : ""}
+                      </div>
+                      {ppiTop.length > 0 && <div>{chipList(ppiTop, 12, (x, i) => chip(x.gene, stringUrl(x.gene), "ppi" + i, true))}</div>}
+                    </>
+                  )}
+
+                  {up.length > 0 && (
+                    <>
+                      <div style={secH}>Upstream regulators ({up.length})</div>
+                      <div style={{ fontSize: "0.74rem", color: "#789", marginBottom: 2 }}>kinases reported to phosphorylate this kinase</div>
+                      <div>{chipList(up, 14, (k, i) => chip(k.gene, kinaseHref(k), "up" + i, !k.inDb))}</div>
+                    </>
+                  )}
+
+                  {(down.n_substrates != null || downK.length > 0) && (
+                    <>
+                      <div style={secH}>Downstream targets</div>
+                      <div style={{ fontSize: "0.8rem", color: "#456" }}>{down.n_substrates || 0} substrates{down.n_kinases ? `, incl. ${down.n_kinases} kinases` : ""}</div>
+                      {downK.length > 0 && <div>{chipList(downK, 14, (k, i) => chip(k.gene, kinaseHref(k), "dn" + i, !k.inDb))}</div>}
+                    </>
+                  )}
+
+                  <div style={{ fontSize: "0.72rem", color: "#789", marginTop: 8 }}>
+                    Pathways from Reactome (linked); GO from UniProt/QuickGO split by experimental vs computational evidence; interactors from STRING (confidence ≥ 700), experimental vs predicted; upstream/downstream from curated kinase–substrate relationships. Kinase chips link to their KinaseDB entry where available.
+                  </div>
+                </div>
+                );
+              })()}
+            </div>
+          )}
+
           {/* Substrate Details */}
           <h2 className="section-header mt-4">Substrate Details</h2>
           {substrateLoading && <div className="text-primary fw-bold">Loading substrate details...</div>}
@@ -1102,7 +1815,7 @@ function Results() {
                     <th>Residue</th>
                     <th>Location</th>
                     <th>Source</th>
-                    <th title="Experimental = site-resolved, experimentally curated (PhosphoSitePlus / Kinet / Phosformer reference set); Relationship-only = OmniPath (no site)">Evidence</th>
+                    <th title="Experimental = site-resolved, experimentally curated (PhosphoSitePlus / KiNet / Phosformer reference set); Relationship-only = OmniPath (no site)">Evidence</th>
                   </tr>
                 </thead>
                 <tbody>
@@ -1149,7 +1862,7 @@ function Results() {
             </div>
             <div style={{ fontSize: "0.78rem", color: "#5a6b72", marginTop: 6, lineHeight: 1.5 }}>
               <strong>Evidence:</strong>{" "}
-              <span style={{ fontWeight: 600, color: "#0b6e4f" }}>Experimental</span> — site-resolved, experimentally curated phosphorylation site (PhosphoSitePlus / Kinet / Phosformer reference set);{" "}
+              <span style={{ fontWeight: 600, color: "#0b6e4f" }}>Experimental</span> — site-resolved, experimentally curated phosphorylation site (PhosphoSitePlus / KiNet / Phosformer reference set);{" "}
               <span style={{ fontWeight: 600, color: "#4a4a4a" }}>Relationship-only</span> — interaction documented in OmniPath, without a specified phosphorylation site.
             </div>
             </>
@@ -1338,7 +2051,23 @@ function Results() {
       {showNGLModal && (
         <div className="ngl-modal-overlay" onClick={() => setShowNGLModal(false)}>
           <div className="ngl-modal-content" onClick={(e) => e.stopPropagation()}>
-            <div className="d-flex justify-content-end align-items-center mb-2 gap-3">
+            <div className="d-flex justify-content-between align-items-center mb-2 gap-3 flex-wrap">
+              {availablePdbs.length > 0 && (
+                <div className="d-flex align-items-center gap-2">
+                  <span className="text-primary fw-bold">Model:</span>
+                  <select
+                    value={currentPdbPathLocal}
+                    onChange={(e) => setCurrentPdbPath(e.target.value)}
+                    className="form-select form-select-sm"
+                    style={{ width: "auto", fontWeight: 600 }}
+                  >
+                    {availablePdbs.map((it) => (
+                      <option key={it.path} value={it.path}>{it.label}</option>
+                    ))}
+                  </select>
+                </div>
+              )}
+              <div className="d-flex justify-content-end align-items-center gap-3 flex-wrap">
               {hasPocket && (
                 <div className="d-flex align-items-center gap-2">
                   <span className="text-primary fw-bold">Pocket:</span>
@@ -1362,14 +2091,20 @@ function Results() {
               <div className="d-flex align-items-center gap-2">
                 <span className="text-primary fw-bold">Ligands:</span>
                 <button
-                  onClick={() => setShowLigands((s) => !s)}
-                  className={`btn btn-sm ${showLigands ? 'btn-primary' : 'btn-secondary'}`}
+                  onClick={() => { if (!predictedModel) setShowLigands((s) => !s); }}
+                  disabled={predictedModel}
+                  title={predictedModel ? "Ligands are present only in experimental (RCSB) structures" : ""}
+                  className={`btn btn-sm ${predictedModel ? 'btn-light' : (showLigands ? 'btn-primary' : 'btn-secondary')}`}
+                  style={{ cursor: predictedModel ? 'not-allowed' : 'pointer', opacity: predictedModel ? 0.6 : 1 }}
                 >
-                  {showLigands ? "ON" : "OFF"}
+                  {predictedModel ? "n/a" : (showLigands ? "ON" : "OFF")}
                 </button>
               </div>
               <button className="btn-close" onClick={() => setShowNGLModal(false)}></button>
+              </div>
             </div>
+            {/* R3.1: functional-residue 3D highlight controls */}
+            {renderFuncControls("large")}
             <div id="nglViewerLarge"></div>
           </div>
         </div>
