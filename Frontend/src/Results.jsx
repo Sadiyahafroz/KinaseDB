@@ -1331,6 +1331,17 @@ function Results() {
     );
   };
 
+  // Display-only label correction: the "Detect Available PDBs" effect intentionally keys only
+  // on uniprot_id (see its comment) so it doesn't re-fetch models every time `result` gains new
+  // fields. That means the RCSB label baked in there can be stale (e.g. "RCSB PDB-undefined") if
+  // result.pdb hadn't arrived yet when it ran. Recompute the label fresh on every render instead,
+  // without touching availablePdbs itself or that effect's dependencies.
+  const availablePdbsDisplay = availablePdbs.map((it) =>
+    it.path.includes("/uniprot_pdbs/") && result && result.pdb
+      ? { ...it, label: `RCSB PDB-${result.pdb}` }
+      : it
+  );
+
   return (
     <div className="page-background">
       {/* <Navbar /> */}
@@ -1358,14 +1369,14 @@ function Results() {
                       >
                         <span>
                           {(() => {
-                            const sel = availablePdbs.find((it) => it.path === currentPdbPath);
+                            const sel = availablePdbsDisplay.find((it) => it.path === currentPdbPath);
                             return sel ? sel.label : "Select PDB";
                           })()}
                         </span>
                         <span className="ms-2 opacity-75">▾</span>
                       </button>
                       {showPdbMenu && typeof document !== "undefined" && createPortal(
-                        <PdbMenu anchorRef={pdbToggleRef} menuRef={pdbMenuRef} items={availablePdbs} onSelect={(p) => { setCurrentPdbPath(p); setShowPdbMenu(false); }} onClose={() => setShowPdbMenu(false)} />,
+                        <PdbMenu anchorRef={pdbToggleRef} menuRef={pdbMenuRef} items={availablePdbsDisplay} onSelect={(p) => { setCurrentPdbPath(p); setShowPdbMenu(false); }} onClose={() => setShowPdbMenu(false)} />,
                         document.body
                       )}
                     </div>
@@ -2061,7 +2072,7 @@ function Results() {
                     className="form-select form-select-sm"
                     style={{ width: "auto", fontWeight: 600 }}
                   >
-                    {availablePdbs.map((it) => (
+                    {availablePdbsDisplay.map((it) => (
                       <option key={it.path} value={it.path}>{it.label}</option>
                     ))}
                   </select>
