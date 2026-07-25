@@ -1084,50 +1084,6 @@ function Results() {
         <div className="premium-card mt-4 mb-5">
           <KinaseAnnotationPanel result={result} />
 
-          {/* Functional residues & signaling context (Reviewer 3.1 / 3.2) */}
-          {(residueAnno || signalingAnno) && (
-            <div style={{ display: "flex", flexWrap: "wrap", gap: 16, margin: "16px 0" }}>
-              {residueAnno && (
-                <div style={{ flex: "1 1 340px", background: "#f7fbfd", border: "1px solid #dbe6ec", borderRadius: 8, padding: 14 }}>
-                  <h5 style={{ color: "#0b4a63", marginTop: 0 }}>Key functional residues</h5>
-                  <table style={{ width: "100%", fontSize: "0.86rem", borderCollapse: "collapse" }}>
-                    <tbody>
-                      {[
-                        ["Protein kinase domain", residueAnno.kinase_domain],
-                        ["ATP-binding pocket", residueAnno.atp],
-                        ["Catalytic active site", residueAnno.active_site],
-                        ["Glycine-rich (P-)loop", residueAnno.gloop],
-                        ["VAIK β3-lysine", residueAnno.vaik],
-                        ["HRD motif (catalytic loop)", residueAnno.hrd],
-                        ["DFG motif", residueAnno.dfg],
-                        ["Activation loop", residueAnno.aloop],
-                        ["Regulatory phosphosites (count)", residueAnno.nphos],
-                      ].filter(([, v]) => v && String(v).trim() && String(v) !== "0").map(([k, v]) => (
-                        <tr key={k}>
-                          <td style={{ padding: "4px 8px", color: "#456", borderBottom: "1px solid #eef3f6", whiteSpace: "nowrap" }}>{k}</td>
-                          <td style={{ padding: "4px 8px", fontFamily: "monospace", borderBottom: "1px solid #eef3f6" }}>{v}</td>
-                        </tr>
-                      ))}
-                    </tbody>
-                  </table>
-                  <div style={{ fontSize: "0.72rem", color: "#789", marginTop: 6 }}>Positions in UniProt numbering, from curated UniProt features and kinase-domain motif detection.</div>
-                </div>
-              )}
-              {signalingAnno && (
-                <div style={{ flex: "1 1 340px", background: "#f7fbfd", border: "1px solid #dbe6ec", borderRadius: 8, padding: 14 }}>
-                  <h5 style={{ color: "#0b4a63", marginTop: 0 }}>Signaling context</h5>
-                  <div style={{ fontSize: "0.9rem", lineHeight: 1.7 }}>
-                    <div><strong>Reactome pathways:</strong> {signalingAnno.pathways || "0"}</div>
-                    {signalingAnno.top_pathways && <div style={{ color: "#456", fontSize: "0.82rem" }}>{signalingAnno.top_pathways}</div>}
-                    <div style={{ marginTop: 8 }}><strong>Protein interactors (STRING, high-confidence):</strong> {signalingAnno.ppi_total || "0"}</div>
-                    <div style={{ color: "#456", fontSize: "0.82rem" }}>experimentally supported: {signalingAnno.ppi_exp || "0"}</div>
-                  </div>
-                  <div style={{ fontSize: "0.72rem", color: "#789", marginTop: 6 }}>Pathways from Reactome; interactors from STRING (confidence ≥ 700), split by experimental vs predicted evidence.</div>
-                </div>
-              )}
-            </div>
-          )}
-
           {/* Substrate Details */}
           <h2 className="section-header mt-4">Substrate Details</h2>
           {substrateLoading && <div className="text-primary fw-bold">Loading substrate details...</div>}
