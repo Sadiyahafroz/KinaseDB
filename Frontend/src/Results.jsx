@@ -83,10 +83,34 @@ function annoResidueList(anno, key) {
   return parts.length ? parts : null;
 }
 
+// Upstream motif-detection is calibrated for canonical protein-kinase domains and misfires on a
+// known set of structurally atypical kinases (PIKK family: ATM/ATR/mTOR/TRRAP/SMG1/PI4KA; PI3K/lipid
+// kinases; a few others), producing implausibly large annotations (e.g. a "glycine-rich loop" of 140+
+// residues instead of ~6-10, or an "ATP-binding pocket" listing 250+ residues instead of ~15-35).
+// Rather than draw a meaningless highlight from corrupted data, treat features that blow past a
+// generous biological ceiling as unavailable for this kinase.
+//
+// gloop/hinge/catloop/dfg are single contiguous motifs, so sequence SPAN is the right metric.
+// "atp" is a composite of residues pooled from several distant regions (loop + hinge + gatekeeper
+// etc.) -- even correct entries legitimately span 100+ sequence positions (e.g. EGFR 718-855 for
+// just 16 residues), so span is meaningless there; residue COUNT is what actually blows up when
+// this annotation is corrupted (ATM: 256 residues vs. a normal kinase's ~15-35).
+const FUNC_SPAN_CEILING = { gloop: 20, hinge: 15, catloop: 40, dfg: 15 };
+const FUNC_COUNT_CEILING = { atp: 60 };
+function annoResidueSpanPlausible(parts, key) {
+  if (!parts) return true;
+  if (FUNC_COUNT_CEILING[key]) return parts.length <= FUNC_COUNT_CEILING[key];
+  const ceiling = FUNC_SPAN_CEILING[key];
+  if (!ceiling) return true;
+  const nums = parts.flatMap((p) => p.split("-").map(Number));
+  return Math.max(...nums) - Math.min(...nums) + 1 <= ceiling;
+}
+
 // NGL selection string (e.g. "719-724 or 745") for a functional feature.
 function annoToNGLSelection(anno, key) {
   const parts = annoResidueList(anno, key);
-  return parts ? parts.join(" or ") : null;
+  if (!parts || !annoResidueSpanPlausible(parts, key)) return null;
+  return parts.join(" or ");
 }
 
 // Feature catalogue: order controls legend + table order.
@@ -1252,8 +1276,10 @@ function Results() {
   // Experimental-only features: ligands & the experimental pocket highlight.
   const hasPocket = !!currentPocketDesc && !predictedModel;
 
-  // R3.1: which functional features have annotation data for this kinase.
-  const funcHasData = (key) => !!(residueAnno && annoResidueList(residueAnno, key));
+  // R3.1: which functional features have annotation data for this kinase. annoToNGLSelection
+  // already returns null both when data is absent AND when its span is implausibly large (see
+  // annoResidueSpanPlausible) -- corrupted spans are treated as missing, not drawn.
+  const funcHasData = (key) => !!(residueAnno && annoToNGLSelection(residueAnno, key));
   const availableFuncFeatures = residueAnno ? FUNC_FEATURES.filter((f) => funcHasData(f.key)) : [];
   const missingFuncFeatures = residueAnno ? FUNC_FEATURES.filter((f) => !funcHasData(f.key)) : [];
   const afPath = availablePdbs.find((it) => isAlphaFoldModel(it.path));
@@ -1683,7 +1709,8 @@ function Results() {
                     <tbody>
                       {rows.map((r) => {
                         const feat = r.key ? FUNC_FEATURE_BY_KEY[r.key] : null;
-                        const clickable = feat && annoResidueList(residueAnno, r.key) && funcOnUniprotModel;
+                        const clickable = feat && annoToNGLSelection(residueAnno, r.key) && funcOnUniprotModel;
+                        const spanTooLarge = feat && annoResidueList(residueAnno, r.key) && !annoToNGLSelection(residueAnno, r.key);
                         return (
                           <tr key={r.label}>
                             <td style={{ ...rowTd, color: "#456" }}>
@@ -1698,7 +1725,14 @@ function Results() {
                                 <span style={{ textDecoration: clickable ? "underline dotted" : "none" }}>{r.label}</span>
                               </span>
                             </td>
-                            <td style={{ ...rowTd, fontFamily: "monospace", wordBreak: "break-word", whiteSpace: "normal" }}>{r.value}</td>
+                            <td style={{ ...rowTd, fontFamily: "monospace", wordBreak: "break-word", whiteSpace: "normal" }}>
+                              {r.value}
+                              {spanTooLarge && (
+                                <span style={{ fontFamily: "sans-serif", color: "#a15c00", fontStyle: "italic", fontSize: "0.72rem" }}>
+                                  {" "}(span too large to highlight in 3D — not shown)
+                                </span>
+                              )}
+                            </td>
                           </tr>
                         );
                       })}
