@@ -1,16 +1,24 @@
-import React, { useState, useEffect, useMemo } from "react";
+import React, { useState, useEffect, useMemo, Suspense, lazy } from "react";
 import { Routes, Route } from "react-router-dom";
 
+// Home stays as a normal import for the fastest possible first paint.
 import Home from "./Home";
-import Results from "./Results";
-import BlastResults from "./BlastResults";
-import BatchResults from "./BatchResults";
-import Kinase_Disease from "./Kinase_Disease";
-import KinaseTissue from "./KinaseTissue";
-import Tutorial from "./Tutorial";
-import Download from "./Download";
-import Contact from "./Contact";
-import ApiDocs from "./ApiDocs";
+// Everything else loads its own code only when a user actually visits it,
+// instead of every page (incl. Home) downloading heavy libraries like
+// Plotly/D3/NGL up front. This is what was making every page load slow.
+const Results = lazy(() => import("./Results"));
+const BlastResults = lazy(() => import("./BlastResults"));
+const BatchResults = lazy(() => import("./BatchResults"));
+const Kinase_Disease = lazy(() => import("./Kinase_Disease"));
+const KinaseTissue = lazy(() => import("./KinaseTissue"));
+const Tutorial = lazy(() => import("./Tutorial"));
+const Download = lazy(() => import("./Download"));
+const Contact = lazy(() => import("./Contact"));
+const ApiDocs = lazy(() => import("./ApiDocs"));
+
+const PageLoading = () => (
+  <div style={{ padding: 40, textAlign: "center", color: "#456" }}>Loading&hellip;</div>
+);
 
 /* =========================
   Helpers
@@ -219,13 +227,15 @@ function GlobalKPSPage() {
           </div>
         </div>
 
-        <div style={{ fontSize: "0.82rem", color: "#5a6b72", marginBottom: 10, lineHeight: 1.5 }}>
-          <strong>Group / Family / Subfamily</strong> follow the Manning kinase classification.{" "}
-          <strong>Tier (Priority)</strong> reflects the global KPS:{" "}
-          <strong>Tier 1</strong> ≥ 0.65 (high priority),{" "}
-          <strong>Tier 2</strong> 0.45–0.65 (emerging),{" "}
-          <strong>Tier 3</strong> &lt; 0.45 (exploratory). Click the{" "}
-          <strong>KPS Score</strong> header to sort.
+        <div style={{ fontSize: "0.82rem", color: "#5a6b72", marginBottom: 10, lineHeight: 1.6 }}>
+          Kinases follow the <strong>Manning classification</strong> (Manning et al., Science 2002), a three-level hierarchy:
+          <ul style={{ margin: "6px 0 8px 0", paddingLeft: 20 }}>
+            <li><strong>Group</strong> — the broad evolutionary class the kinase belongs to (e.g. TK = tyrosine kinases, CMGC, AGC, CAMK, STE, CK1, TKL, or "Atypical")</li>
+            <li><strong>Family</strong> — the kinase family within that group (e.g. EGFR, SRC, CDK)</li>
+            <li><strong>Subfamily</strong> — a finer subdivision within the family, where one exists</li>
+            <li><strong>Tier (Priority)</strong> — reflects the global KPS: <strong>Tier 1</strong> ≥ 0.65 (high priority), <strong>Tier 2</strong> 0.45–0.65 (emerging), <strong>Tier 3</strong> &lt; 0.45 (exploratory). Tiers are prioritisation bands, not clinical classifications.</li>
+          </ul>
+          Click the <strong>KPS Score</strong> header to sort.
         </div>
 
         {drawerOpen && (
@@ -306,21 +316,21 @@ function GlobalKPSPage() {
           </div>
         )}
 
-        <div style={{ overflowX: "auto", overflowY: "auto", maxHeight: "75vh" }}>
-          <table style={{ width: "100%", borderCollapse: "collapse", fontSize: "0.95rem", border: "1.5px solid #9fb8c2" }}>
+        <div style={{ overflowX: showAll ? "visible" : "auto", overflowY: "auto", maxHeight: "75vh" }}>
+          <table style={{ width: "100%", borderCollapse: "collapse", fontSize: "0.92rem", border: "1.5px solid #9fb8c2", tableLayout: "fixed" }}>
             <thead style={{ position: "sticky", top: 0, background: "#cfeefb", color: "#052934", fontWeight: 700, zIndex: 2 }}>
               <tr>
-                <th style={{ textAlign: "left", padding: "12px 14px", width: 48, borderRight: "1px solid #c7dfe6" }}>S. No.</th>
-                <th style={{ textAlign: "left", padding: "12px 14px", width: 110, borderRight: "1px solid #c7dfe6" }}>UniProt ID</th>
-                <th style={{ textAlign: "left", padding: "12px 14px", width: 100, borderRight: "1px solid #c7dfe6" }}>Gene Symbol</th>
-                <th style={{ textAlign: "left", padding: "12px 14px", minWidth: 420, borderRight: "1px solid #c7dfe6" }}>Protein</th>
-                <th title="Manning kinase group (e.g. TK, CMGC, AGC, CAMK)" style={{ textAlign: "left", padding: "12px 14px", width: 90, borderRight: "1px solid #c7dfe6", cursor: "help" }}>Group</th>
-                <th title="Kinase family within the Manning group" style={{ textAlign: "left", padding: "12px 14px", width: 90, borderRight: "1px solid #c7dfe6", cursor: "help" }}>Family</th>
-                <th title="Kinase subfamily within the family" style={{ textAlign: "left", padding: "12px 14px", width: 90, borderRight: "1px solid #c7dfe6", cursor: "help" }}>Subfamily</th>
-                <th style={{ textAlign: "left", padding: "12px 14px", width: 80, borderRight: "1px solid #c7dfe6" }}>PDB ID</th>
-                <th onClick={() => setSortDir((d) => (d === "asc" ? "desc" : "asc"))} title="Kinase Prioritisation Score (0–1). Click to sort." style={{ textAlign: "right", padding: "12px 14px", width: 110, borderRight: "1px solid #c7dfe6", cursor: "pointer", userSelect: "none" }}>KPS Score {sortDir === "asc" ? "▲" : "▼"}</th>
-                <th style={{ textAlign: "left", padding: "12px 14px", width: 140, borderRight: "1px solid #c7dfe6" }}>Best Disease</th>
-                <th title="Priority tier from global KPS: Tier 1 ≥ 0.65, Tier 2 0.45–0.65, Tier 3 < 0.45" style={{ textAlign: "left", padding: "12px 14px", width: 140, cursor: "help" }}>Tier (Priority)</th>
+                <th style={{ textAlign: "left", padding: "12px 14px", width: "4%", borderRight: "1px solid #c7dfe6" }}>S. No.</th>
+                <th style={{ textAlign: "left", padding: "12px 14px", width: "8%", borderRight: "1px solid #c7dfe6" }}>UniProt ID</th>
+                <th style={{ textAlign: "left", padding: "12px 14px", width: "7%", borderRight: "1px solid #c7dfe6" }}>Gene Symbol</th>
+                <th style={{ textAlign: "left", padding: "12px 14px", width: "26%", whiteSpace: "normal", wordBreak: "break-word", borderRight: "1px solid #c7dfe6" }}>Protein</th>
+                <th title="Manning kinase group (e.g. TK, CMGC, AGC, CAMK)" style={{ textAlign: "left", padding: "12px 14px", width: "7%", borderRight: "1px solid #c7dfe6", cursor: "help" }}>Group</th>
+                <th title="Kinase family within the Manning group" style={{ textAlign: "left", padding: "12px 14px", width: "7%", borderRight: "1px solid #c7dfe6", cursor: "help" }}>Family</th>
+                <th title="Kinase subfamily within the family" style={{ textAlign: "left", padding: "12px 14px", width: "6%", borderRight: "1px solid #c7dfe6", cursor: "help" }}>Subfamily</th>
+                <th style={{ textAlign: "left", padding: "12px 14px", width: "6%", borderRight: "1px solid #c7dfe6" }}>PDB ID</th>
+                <th onClick={() => setSortDir((d) => (d === "asc" ? "desc" : "asc"))} title="Kinase Prioritisation Score (0–1). Click to sort." style={{ textAlign: "right", padding: "12px 14px", width: "8%", borderRight: "1px solid #c7dfe6", cursor: "pointer", userSelect: "none" }}>KPS Score {sortDir === "asc" ? "▲" : "▼"}</th>
+                <th style={{ textAlign: "left", padding: "12px 14px", width: "10%", borderRight: "1px solid #c7dfe6" }}>Best Disease</th>
+                <th title="Priority tier from global KPS: Tier 1 ≥ 0.65, Tier 2 0.45–0.65, Tier 3 < 0.45" style={{ textAlign: "left", padding: "12px 14px", width: "11%", cursor: "help" }}>Tier (Priority)</th>
               </tr>
             </thead>
             <tbody>
@@ -332,7 +342,7 @@ function GlobalKPSPage() {
                     <td style={{ padding: "10px 12px", borderRight: "1px solid #e6eef3", borderBottom: "1px solid #e6eef3" }}>{idx}</td>
                     <td style={{ padding: "10px 12px", borderRight: "1px solid #e6eef3", borderBottom: "1px solid #e6eef3" }}><a href={`/results?uniprot_id=${r.uniprot}`}>{r.uniprot}</a></td>
                     <td style={{ padding: "10px 12px", borderRight: "1px solid #e6eef3", borderBottom: "1px solid #e6eef3" }}>{r.gene}</td>
-                    <td style={{ padding: "10px 12px", borderRight: "1px solid #e6eef3", borderBottom: "1px solid #e6eef3" }}>{r.protein}</td>
+                    <td style={{ padding: "10px 12px", whiteSpace: "normal", wordBreak: "break-word", borderRight: "1px solid #e6eef3", borderBottom: "1px solid #e6eef3" }}>{r.protein}</td>
                     <td style={{ padding: "10px 12px", width: 90, borderRight: "1px solid #e6eef3", borderBottom: "1px solid #e6eef3" }}>{r.group}</td>
                     <td style={{ padding: "10px 12px", width: 90, borderRight: "1px solid #e6eef3", borderBottom: "1px solid #e6eef3" }}>{r.family}</td>
                     <td style={{ padding: "10px 12px", width: 90, borderRight: "1px solid #e6eef3", borderBottom: "1px solid #e6eef3" }}>{r.subfamily}</td>
@@ -365,28 +375,30 @@ function GlobalKPSPage() {
 
 export default function AppRouter() {
   return (
-    <Routes>
-      <Route path="/" element={<Home />} />
-      <Route path="/results" element={<Results />} />
-      <Route path="/blast-results" element={<BlastResults />} />
-      <Route path="/batch-results" element={<BatchResults />} />
-      <Route
-        path="/kinase_disease"
-        element={<Kinase_Disease />}
-      />
-      <Route
-        path="/kinase_tissue"
-        element={<KinaseTissue />}
-      />
-      <Route
-        path="/global-kps"
-        element={<GlobalKPSPage />}
-      />
-      <Route path="/tutorial" element={<Tutorial />} />
-      <Route path="/tutorial/:page" element={<Tutorial />} />
-      <Route path="/download" element={<Download />} />
-      <Route path="/contact" element={<Contact />} />
-      <Route path="/rest-api" element={<ApiDocs />} />
-    </Routes>
+    <Suspense fallback={<PageLoading />}>
+      <Routes>
+        <Route path="/" element={<Home />} />
+        <Route path="/results" element={<Results />} />
+        <Route path="/blast-results" element={<BlastResults />} />
+        <Route path="/batch-results" element={<BatchResults />} />
+        <Route
+          path="/kinase_disease"
+          element={<Kinase_Disease />}
+        />
+        <Route
+          path="/kinase_tissue"
+          element={<KinaseTissue />}
+        />
+        <Route
+          path="/global-kps"
+          element={<GlobalKPSPage />}
+        />
+        <Route path="/tutorial" element={<Tutorial />} />
+        <Route path="/tutorial/:page" element={<Tutorial />} />
+        <Route path="/download" element={<Download />} />
+        <Route path="/contact" element={<Contact />} />
+        <Route path="/rest-api" element={<ApiDocs />} />
+      </Routes>
+    </Suspense>
   );
 }

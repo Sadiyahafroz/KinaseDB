@@ -57,9 +57,13 @@ const KinaseTissue = () => {
   const [insight,         setInsight]         = useState(null);
   const [kinaseMeta,      setKinaseMeta]      = useState({});
   const [cancerAnno,      setCancerAnno]      = useState({});
+  const [signaling,       setSignaling]       = useState({});
+  const [tblSort,         setTblSort]         = useState({ col: "pct", asc: false });
+  const [showScatter,     setShowScatter]     = useState(true);
 
   const barRef     = useRef(null);
   const heatmapRef = useRef(null);
+  const scatterRef = useRef(null);
 
   /* -- kinase classification (group/family/tier) for the summary table ---- */
   useEffect(() => {
@@ -71,7 +75,7 @@ const KinaseTissue = () => {
         const m = {};
         (Array.isArray(rows) ? rows : []).forEach((r) => {
           const g = String(r.gene_symbol || "").toUpperCase();
-          if (g) m[g] = { group: r.group || "", family: r.family || "", tier: r.tier_number || r.tier || "" };
+          if (g) m[g] = { group: r.group || "", family: r.family || "", tier: r.tier_number || r.tier || "", uniprot: r.uniprot_id || "" };
         });
         setKinaseMeta(m);
       })
@@ -83,6 +87,14 @@ const KinaseTissue = () => {
     fetch("/cancer_annotations.json")
       .then((r) => (r.ok ? r.json() : {}))
       .then((j) => setCancerAnno(j || {}))
+      .catch(() => {});
+  }, []);
+
+  /* -- Reactome signaling context (pathways), keyed by UniProt accession -- */
+  useEffect(() => {
+    fetch("/signaling_context.json")
+      .then((r) => (r.ok ? r.json() : {}))
+      .then((j) => setSignaling(j || {}))
       .catch(() => {});
   }, []);
 
@@ -182,12 +194,13 @@ const KinaseTissue = () => {
 
   /* -- 5. downloads ------------------------------------------------------ */
   const downloadPlot = async (type) => {
-    const ref = type === "bar" ? barRef : heatmapRef;
+    const ref = type === "bar" ? barRef : type === "scatter" ? scatterRef : heatmapRef;
     if (!ref.current?.el) return;
+    const dims = { bar: [1400, 700], scatter: [1200, 800], heatmap: [1200, 900] }[type] || [1200, 800];
     await Plotly.downloadImage(ref.current.el, {
       format: "png",
-      width: type === "bar" ? 1400 : 1200,
-      height: type === "bar" ? 700 : 900,
+      width: dims[0],
+      height: dims[1],
       filename: `${type}_${selectedTissue}_${selectedCellType}`,
     });
   };
@@ -267,15 +280,117 @@ const KinaseTissue = () => {
     if (!t) return [];
     const xArr = t.x || [];
     const yArr = t.y || [];
-    // gene names are the non-numeric axis; expression values the numeric one
+    // Server encodes: x = gene names, y = % expressing cells, marker.color = mean expression.
+    // Fall back gracefully if the numeric axis ever lands on x instead of y.
     const xIsNum = xArr.length > 0 && typeof xArr[0] === "number";
     const names = xIsNum ? yArr : xArr;
-    const values = xIsNum ? xArr : yArr;
-    const arr = names.map((n, i) => ({ gene: String(n), expr: parseFloat(values[i]) }));
-    arr.sort((a, b) => (b.expr || 0) - (a.expr || 0));
-    return arr;
+    const pctArr = xIsNum ? xArr : yArr;
+    const meanArr = Array.isArray(t.marker?.color) ? t.marker.color : [];
+    const rows = names.map((n, i) => {
+      const g = String(n);
+      const meta = kinaseMeta[g.toUpperCase()] || {};
+      const ca = cancerAnno[g.toUpperCase()] || {};
+      const sig = (meta.uniprot && signaling[meta.uniprot]) || {};
+      // signaling_context.json exists in two schemas; support both:
+      //  - flat:   { pathways: "37", top_pathways: "A; B; C" }
+      //  - nested: { pathways: { count: 37, top: [{ id, name }] } }
+      let nPath = 0, pathList = [];
+      if (sig.pathways && typeof sig.pathways === "object") {
+        nPath = parseInt(sig.pathways.count, 10) || 0;
+        pathList = (sig.pathways.top || []).map((p) => p.name).filter(Boolean);
+      } else {
+        nPath = parseInt(sig.pathways, 10) || 0;
+        const topP = String(sig.top_pathways || "").trim();
+        pathList = topP ? topP.split(";").map((s) => s.trim()).filter(Boolean) : [];
+      }
+      return {
+        gene: g,
+        expr: meanArr.length ? parseFloat(meanArr[i]) : NaN,
+        pct: parseFloat(pctArr[i]),
+        group: meta.group || "", family: meta.family || "", tier: meta.tier || "",
+        driver: ca.intogen !== undefined ? ca.intogen : CANCER_DRIVERS.has(g.toUpperCase()),
+        hot: ca.cosmic_hotspot || 0,
+        nPath,
+        pathways: pathList,
+      };
+    });
+    const dir = tblSort.asc ? 1 : -1;
+    rows.sort((a, b) => {
+      const av = a[tblSort.col], bv = b[tblSort.col];
+      if (typeof av === "string" || typeof bv === "string") return dir * String(av).localeCompare(String(bv));
+      return dir * ((av || 0) - (bv || 0));
+    });
+    return rows;
   })();
+
+  /* -- 2D scatter (Reviewer 3.5c): breadth (% expressing) vs magnitude (mean expr) --
+     One point per kinase, coloured by KPS priority tier so reviewers can see, e.g.,
+     kinases expressed in many cells but at low level vs. few cells at high level.   */
+  const scatterData = (() => {
+    if (!topKinases.length) return null;
+    const tierStyle = {
+      "1": { name: "Tier 1 (High priority)", color: "#d1495b" },
+      "2": { name: "Tier 2 (Emerging)",      color: "#e8842c" },
+      "3": { name: "Tier 3 (Exploratory)",   color: "#2e86ab" },
+      "":  { name: "Unclassified",           color: "#9aa7ad" },
+    };
+    // label only the most notable points (top 6 by mean expression) to avoid clutter
+    const labelSet = new Set(
+      [...topKinases].filter((k) => !isNaN(k.expr)).sort((a, b) => b.expr - a.expr).slice(0, 6).map((k) => k.gene)
+    );
+    const groups = {};
+    topKinases.forEach((k) => {
+      if (isNaN(k.expr) || isNaN(k.pct)) return;
+      const key = ["1", "2", "3"].includes(String(k.tier)) ? String(k.tier) : "";
+      (groups[key] ||= []).push(k);
+    });
+    return ["1", "2", "3", ""].filter((key) => groups[key]?.length).map((key) => {
+      const pts = groups[key];
+      return {
+        type: "scatter",
+        mode: "markers+text",
+        name: tierStyle[key].name,
+        x: pts.map((k) => k.expr),
+        y: pts.map((k) => k.pct),
+        text: pts.map((k) => (labelSet.has(k.gene) ? k.gene : "")),
+        textposition: "top center",
+        textfont: { size: 10, color: "#334" },
+        customdata: pts.map((k) => [k.gene, k.tier ? `Tier ${k.tier}` : "Unclassified"]),
+        hovertemplate:
+          "<b>%{customdata[0]}</b><br>Mean expr: %{x:.2f}<br>%% expressing: %{y:.1f}%%<br>%{customdata[1]}<extra></extra>",
+        marker: { size: 10, color: tierStyle[key].color, opacity: 0.82, line: { width: 0.5, color: "#fff" } },
+      };
+    });
+  })();
+
+  const scatterLayout = {
+    autosize: true,
+    height: 560,
+    margin: { t: 120, b: 70, l: 80, r: 40 },
+    title: {
+      text: `<b>Expression breadth vs. magnitude</b><br><span style="font-size:13px;color:#64748b">${selectedCellType} • ${prettyTissue} • each point is one kinase</span>`,
+      x: 0.5, xanchor: "center", y: 0.97, yanchor: "top",
+      font: { size: 16, color: "#1e3a5f" },
+    },
+    xaxis: { title: { text: "Mean expression (log2, non-zero cells)", font: { size: 13 } }, zeroline: false, gridcolor: "#e6eef3" },
+    yaxis: { title: { text: "% of cells expressing", font: { size: 13 } }, zeroline: false, gridcolor: "#e6eef3" },
+    legend: { orientation: "h", y: -0.18, x: 0.5, xanchor: "center" },
+    paper_bgcolor: "#ffffff",
+    plot_bgcolor: "#f8fbfe",
+    hovermode: "closest",
+  };
+
   const thTd = { textAlign: "left", padding: "8px 12px", borderBottom: "1px solid #e6eef3", borderRight: "1px solid #eef3f6" };
+  // clickable sortable header; string columns default A->Z, numeric default high->low
+  const sortableTh = (col, label, extra, tip) => (
+    <th
+      title={tip}
+      onClick={() => setTblSort((s) => ({ col, asc: s.col === col ? !s.asc : ["gene", "group", "family"].includes(col) }))}
+      style={{ ...thTd, cursor: "pointer", userSelect: "none", ...(extra || {}) }}
+    >
+      {label}{tblSort.col === col ? (tblSort.asc ? " ▲" : " ▼") : " ⇅"}
+    </th>
+  );
 
   return (
     <div className="kt-container container">
@@ -421,6 +536,44 @@ const KinaseTissue = () => {
               </section>
             )}
 
+            {/* 2D scatter: breadth vs magnitude (Reviewer 3.5c) */}
+            {scatterData && scatterData.length > 0 && (
+              <section className="kt-plot-section">
+                <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", flexWrap: "wrap", gap: 8 }}>
+                  <h3 className="kt-plot-heading" style={{ margin: 0 }}>Expression scatter &mdash; breadth vs. magnitude</h3>
+                  <div style={{ display: "flex", gap: 8 }}>
+                    {showScatter && (
+                      <button className="kt-download-btn" onClick={() => downloadPlot("scatter")}>
+                        Download scatter (PNG)
+                      </button>
+                    )}
+                    <button className="kt-download-btn" onClick={() => setShowScatter((v) => !v)}>
+                      {showScatter ? "Hide scatter" : "Show scatter"}
+                    </button>
+                  </div>
+                </div>
+                <p className="kt-plot-subheading">
+                  Each point is one of the top kinases, plotted by how <em>broadly</em> it is expressed
+                  (% of cells, y-axis) against how <em>strongly</em> it is expressed where detected
+                  (mean expression, x-axis). Points are coloured by KPS priority tier. Kinases in the
+                  upper-right are both widely and highly expressed in this cell type; the top six by mean
+                  expression are labelled.
+                </p>
+                {showScatter && (
+                  <div className="kt-plot-wrapper">
+                    <Plot
+                      ref={scatterRef}
+                      data={scatterData}
+                      layout={scatterLayout}
+                      config={{ responsive: true, displayModeBar: true, displaylogo: false }}
+                      style={{ width: "100%", minHeight: 520 }}
+                      useResizeHandler
+                    />
+                  </div>
+                )}
+              </section>
+            )}
+
             {/* Classification & cancer-target table (Reviewer 3.5) */}
             {topKinases.length > 0 && (
               <section className="kt-plot-section">
@@ -428,38 +581,53 @@ const KinaseTissue = () => {
                 <p className="kt-plot-subheading">
                   Manning classification, KPS priority tier, and cancer evidence from two independent sources
                   (IntOGen 2024 driver status and COSMIC somatic-mutation hotspots) for the most-expressed
-                  kinases in this context.
+                  kinases in this context. <em>Click any column header to sort — e.g. by Group or Family to
+                  cluster related kinases together.</em>
                 </p>
                 <div style={{ overflowX: "auto" }}>
                   <table style={{ width: "100%", borderCollapse: "collapse", fontSize: "0.9rem", border: "1px solid #cfe0e7" }}>
                     <thead>
                       <tr style={{ background: "#cfeefb", color: "#052934", fontWeight: 700 }}>
                         <th style={thTd}>#</th>
-                        <th style={thTd}>Gene</th>
-                        <th style={{ ...thTd, textAlign: "right" }}>Mean expr.</th>
-                        <th style={thTd} title="Manning kinase group">Group</th>
-                        <th style={thTd}>Family</th>
-                        <th style={thTd} title="KPS priority tier">KPS Tier</th>
-                        <th style={thTd} title="Listed as a driver in the IntOGen 2024 cancer-driver compendium">IntOGen driver</th>
-                        <th style={{ ...thTd, textAlign: "right" }} title="Somatic mutations at the single most-mutated residue in COSMIC (recurrent hotspot; e.g. BRAF V600)">COSMIC hotspot</th>
+                        {sortableTh("gene", "Gene")}
+                        {sortableTh("pct", "% expr.", { textAlign: "right" }, "Percentage of cells of this type that detectably express the kinase")}
+                        {sortableTh("expr", "Mean expr.", { textAlign: "right" }, "Mean expression (log2) among cells that express the kinase")}
+                        {sortableTh("group", "Group", null, "Manning kinase group — click to group by")}
+                        {sortableTh("family", "Family", null, "Kinase family — click to group by")}
+                        {sortableTh("tier", "KPS Tier", null, "KPS priority tier")}
+                        {sortableTh("nPath", "Related pathways", { textAlign: "left" }, "Number of Reactome pathways this kinase participates in; hover a cell for the top pathways")}
+                        {sortableTh("driver", "IntOGen driver", null, "Cancer driver in the IntOGen 2024 compendium")}
+                        {sortableTh("hot", "COSMIC hotspot", { textAlign: "right" }, "Somatic mutations at the single most-mutated residue in COSMIC (e.g. BRAF V600)")}
                       </tr>
                     </thead>
                     <tbody>
                       {topKinases.map((k, i) => {
-                        const meta = kinaseMeta[k.gene.toUpperCase()] || {};
-                        const ca = cancerAnno[k.gene.toUpperCase()] || {};
-                        const driver = ca.intogen !== undefined ? ca.intogen : CANCER_DRIVERS.has(k.gene.toUpperCase());
-                        const hot = ca.cosmic_hotspot || 0;
+                        const driver = k.driver;
+                        const hot = k.hot;
                         return (
                           <tr key={k.gene} style={{ background: i % 2 ? "#f7fbfd" : "#fff" }}>
                             <td style={thTd}>{i + 1}</td>
                             <td style={{ ...thTd, fontWeight: 600 }}>
                               <a href={`/results?gene_name=${encodeURIComponent(k.gene)}`} style={{ textDecoration: "none" }}>{k.gene}</a>
                             </td>
+                            <td style={{ ...thTd, textAlign: "right" }}>{isNaN(k.pct) ? "-" : `${k.pct.toFixed(1)}%`}</td>
                             <td style={{ ...thTd, textAlign: "right" }}>{isNaN(k.expr) ? "-" : k.expr.toFixed(2)}</td>
-                            <td style={thTd}>{meta.group || "-"}</td>
-                            <td style={thTd}>{meta.family || "-"}</td>
-                            <td style={thTd}>{meta.tier ? `Tier ${meta.tier}` : "-"}</td>
+                            <td style={thTd}>{k.group || "-"}</td>
+                            <td style={thTd}>{k.family || "-"}</td>
+                            <td style={thTd}>{k.tier ? `Tier ${k.tier}` : "-"}</td>
+                            <td style={{ ...thTd, maxWidth: 280 }}>
+                              {k.nPath > 0 ? (
+                                <span title={k.pathways.join("\n")}>
+                                  <span style={{ fontSize: "0.74rem", fontWeight: 700, color: "#0b5563", background: "#d7f0f7", padding: "1px 7px", borderRadius: 10, marginRight: 6 }}>{k.nPath}</span>
+                                  <span style={{ color: "#456", fontSize: "0.82rem" }}>
+                                    {k.pathways.slice(0, 2).join("; ")}
+                                    {k.pathways.length > 2 ? ` +${k.pathways.length - 2} more` : ""}
+                                  </span>
+                                </span>
+                              ) : (
+                                <span style={{ color: "#9aa" }}>&mdash;</span>
+                              )}
+                            </td>
                             <td style={thTd}>
                               {driver ? (
                                 <span style={{ fontSize: "0.76rem", fontWeight: 600, color: "#a3272d", background: "#fbe4e4", padding: "2px 8px", borderRadius: 10 }}>Yes</span>
@@ -484,6 +652,7 @@ const KinaseTissue = () => {
                 </div>
                 <div style={{ fontSize: "0.78rem", color: "#5a6b72", marginTop: 6, lineHeight: 1.5 }}>
                   Group / Family follow the Manning kinase classification. KPS Tier: 1 (high priority) / 2 (emerging) / 3 (exploratory).
+                  Related pathways = number of Reactome pathways the kinase participates in (hover to see the top pathways).
                   IntOGen driver = listed as a cancer driver in the IntOGen (2024) compendium.
                   COSMIC hotspot = number of somatic mutations at the single most-mutated residue in COSMIC (a recurrent hotspot, e.g. BRAF V600 ≈ 4,076); a dash means no strong recurrent hotspot. A dash in either column does not imply the kinase lacks a cancer role.
                 </div>
