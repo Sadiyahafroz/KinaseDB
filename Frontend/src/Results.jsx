@@ -417,21 +417,27 @@ function Results() {
       try { component.removeRepresentation(surfaceReprRefs.current[stageType]); } catch (e) { /* ignore */ }
       surfaceReprRefs.current[stageType] = null;
     }
-    // Experimental pocket highlight (RCSB models only; resolvePocketString returns null otherwise)
-    if (pocketReprRefs.current[stageType]) {
-      try { component.removeRepresentation(pocketReprRefs.current[stageType]); } catch (e) { /* ignore */ }
-      pocketReprRefs.current[stageType] = null;
-    }
+    // Experimental pocket highlight (RCSB models only; resolvePocketString returns null otherwise).
+    // Built ONCE per component and then just visibility-toggled thereafter (same pattern as the
+    // functional-site reps above) -- NGL's surface geometry is computed asynchronously, and
+    // destroying + re-adding the representation on every toggle unreliably lost that computation
+    // on the 2nd+ enable, leaving showPocketHighlight=true with nothing actually drawn.
     if (showPocketHighlight) {
-      const pocketString = resolvePocketString(pdbPath);
-      if (pocketString) {
-        try {
-          const selectionString = parsePocketToNGLSelection(pocketString);
-          if (selectionString) {
-            pocketReprRefs.current[stageType] = component.addRepresentation("surface", { sele: selectionString, color: "blue", opacity: 0.5, surfaceType: "mesh", wireframe: true });
-          }
-        } catch (error) { console.warn("Error parsing pocket residues:", error); }
+      if (pocketReprRefs.current[stageType]) {
+        try { pocketReprRefs.current[stageType].setVisibility(true); } catch (e) { /* ignore */ }
+      } else {
+        const pocketString = resolvePocketString(pdbPath);
+        if (pocketString) {
+          try {
+            const selectionString = parsePocketToNGLSelection(pocketString);
+            if (selectionString) {
+              pocketReprRefs.current[stageType] = component.addRepresentation("surface", { sele: selectionString, color: "blue", opacity: 0.5, surfaceType: "mesh", wireframe: true, visible: true });
+            }
+          } catch (error) { console.warn("Error parsing pocket residues:", error); }
+        }
       }
+    } else if (pocketReprRefs.current[stageType]) {
+      try { pocketReprRefs.current[stageType].setVisibility(false); } catch (e) { /* ignore */ }
     }
     requestRenderFor(stageType);
   };
