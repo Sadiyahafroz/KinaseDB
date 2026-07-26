@@ -62,6 +62,8 @@ export default function KpsWeightExplorer() {
   const [search, setSearch] = useState("");
   const [showAll, setShowAll] = useState(false);
   const [page, setPage] = useState(1);
+  const [sortCol, setSortCol] = useState("yours");
+  const [sortAsc, setSortAsc] = useState(false);
   const PAGE_SIZE = 25;
 
   /* ---------- load static data ---------- */
@@ -171,10 +173,46 @@ export default function KpsWeightExplorer() {
     );
   }, [ranked, search]);
 
-  const totalPages = Math.max(1, Math.ceil(filtered.length / PAGE_SIZE));
+  // Column sort is a separate display order from `rank`/`delta`, which always reflect true
+  // ranking by KPS(yours) vs the published order -- sorting by another column (e.g. Gene) just
+  // reorders the rows on screen, it doesn't recompute what "rank" means.
+  const sortKey = useCallback(
+    (r) => {
+      switch (sortCol) {
+        case "rank": return r.rank;
+        case "delta": return r.delta;
+        case "u": return r.u;
+        case "g": return r.g;
+        case "grp": return r.grp;
+        case "yours": return r.yours;
+        case "released": return r.released ?? -1;
+        case "tier": return tierOf(r.yours);
+        default: return r.rank;
+      }
+    },
+    [sortCol]
+  );
+
+  const sorted = useMemo(() => {
+    const arr = [...filtered];
+    arr.sort((a, b) => {
+      const av = sortKey(a), bv = sortKey(b);
+      const cmp = typeof av === "string" ? av.localeCompare(bv) : av - bv;
+      return sortAsc ? cmp : -cmp;
+    });
+    return arr;
+  }, [filtered, sortKey, sortAsc]);
+
+  const toggleSort = (col) => {
+    setSortCol((prev) => col);
+    setSortAsc((prev) => (sortCol === col ? !prev : ["u", "g", "grp", "tier"].includes(col)));
+    setPage(1);
+  };
+
+  const totalPages = Math.max(1, Math.ceil(sorted.length / PAGE_SIZE));
   const pageRows = showAll
-    ? filtered
-    : filtered.slice((page - 1) * PAGE_SIZE, page * PAGE_SIZE);
+    ? sorted
+    : sorted.slice((page - 1) * PAGE_SIZE, page * PAGE_SIZE);
 
   /* ---------- weight normalisation display ---------- */
   const normPct = useMemo(() => {
@@ -212,7 +250,7 @@ export default function KpsWeightExplorer() {
       `# weights: ${ALL_COMPS.map((c) => `${c}=${weights[c]}`).join(" ")}`,
       head.join(","),
     ];
-    filtered.forEach((r) => {
+    sorted.forEach((r) => {
       lines.push(
         [
           r.rank,
@@ -232,7 +270,7 @@ export default function KpsWeightExplorer() {
     a.download = `kps_reweighted_${diseaseId || "global"}.csv`;
     a.click();
     URL.revokeObjectURL(a.href);
-  }, [data, weights, diseaseId, filtered]);
+  }, [data, weights, diseaseId, sorted]);
 
   const isDefault = useMemo(() => {
     if (!data || !weights) return true;
@@ -385,14 +423,14 @@ export default function KpsWeightExplorer() {
         <table style={{ width: "100%", borderCollapse: "collapse", fontSize: "0.92rem", border: "1.5px solid #9fb8c2" }}>
           <thead style={{ position: "sticky", top: 0, background: "#cfeefb", color: "#052934", fontWeight: 700, zIndex: 2 }}>
             <tr>
-              <th style={th(56, "left")}>Rank</th>
-              <th style={th(70, "center")} title="Rank change vs the published default weights">Δ</th>
-              <th style={th(110, "left")}>UniProt</th>
-              <th style={th(110, "left")}>Gene</th>
-              <th style={th(80, "left")} title="Manning kinase group">Group</th>
-              <th style={th(120, "right")} title="KPS under your weights">KPS (yours)</th>
-              <th style={th(120, "right")} title="Published KPS (default weights)">KPS (default)</th>
-              <th style={th(160, "left")}>Tier (your weights)</th>
+              {sortTh("rank", "Rank", 56, "left", sortCol, sortAsc, toggleSort)}
+              {sortTh("delta", "Δ", 70, "center", sortCol, sortAsc, toggleSort, "Rank change vs the published default weights (— = no change yet at these weights)")}
+              {sortTh("u", "UniProt", 110, "left", sortCol, sortAsc, toggleSort)}
+              {sortTh("g", "Gene", 110, "left", sortCol, sortAsc, toggleSort)}
+              {sortTh("grp", "Group", 80, "left", sortCol, sortAsc, toggleSort, "Manning kinase group")}
+              {sortTh("yours", "KPS (yours)", 120, "right", sortCol, sortAsc, toggleSort, "KPS under your weights")}
+              {sortTh("released", "KPS (default)", 120, "right", sortCol, sortAsc, toggleSort, "Published KPS (default weights)")}
+              {sortTh("tier", "Tier (your weights)", 160, "left", sortCol, sortAsc, toggleSort)}
             </tr>
           </thead>
           <tbody>
@@ -468,6 +506,22 @@ function th(width, align) {
     borderRight: "1px solid #c7dfe6",
     whiteSpace: "nowrap",
   };
+}
+function sortTh(col, label, width, align, sortCol, sortAsc, onSort, hint) {
+  const active = sortCol === col;
+  return (
+    <th
+      key={col}
+      style={{ ...th(width, align), cursor: "pointer", userSelect: "none" }}
+      title={hint || `Click to sort by ${label}`}
+      onClick={() => onSort(col)}
+    >
+      {label}
+      <span style={{ display: "inline-block", width: 12, color: active ? "#052934" : "#aab8c0" }}>
+        {active ? (sortAsc ? " ▲" : " ▼") : ""}
+      </span>
+    </th>
+  );
 }
 function td(align = "left") {
   return {
