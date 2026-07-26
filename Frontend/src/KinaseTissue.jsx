@@ -584,6 +584,30 @@ const KinaseTissue = () => {
                   kinases in this context. <em>Click any column header to sort — e.g. by Group or Family to
                   cluster related kinases together.</em>
                 </p>
+                <div
+                  style={{
+                    background: "#f7fbfd",
+                    border: "1px solid #dbe6ec",
+                    borderRadius: 8,
+                    padding: "10px 14px",
+                    margin: "6px 0 12px",
+                    fontSize: "0.8rem",
+                    color: "#3a4b52",
+                  }}
+                >
+                  <strong style={{ color: "#0b4a63" }}>What each column means:</strong>
+                  <ul style={{ margin: "6px 0 0", paddingLeft: 18, columns: "2 260px", columnGap: 24 }}>
+                    <li><strong>% expr.</strong> — percentage of cells of this type that detectably express the kinase.</li>
+                    <li><strong>Mean expr.</strong> — mean expression (log2) among cells that express the kinase.</li>
+                    <li><strong>Kinase type</strong> — Tyrosine / Serine-Threonine / Lipid kinase, from the UniProt recommended name and Manning classification.</li>
+                    <li><strong>Group</strong> — Manning kinase group (e.g. TK, CMGC, CAMK).</li>
+                    <li><strong>Family</strong> — Manning kinase family within that group.</li>
+                    <li><strong>KPS Tier</strong> — Kinase Prioritisation Score priority tier (1 = high priority, 3 = exploratory).</li>
+                    <li><strong>Related pathways</strong> — number of Reactome pathways this kinase participates in; hover a cell for the top pathways.</li>
+                    <li><strong>IntOGen driver</strong> — whether the kinase is a cancer driver in the IntOGen 2024 compendium.</li>
+                    <li><strong>COSMIC hotspot</strong> — somatic mutation count at the single most-mutated residue in COSMIC (e.g. BRAF V600).</li>
+                  </ul>
+                </div>
                 <div style={{ overflowX: "auto" }}>
                   <table style={{ width: "100%", borderCollapse: "collapse", fontSize: "0.9rem", border: "1px solid #cfe0e7" }}>
                     <thead>

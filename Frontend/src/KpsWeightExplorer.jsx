@@ -17,6 +17,21 @@ import React, { useEffect, useMemo, useState, useCallback } from "react";
 
 const ALL_COMPS = ["DAS", "DDE", "TSS", "HES", "DTS", "NCS", "SDS", "SPS"];
 
+// Full names and plain-language meaning of each component, grounded in the same source used to
+// build kps_explorer_data.json (componentLabels) and the manuscript's Methods text. DAS/DDE/HES
+// are disease-specific evidence (computed for a given kinase-disease pair) and have no value
+// outside a chosen disease context; TSS/DTS/NCS/SDS/SPS are kinase-level and always present.
+const COMPONENT_GLOSSARY = [
+  { c: "DAS", name: "Disease Association Score", scope: "disease-specific", desc: "Strength of association between the kinase and the selected disease, from Open Targets." },
+  { c: "DDE", name: "Disease Differential Expression", scope: "disease-specific", desc: "How differentially expressed the kinase is in the selected disease versus normal tissue." },
+  { c: "TSS", name: "Tissue Specificity Score", scope: "kinase-level", desc: "How tissue-restricted the kinase's expression is (Tau statistic across GTEx tissues)." },
+  { c: "HES", name: "Healthy-tissue Expression Score", scope: "disease-specific", desc: "Expression of the kinase in the healthy cell type(s) relevant to the selected disease." },
+  { c: "DTS", name: "Drug Tractability Score", scope: "kinase-level", desc: "How tractable the kinase already is to drug development, from existing ChEMBL chemical matter." },
+  { c: "NCS", name: "Network Centrality Score", scope: "kinase-level", desc: "Centrality of the kinase in the curated kinase-substrate interaction network." },
+  { c: "SDS", name: "Structural Druggability Score", scope: "kinase-level", desc: "Druggability of the kinase's predicted/experimental binding pocket, from fpocket structural analysis." },
+  { c: "SPS", name: "Safety Penalty Score", scope: "kinase-level, subtracted", desc: "Essentiality/constraint risk (DepMap gene essentiality + LOEUF); higher SPS lowers the score to flag on-target toxicity risk." },
+];
+
 const GROUPS = [
   {
     title: "Disease evidence",
@@ -64,6 +79,7 @@ export default function KpsWeightExplorer() {
   const [page, setPage] = useState(1);
   const [sortCol, setSortCol] = useState("yours");
   const [sortAsc, setSortAsc] = useState(false);
+  const [showGlossary, setShowGlossary] = useState(true);
   const PAGE_SIZE = 25;
 
   /* ---------- load static data ---------- */
@@ -297,6 +313,50 @@ export default function KpsWeightExplorer() {
         reproduce the published KPS. Choose a disease to activate the disease-evidence components
         (DAS, DDE) and HES, or keep <em>Global</em> for the disease-neutral score.
       </p>
+
+      <button
+        onClick={() => setShowGlossary((s) => !s)}
+        style={{ ...btn(false), marginBottom: 10 }}
+      >
+        {showGlossary ? "Hide" : "Show"} component glossary &amp; Global vs. disease-specific explanation
+      </button>
+
+      {showGlossary && (
+        <div
+          style={{
+            background: "#f7fbfd",
+            border: "1px solid #dbe6ec",
+            borderRadius: 10,
+            padding: "14px 18px",
+            marginBottom: 14,
+            fontSize: "0.84rem",
+            color: "#3a4b52",
+            maxWidth: 1050,
+          }}
+        >
+          <p style={{ marginTop: 0 }}>
+            <strong style={{ color: "#0b4a63" }}>Global vs. disease-specific: </strong>
+            KPS is computed two ways. The <strong>Global</strong> score (the default view) answers
+            "how promising is this kinase in general?" and uses five kinase-level components — TSS,
+            DTS, NCS, SDS, SPS — that don't depend on any particular disease. A{" "}
+            <strong>disease-specific</strong> score (pick one from the dropdown) answers "how
+            promising is this kinase <em>for this disease</em>?" and additionally pulls in three
+            components computed specifically for that kinase-disease pair — DAS, DDE, HES. That's
+            why DAS/DDE/HES have no value, and their sliders are disabled, until a disease is
+            selected: the quantity they measure doesn't exist without a disease to measure it
+            against.
+          </p>
+          <strong style={{ color: "#0b4a63" }}>What each component means:</strong>
+          <ul style={{ margin: "6px 0 0", paddingLeft: 18, columns: "2 320px", columnGap: 24 }}>
+            {COMPONENT_GLOSSARY.map((g) => (
+              <li key={g.c} style={{ marginBottom: 6, breakInside: "avoid" }}>
+                <strong>{g.c}</strong> — {g.name}{" "}
+                <span style={{ color: "#8aa" }}>({g.scope})</span>: {g.desc}
+              </li>
+            ))}
+          </ul>
+        </div>
+      )}
 
       {/* ---------- controls ---------- */}
       <div
