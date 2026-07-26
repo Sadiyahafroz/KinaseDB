@@ -20,13 +20,28 @@ const sections = {
   },
   'global-kps': {
     title: 'Global KPS',
-    img: '/tutorial_screenshots/global-kps/global-kps.png',
+    img: '/tutorial_screenshots/global-kps/kps1.png',
     text: 'The Global KPS page is an overview of pocket scores for the whole kinome. You can filter, sort and search the table to quickly find kinases with interesting pocket scores and jump into their detail pages.'
+  },
+  'kps-explorer': {
+    title: 'KPS Explorer',
+    img: '/tutorial_screenshots/kps-explorer/kpsexplorer1.png',
+    text: 'The KPS Explorer lets you re-weight the 8 evidence components behind the Kinase Prioritisation Score and see the whole kinome re-rank live, with a built-in glossary explaining Global vs. disease-specific scoring and what each component means.'
   },
   search: {
     title: 'Search Results',
     img: '/tutorial_screenshots/search/search1.png',
     text: 'This tutorial focuses on the page you see after a successful search. It shows the selected kinase together with its 3D structure viewer, pocket highlight and related information, so you can visually inspect the binding pocket and download the associated files.'
+  },
+  download: {
+    title: 'Download',
+    img: '/tutorial_screenshots/download/download1.png',
+    text: 'The Download page lets you bulk-download the full curated resource for offline analysis, including kinase annotations, KPS scores, kinase-substrate interactions, disease associations, drug tractability, mutation and variant data, tissue expression, and structural pocket descriptors.'
+  },
+  api: {
+    title: 'API',
+    img: '/tutorial_screenshots/api/api1.png',
+    text: 'The API page documents the public, authentication-free REST API. Every endpoint returns JSON and is grouped by purpose (search and retrieval, KPS scoring, disease associations, and more) with the base URL and example requests shown at the top.'
   }
 };
 

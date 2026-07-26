@@ -2,7 +2,7 @@
   "home": [
     {
       "file": "home1.png",
-      "desc": "Home page: this is the first screen you see when you open KinaseDB. Use the large cards in the middle to open the main tools (Search, BLAST, Batch, Disease, Tissue and Global KPS) with a single click."
+      "desc": "Home page: this is the first screen you see when you open KinaseDB. Search by UniProt ID or gene name directly from the top boxes, or use the large cards below to open the main tools (Search, BLAST, Batch, Disease, Tissue, KPS) with a single click. The KPS menu in the navigation bar groups the Global KPS table and the interactive KPS Weight Explorer together."
     }
   ],
   "disease": [
@@ -23,12 +23,26 @@
     {
       "file": "tissue2.png",
       "desc": "Tissue heatmap: each square shows how a kinase behaves in a particular tissue. Darker or lighter colours indicate stronger or weaker signals; hover a square to read the exact value and names of the kinase and tissue."
+    },
+    {
+      "file": "tissue3.png",
+      "desc": "Expression scatter — breadth vs. magnitude: each point is one kinase in the selected tissue/cell type, plotted by how broadly it is expressed (% of cells, y-axis) against how strongly it is expressed where detected (mean expression, x-axis). Points are coloured by KPS priority tier; kinases in the upper-right are both widely and highly expressed."
+    },
+    {
+      "file": "tissue4.png",
+      "desc": "Classification & cancer-target table: for the most-expressed kinases in this context, shows Manning classification (Group/Family), kinase type (Tyrosine/Serine-Threonine/Lipid), KPS priority tier, Reactome pathway count, and cancer evidence from two independent sources (IntOGen driver status, COSMIC mutation hotspots). A \"What each column means\" box sits directly above the table, and every column header is clickable to sort."
     }
   ],
   "global-kps": [
     {
       "file": "kps1.png",
-      "desc": "Global KPS dashboard: the table lists kinases with their pocket scores. Use the filters and sort buttons at the top of the table to narrow down interesting entries, then click a UniProt ID to open that kinase’s detailed page."
+      "desc": "Global KPS dashboard: the table lists all 559 kinases with their pocket scores, Manning classification and priority tier. An explanation of the Group/Family/Subfamily/Tier hierarchy sits above the table. Use the filters, KPS-range slider and tier checkboxes to narrow down interesting entries, click the KPS Score header to sort, then click a UniProt ID to open that kinase's detailed page."
+    }
+  ],
+  "kps-explorer": [
+    {
+      "file": "kpsexplorer1.png",
+      "desc": "KPS Weight Explorer: lets you re-weight the 8 evidence components behind the Kinase Prioritisation Score and see the whole kinome re-rank live. Click \"Show component glossary\" to read the full name and meaning of each component (DAS, DDE, TSS, HES, DTS, NCS, SDS, SPS) and how Global scoring differs from disease-specific scoring. Choose a disease from the dropdown to activate the disease-specific components (DAS, DDE, HES); every table column is sortable, and Export CSV downloads your current re-weighted ranking."
     }
   ],
   "search": [
@@ -71,6 +85,18 @@
     {
       "file": "search10.png",
       "desc": "Expression heatmap: this plot shows expression patterns of the selected kinase across many cell types or tissues. The color intensity represents mean expression (stronger color means higher average expression) . Hover any point to read exact values, and use the download button to export raw data in csv format for both graphs."
+    }
+  ],
+  "download": [
+    {
+      "file": "download1.png",
+      "desc": "Download Datasets: bulk-download the full curated resource for offline analysis — all 559 kinase annotations, KPS scores with all 8 components, kinase-substrate interactions, disease associations, drug tractability, COSMIC mutations, population variants, tissue expression profiles and structural pocket descriptors. Each row shows the available file format(s); click Download to fetch the dataset directly."
+    }
+  ],
+  "api": [
+    {
+      "file": "api1.png",
+      "desc": "REST API: KinaseDB exposes a public, authentication-free REST API returning JSON, documented on this page grouped by purpose (search and retrieval, KPS scoring, disease associations, and more). Prefix any endpoint below with the base URL shown at the top — for example, /search?uniprot_id=P00533 retrieves the full EGFR entry programmatically."
     }
   ]
 }
