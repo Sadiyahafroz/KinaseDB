@@ -10,6 +10,7 @@ import { fileURLToPath } from 'url';
 import express from 'express';
 import mongoose from 'mongoose';
 import cors from 'cors';
+import compression from 'compression';
 import dotenv from 'dotenv';
 import fetch from 'node-fetch';
 import { Parser as Json2csvParser } from 'json2csv';
@@ -69,6 +70,9 @@ const resolveGeneAlias = (g) => {
 // Express app
 const app = express();
 app.use(cors());
+// Some API responses (e.g. per-kinase disease associations) are multi-MB JSON that was previously
+// sent uncompressed; gzip cuts these by ~85-90% since JSON text is highly repetitive.
+app.use(compression());
 app.use(express.json());
 app.use('/api', diseaseRoutes);
 app.use("/api/cosmic", cosmicRoutes);
