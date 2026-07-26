@@ -1,16 +1,27 @@
 // Results.jsx
-import React, { useEffect, useRef, useState } from "react";
+import React, { useEffect, useRef, useState, Suspense, lazy } from "react";
 import { createPortal } from "react-dom";
 import { useLocation, useNavigate, useSearchParams } from "react-router-dom";
 import "./Results.css";
 import Navbar from "./Navbar";
 import KinaseTree from "./KinaseTree";
-import KinasePlot from "./KinasePlot";
 import KinaseDiseaseSection from "./KinaseDiseaseSection";
 import MspPanel from "./MspPanel_backup.jsx";
 import KinaseAnnotationPanel from "./KinaseAnnotationPanel";
-import CosmicLollipopPanel from "./CosmicLollipopPanel";
 import { LINKS } from "./utils/externalLinks";
+
+// KinasePlot and CosmicLollipopPanel both pull in Plotly (~9MB unminified), which was previously
+// loading unconditionally on every single kinase page regardless of whether that kinase had any
+// plottable data. Lazy-loading them means the structure viewer, metadata and functional-residue
+// panels above them render and become interactive immediately, while Plotly downloads in the
+// background only once these lower panels actually mount.
+const KinasePlot = lazy(() => import("./KinasePlot"));
+const CosmicLollipopPanel = lazy(() => import("./CosmicLollipopPanel"));
+const PlotLoading = () => (
+  <div style={{ padding: 20, textAlign: "center", color: "#8a99a3", fontSize: "0.85rem" }}>
+    Loading plot&hellip;
+  </div>
+);
 
 // Base URL configuration
 const API_HOST = import.meta.env.VITE_API_HOST;
@@ -2098,7 +2109,9 @@ function Results() {
                 <MspPanel uniprot={uniprotId} onResidueClick={handleResidueClick} />
               </div>
               <div className="mt-4 horizontal-scroll-container">
-                <CosmicLollipopPanel uniprot={uniprotId} onResidueClick={handleResidueClick} />
+                <Suspense fallback={<PlotLoading />}>
+                  <CosmicLollipopPanel uniprot={uniprotId} onResidueClick={handleResidueClick} />
+                </Suspense>
               </div>
             </div>
           )}
@@ -2125,7 +2138,9 @@ function Results() {
             <div className="mt-5">
               <h2 className="section-header">Kinase Analysis Plots</h2>
               <div className="horizontal-scroll-container">
-                <KinasePlot geneName={resolvedGeneName} />
+                <Suspense fallback={<PlotLoading />}>
+                  <KinasePlot geneName={resolvedGeneName} />
+                </Suspense>
               </div>
             </div>
           )}
