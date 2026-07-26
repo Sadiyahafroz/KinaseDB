@@ -75,7 +75,7 @@ const KinaseTissue = () => {
         const m = {};
         (Array.isArray(rows) ? rows : []).forEach((r) => {
           const g = String(r.gene_symbol || "").toUpperCase();
-          if (g) m[g] = { group: r.group || "", family: r.family || "", tier: r.tier_number || r.tier || "", uniprot: r.uniprot_id || "" };
+          if (g) m[g] = { group: r.group || "", family: r.family || "", tier: r.tier_number || r.tier || "", uniprot: r.uniprot_id || "", kinaseType: r.kinase_type || "" };
         });
         setKinaseMeta(m);
       })
@@ -307,7 +307,7 @@ const KinaseTissue = () => {
         gene: g,
         expr: meanArr.length ? parseFloat(meanArr[i]) : NaN,
         pct: parseFloat(pctArr[i]),
-        group: meta.group || "", family: meta.family || "", tier: meta.tier || "",
+        group: meta.group || "", family: meta.family || "", tier: meta.tier || "", kinaseType: meta.kinaseType || "",
         driver: ca.intogen !== undefined ? ca.intogen : CANCER_DRIVERS.has(g.toUpperCase()),
         hot: ca.cosmic_hotspot || 0,
         nPath,
@@ -385,7 +385,7 @@ const KinaseTissue = () => {
   const sortableTh = (col, label, extra, tip) => (
     <th
       title={tip}
-      onClick={() => setTblSort((s) => ({ col, asc: s.col === col ? !s.asc : ["gene", "group", "family"].includes(col) }))}
+      onClick={() => setTblSort((s) => ({ col, asc: s.col === col ? !s.asc : ["gene", "kinaseType", "group", "family"].includes(col) }))}
       style={{ ...thTd, cursor: "pointer", userSelect: "none", ...(extra || {}) }}
     >
       {label}{tblSort.col === col ? (tblSort.asc ? " ▲" : " ▼") : " ⇅"}
@@ -592,6 +592,7 @@ const KinaseTissue = () => {
                         {sortableTh("gene", "Gene")}
                         {sortableTh("pct", "% expr.", { textAlign: "right" }, "Percentage of cells of this type that detectably express the kinase")}
                         {sortableTh("expr", "Mean expr.", { textAlign: "right" }, "Mean expression (log2) among cells that express the kinase")}
+                        {sortableTh("kinaseType", "Kinase type", null, "Tyrosine / Serine-Threonine / Lipid kinase, from the UniProt recommended name and Manning classification — click to group by")}
                         {sortableTh("group", "Group", null, "Manning kinase group — click to group by")}
                         {sortableTh("family", "Family", null, "Kinase family — click to group by")}
                         {sortableTh("tier", "KPS Tier", null, "KPS priority tier")}
@@ -612,6 +613,7 @@ const KinaseTissue = () => {
                             </td>
                             <td style={{ ...thTd, textAlign: "right" }}>{isNaN(k.pct) ? "-" : `${k.pct.toFixed(1)}%`}</td>
                             <td style={{ ...thTd, textAlign: "right" }}>{isNaN(k.expr) ? "-" : k.expr.toFixed(2)}</td>
+                            <td style={thTd}>{k.kinaseType || "-"}</td>
                             <td style={thTd}>{k.group || "-"}</td>
                             <td style={thTd}>{k.family || "-"}</td>
                             <td style={thTd}>{k.tier ? `Tier ${k.tier}` : "-"}</td>

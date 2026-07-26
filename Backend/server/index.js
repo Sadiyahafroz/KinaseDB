@@ -1463,6 +1463,33 @@ app.get('/api/kinase', async (req, res) => {
 });
 /* --- end compatibility route --- */
 
+// Coarse kinase-type classification (Tyrosine / Serine-Threonine / Lipid / Other-non-canonical),
+// derived from fields already in kps_summary.csv (Manning group/family + UniProt protein name /
+// EC number) -- no new data source, no fabricated categories. Order matters: UniProt's recommended
+// name ("Tyrosine-protein kinase X", "Serine/threonine-protein kinase X") is the most reliable
+// signal and is checked first; Manning group and EC number (2.7.10.x = Tyr, 2.7.11/12.x = Ser/Thr)
+// are used as fallbacks for the ~140 kinases with a blank Manning group. A small residual (~35/559)
+// -- bromodomain readers, nucleoside-diphosphate kinases, guanylyl cyclases, etc -- genuinely aren't
+// classical protein kinases and are honestly left as "Other / non-canonical" rather than force-fit.
+function classifyKinaseType(row) {
+  const g = row.group || '';
+  const fam = row.family || '';
+  const names = row['protein names'] || '';
+  if (/tyrosine-protein kinase/i.test(names) || g === 'TK') return 'Tyrosine kinase';
+  if (/PI3-kinase|PI4-kinase|phosphatidylinositol.{0,25}kinase|phosphoinositide.{0,25}kinase/i.test(names)) return 'Lipid kinase';
+  if (/serine\/threonine-protein kinase|serine-protein kinase|threonine-protein kinase/i.test(names)) return 'Serine/Threonine kinase';
+  if (['AGC', 'CAMK', 'CK1', 'CMGC', 'STE', 'TKL'].includes(g)) return 'Serine/Threonine kinase';
+  if (fam === 'PIKK' || fam === 'PDHK' || g === 'Other' || g === 'Atypical') return 'Serine/Threonine kinase';
+  const ecMatch = names.match(/EC (\d+\.\d+\.\d+\.\d+)/);
+  const ec = ecMatch ? ecMatch[1] : null;
+  if (ec) {
+    if (ec.startsWith('2.7.10')) return 'Tyrosine kinase';
+    if (ec.startsWith('2.7.11') || ec.startsWith('2.7.12')) return 'Serine/Threonine kinase';
+    if (['2.7.1.137', '2.7.1.153', '2.7.1.67', '2.7.1.68'].includes(ec)) return 'Lipid kinase';
+  }
+  return 'Other / non-canonical';
+}
+
 // ==============================
 // KPS summary API
 // ==============================
@@ -1479,6 +1506,7 @@ app.get('/api/kps-summary', (req, res) => {
     fs.createReadStream(csvPath)
       .pipe(csv())
       .on('data', (row) => {
+        row.kinase_type = classifyKinaseType(row);
         results.push(row);
       })
       .on('end', () => {
