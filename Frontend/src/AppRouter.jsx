@@ -15,6 +15,7 @@ const Tutorial = lazy(() => import("./Tutorial"));
 const Download = lazy(() => import("./Download"));
 const Contact = lazy(() => import("./Contact"));
 const ApiDocs = lazy(() => import("./ApiDocs"));
+const KpsWeightExplorer = lazy(() => import("./KpsWeightExplorer"));
 
 const PageLoading = () => (
   <div style={{ padding: 40, textAlign: "center", color: "#456" }}>Loading&hellip;</div>
@@ -393,6 +394,7 @@ export default function AppRouter() {
           path="/global-kps"
           element={<GlobalKPSPage />}
         />
+        <Route path="/kps-explorer" element={<KpsWeightExplorer />} />
         <Route path="/tutorial" element={<Tutorial />} />
         <Route path="/tutorial/:page" element={<Tutorial />} />
         <Route path="/download" element={<Download />} />

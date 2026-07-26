@@ -338,3 +338,25 @@
   }
 }
 
+/* KPS dropdown (Global KPS / KPS Explorer): left-aligned, same pattern as search-popup */
+.kps-popup {
+  position: absolute;
+  left: 0;
+  min-width: 180px;
+  z-index: 1050;
+}
+.kps-popup .nav-link {
+  color: #212529;
+  white-space: nowrap;
+}
+
+@media (max-width: 991px) {
+  .kps-popup {
+    position: static;
+    width: calc(100% - 20px);
+    min-width: auto;
+    margin: 8px 10px 0 10px;
+    box-sizing: border-box;
+  }
+}
+

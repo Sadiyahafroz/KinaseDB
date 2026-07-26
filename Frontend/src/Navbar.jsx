@@ -235,8 +235,32 @@ function Navbar() {
             <li className="nav-item">
               <a className="nav-link" href="/kinase_tissue">Tissue</a>
             </li>
-            <li className="nav-item">
-              <a className="nav-link" href="/global-kps">Global KPS</a>
+            <li className="nav-item position-relative" ref={dropdownRef}>
+              <button
+                className="nav-link btn btn-link"
+                onClick={() => setDropdownOpen((o) => !o)}
+                style={{ textDecoration: 'none' }}
+              >
+                KPS
+              </button>
+              {dropdownOpen && (
+                <div className="card p-2 mt-2 kps-popup" style={{ minWidth: 180, zIndex: 1050 }}>
+                  <a
+                    className="nav-link"
+                    href="/global-kps"
+                    onClick={() => setDropdownOpen(false)}
+                  >
+                    Global KPS
+                  </a>
+                  <a
+                    className="nav-link"
+                    href="/kps-explorer"
+                    onClick={() => setDropdownOpen(false)}
+                  >
+                    KPS Explorer
+                  </a>
+                </div>
+              )}
             </li>
             <li className="nav-item">
               <a className="nav-link" href="/tutorial">Tutorial</a>
