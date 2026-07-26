@@ -38,10 +38,7 @@ function Home() {
       const resolvedUniprot = data.uniprot_id || uniprotId;
       if (!resolvedUniprot) throw new Error("No UniProt ID in response");
 
-      window.open(
-        `/results?uniprot_id=${encodeURIComponent(resolvedUniprot)}`,
-        "_blank"
-      );
+      navigate(`/results?uniprot_id=${encodeURIComponent(resolvedUniprot)}`);
     } catch {
       setError("No data found for the provided input.");
     }
