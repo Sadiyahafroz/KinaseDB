@@ -303,6 +303,14 @@ const KinaseTissue = () => {
         const topP = String(sig.top_pathways || "").trim();
         pathList = topP ? topP.split(";").map((s) => s.trim()).filter(Boolean) : [];
       }
+      // Functional pathway category (Reviewer 3.5b): the Reactome top-level system this kinase
+      // participates in most -- e.g. Metabolism, Cell Cycle, Signal Transduction. Same "systems"
+      // data already shown as "Pathway position" on the entry page, just surfaced here for
+      // grouping/filtering; not a new or fabricated categorisation.
+      const systems = (sig.pathways && typeof sig.pathways === "object" && sig.pathways.systems) || [];
+      const topSystem = systems.length
+        ? [...systems].sort((a, b) => (b.n || 0) - (a.n || 0))[0].name
+        : "";
       return {
         gene: g,
         expr: meanArr.length ? parseFloat(meanArr[i]) : NaN,
@@ -312,6 +320,7 @@ const KinaseTissue = () => {
         hot: ca.cosmic_hotspot || 0,
         nPath,
         pathways: pathList,
+        pathwayCategory: topSystem,
       };
     });
     const dir = tblSort.asc ? 1 : -1;
@@ -385,7 +394,7 @@ const KinaseTissue = () => {
   const sortableTh = (col, label, extra, tip) => (
     <th
       title={tip}
-      onClick={() => setTblSort((s) => ({ col, asc: s.col === col ? !s.asc : ["gene", "kinaseType", "group", "family"].includes(col) }))}
+      onClick={() => setTblSort((s) => ({ col, asc: s.col === col ? !s.asc : ["gene", "kinaseType", "pathwayCategory", "group", "family"].includes(col) }))}
       style={{ ...thTd, cursor: "pointer", userSelect: "none", ...(extra || {}) }}
     >
       {label}{tblSort.col === col ? (tblSort.asc ? " ▲" : " ▼") : " ⇅"}
@@ -600,6 +609,7 @@ const KinaseTissue = () => {
                     <li><strong>% expr.</strong> — percentage of cells of this type that detectably express the kinase.</li>
                     <li><strong>Mean expr.</strong> — mean expression (log2) among cells that express the kinase.</li>
                     <li><strong>Kinase type</strong> — Tyrosine / Serine-Threonine / Lipid kinase, from the UniProt recommended name and Manning classification.</li>
+                    <li><strong>Pathway category</strong> — the Reactome top-level system (e.g. Metabolism, Cell Cycle, Signal Transduction) this kinase participates in most.</li>
                     <li><strong>Group</strong> — Manning kinase group (e.g. TK, CMGC, CAMK).</li>
                     <li><strong>Family</strong> — Manning kinase family within that group.</li>
                     <li><strong>KPS Tier</strong> — Kinase Prioritisation Score priority tier (1 = high priority, 3 = exploratory).</li>
@@ -617,6 +627,7 @@ const KinaseTissue = () => {
                         {sortableTh("pct", "% expr.", { textAlign: "right" }, "Percentage of cells of this type that detectably express the kinase")}
                         {sortableTh("expr", "Mean expr.", { textAlign: "right" }, "Mean expression (log2) among cells that express the kinase")}
                         {sortableTh("kinaseType", "Kinase type", null, "Tyrosine / Serine-Threonine / Lipid kinase, from the UniProt recommended name and Manning classification — click to group by")}
+                        {sortableTh("pathwayCategory", "Pathway category", null, "The Reactome top-level system this kinase participates in most (e.g. Metabolism, Cell Cycle, Signal Transduction) — click to group by")}
                         {sortableTh("group", "Group", null, "Manning kinase group — click to group by")}
                         {sortableTh("family", "Family", null, "Kinase family — click to group by")}
                         {sortableTh("tier", "KPS Tier", null, "KPS priority tier")}
@@ -638,6 +649,7 @@ const KinaseTissue = () => {
                             <td style={{ ...thTd, textAlign: "right" }}>{isNaN(k.pct) ? "-" : `${k.pct.toFixed(1)}%`}</td>
                             <td style={{ ...thTd, textAlign: "right" }}>{isNaN(k.expr) ? "-" : k.expr.toFixed(2)}</td>
                             <td style={thTd}>{k.kinaseType || "-"}</td>
+                            <td style={thTd}>{k.pathwayCategory || "-"}</td>
                             <td style={thTd}>{k.group || "-"}</td>
                             <td style={thTd}>{k.family || "-"}</td>
                             <td style={thTd}>{k.tier ? `Tier ${k.tier}` : "-"}</td>
