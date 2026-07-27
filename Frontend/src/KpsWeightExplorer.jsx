@@ -3,29 +3,32 @@ import React, { useEffect, useMemo, useState, useCallback } from "react";
 /*
  * KPS Weight Explorer  (Reviewer R1.5 — user-configurable weights)
  * ----------------------------------------------------------------
- * Lets a user re-weight the eight KPS components and see the whole kinome
- * re-rank live. Recompute is done entirely client-side from the released
- * component values (kps_explorer_data.json, built from Backend/KPS/
- * kps_mongo_FINAL.jsonl). At the default weights the recompute reproduces
- * the published KPS to |err| < 1e-3, so "your" scores are directly
- * comparable to the released ones.
+ * Lets a user re-weight the seven populated KPS components and see the whole
+ * kinome re-rank live. Recompute is done entirely client-side from the
+ * released component values (kps_explorer_data.json, built from
+ * Backend/KPS/kps_mongo_FINAL.jsonl). At the default weights the recompute
+ * reproduces the published KPS to |err| < 1e-3, so "your" scores are
+ * directly comparable to the released ones.
  *
  * KPS = Σ (w_i / Σ w_present) · C_i  −  (w_SPS / Σ w_present) · SPS
  * renormalised over the components present for that (kinase, disease) pair;
  * SPS is a subtracted safety penalty. A weight of 0 drops the component.
+ *
+ * HES is not included: it has zero populated values across the entire
+ * dataset (0/559 global rows, 0/38,571 disease-specific pairs, verified
+ * against kps_mongo_FINAL.jsonl directly), so it never contributes to any
+ * score. Only components that can actually affect a score are shown here.
  */
-
-const ALL_COMPS = ["DAS", "DDE", "TSS", "HES", "DTS", "NCS", "SDS", "SPS"];
+const ALL_COMPS = ["DAS", "DDE", "TSS", "DTS", "NCS", "SDS", "SPS"];
 
 // Full names and plain-language meaning of each component, grounded in the same source used to
-// build kps_explorer_data.json (componentLabels) and the manuscript's Methods text. DAS/DDE/HES
-// are disease-specific evidence (computed for a given kinase-disease pair) and have no value
-// outside a chosen disease context; TSS/DTS/NCS/SDS/SPS are kinase-level and always present.
+// build kps_explorer_data.json (componentLabels) and the manuscript's Methods text. DAS/DDE are
+// disease-specific evidence (computed for a given kinase-disease pair) and have no value outside a
+// chosen disease context; TSS/DTS/NCS/SDS/SPS are kinase-level and always present.
 const COMPONENT_GLOSSARY = [
   { c: "DAS", name: "Disease Association Score", scope: "disease-specific", desc: "Strength of association between the kinase and the selected disease, from Open Targets." },
   { c: "DDE", name: "Disease Differential Expression", scope: "disease-specific", desc: "How differentially expressed the kinase is in the selected disease versus normal tissue." },
   { c: "TSS", name: "Tissue Specificity Score", scope: "kinase-level", desc: "How tissue-restricted the kinase's expression is (Tau statistic across GTEx tissues)." },
-  { c: "HES", name: "Healthy-tissue Expression Score", scope: "disease-specific", desc: "Expression of the kinase in the healthy cell type(s) relevant to the selected disease." },
   { c: "DTS", name: "Drug Tractability Score", scope: "kinase-level", desc: "How tractable the kinase already is to drug development, from existing ChEMBL chemical matter." },
   { c: "NCS", name: "Network Centrality Score", scope: "kinase-level", desc: "Centrality of the kinase in the curated kinase-substrate interaction network." },
   { c: "SDS", name: "Structural Druggability Score", scope: "kinase-level", desc: "Druggability of the kinase's predicted/experimental binding pocket, from fpocket structural analysis." },
@@ -46,7 +49,7 @@ const GROUPS = [
   {
     title: "Biological context",
     hint: "Tissue/expression/network context modifiers.",
-    comps: ["TSS", "HES", "NCS"],
+    comps: ["TSS", "NCS"],
   },
   {
     title: "Safety penalty (subtracted)",
@@ -148,10 +151,10 @@ export default function KpsWeightExplorer() {
       if (inDisease) {
         const pv = k.pd[diseaseId];
         if (!pv) continue; // kinase not scored in this disease
-        comps = { ...k.gc, DAS: pv.DAS, DDE: pv.DDE, HES: pv.HES };
+        comps = { ...k.gc, DAS: pv.DAS, DDE: pv.DDE };
         released = pv.k;
       } else {
-        comps = { ...k.gc, DAS: null, DDE: null, HES: null };
+        comps = { ...k.gc, DAS: null, DDE: null };
         released = k.gs;
       }
       const yours = computeKps(comps, weights);
@@ -235,7 +238,7 @@ export default function KpsWeightExplorer() {
     if (!weights) return {};
     const active = ALL_COMPS.filter((c) => {
       if (weights[c] <= 0) return false;
-      if (!diseaseId && !kwSet.has(c)) return false; // DAS/DDE/HES inactive in global mode
+      if (!diseaseId && !kwSet.has(c)) return false; // DAS/DDE inactive in global mode
       return true;
     });
     const sw = active.reduce((s, c) => s + weights[c], 0) || 1;
@@ -306,12 +309,12 @@ export default function KpsWeightExplorer() {
     <div style={{ maxWidth: 1500, margin: "0 auto", padding: 18 }}>
       <h2 style={{ color: "#052934", marginBottom: 4 }}>KPS Weight Explorer</h2>
       <p style={{ fontSize: "0.86rem", color: "#5a6b72", lineHeight: 1.6, marginTop: 0, maxWidth: 1050 }}>
-        The Kinase Prioritisation Score combines eight evidence components under a{" "}
+        The Kinase Prioritisation Score combines evidence components under a{" "}
         <strong>causal weight hierarchy</strong> (the default weights below). Adjust any weight to
         impose your own prioritisation and the kinome re-ranks instantly. Scores are recomputed from
         the released component values using the exact KPS formula; at the default weights they
         reproduce the published KPS. Choose a disease to activate the disease-evidence components
-        (DAS, DDE) and HES, or keep <em>Global</em> for the disease-neutral score.
+        DAS and DDE, or keep <em>Global</em> for the disease-neutral score.
       </p>
 
       <button
@@ -340,9 +343,9 @@ export default function KpsWeightExplorer() {
             "how promising is this kinase in general?" and uses five kinase-level components — TSS,
             DTS, NCS, SDS, SPS — that don't depend on any particular disease. A{" "}
             <strong>disease-specific</strong> score (pick one from the dropdown) answers "how
-            promising is this kinase <em>for this disease</em>?" and additionally pulls in three
-            components computed specifically for that kinase-disease pair — DAS, DDE, HES. That's
-            why DAS/DDE/HES have no value, and their sliders are disabled, until a disease is
+            promising is this kinase <em>for this disease</em>?" and additionally pulls in two
+            components computed specifically for that kinase-disease pair — DAS and DDE. That's
+            why DAS/DDE have no value, and their sliders are disabled, until a disease is
             selected: the quantity they measure doesn't exist without a disease to measure it
             against.
           </p>
@@ -464,7 +467,7 @@ export default function KpsWeightExplorer() {
           </div>
           <div style={{ fontSize: "0.74rem", color: "#7a8a92", marginTop: 6 }}>
             Weights are renormalised over the components present for each kinase; a weight of 0 drops
-            that component. SPS (↓) is subtracted. {diseaseName ? `Context: ${diseaseName}.` : "Disease-neutral (DAS/DDE/HES inactive)."}
+            that component. SPS (↓) is subtracted. {diseaseName ? `Context: ${diseaseName}.` : "Disease-neutral (DAS/DDE inactive)."}
           </div>
         </div>
       </div>
@@ -538,7 +541,7 @@ export default function KpsWeightExplorer() {
 
       <p style={{ fontSize: "0.74rem", color: "#8a97a0", marginTop: 16, lineHeight: 1.6, maxWidth: 1050 }}>
         Source: {data.source}. Formula: {data.formula}. Default weights (DAS 0.20, DDE 0.20, DTS 0.15,
-        SDS 0.15, TSS 0.07, HES 0.07, NCS 0.06, SPS −0.10) follow the causal hierarchy used to compute
+        SDS 0.15, TSS 0.07, NCS 0.06, SPS −0.10) follow the causal hierarchy used to compute
         the published scores and reproduce them to |error| &lt; 1e-3. Re-weighting is provided as a
         transparency and sensitivity aid; it does not change the database's stored KPS values.
       </p>
