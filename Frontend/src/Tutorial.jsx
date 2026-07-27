@@ -26,7 +26,7 @@ const sections = {
   'kps-explorer': {
     title: 'KPS Explorer',
     img: '/tutorial_screenshots/kps-explorer/kpsexplorer1.png',
-    text: 'The KPS Explorer lets you re-weight the 8 evidence components behind the Kinase Prioritisation Score and see the whole kinome re-rank live, with a built-in glossary explaining Global vs. disease-specific scoring and what each component means.'
+    text: 'The KPS Explorer lets you re-weight the 7 evidence components behind the Kinase Prioritisation Score and see the whole kinome re-rank live, with a built-in glossary explaining Global vs. disease-specific scoring and what each component means.'
   },
   search: {
     title: 'Search Results',

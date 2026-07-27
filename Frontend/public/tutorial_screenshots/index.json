@@ -42,7 +42,7 @@
   "kps-explorer": [
     {
       "file": "kpsexplorer1.png",
-      "desc": "KPS Weight Explorer: lets you re-weight the 8 evidence components behind the Kinase Prioritisation Score and see the whole kinome re-rank live. Click \"Show component glossary\" to read the full name and meaning of each component (DAS, DDE, TSS, HES, DTS, NCS, SDS, SPS) and how Global scoring differs from disease-specific scoring. Choose a disease from the dropdown to activate the disease-specific components (DAS, DDE, HES); every table column is sortable, and Export CSV downloads your current re-weighted ranking."
+      "desc": "KPS Weight Explorer: lets you re-weight the 7 evidence components behind the Kinase Prioritisation Score and see the whole kinome re-rank live. Click \"Show component glossary\" to read the full name and meaning of each component (DAS, DDE, TSS, DTS, NCS, SDS, SPS) and how Global scoring differs from disease-specific scoring. Choose a disease from the dropdown to activate the disease-specific components (DAS, DDE); every table column is sortable, and Export CSV downloads your current re-weighted ranking."
     }
   ],
   "search": [
