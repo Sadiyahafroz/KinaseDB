@@ -127,14 +127,14 @@ function Home() {
             <input
               value={uniprotId}
               onChange={(e) => setUniprotId(e.target.value)}
-              placeholder="UniProt ID (e.g. P00533)"
+              placeholder="UniProt ID (e.g. P54646)"
               aria-label="UniProt ID"
               style={{ flex: "1 1 220px", minWidth: 200, padding: "13px 16px", fontSize: "1.05rem", border: "1px solid #b9cfdb", borderRadius: 8 }}
             />
             <input
               value={geneName}
               onChange={(e) => setGeneName(e.target.value)}
-              placeholder="or Gene name (e.g. EGFR)"
+              placeholder="or Gene name (e.g. KIT)"
               aria-label="Gene name"
               style={{ flex: "1 1 220px", minWidth: 200, padding: "13px 16px", fontSize: "1.05rem", border: "1px solid #b9cfdb", borderRadius: 8 }}
             />
@@ -148,6 +148,25 @@ function Home() {
           {error && (
             <div style={{ color: "#c0392b", marginTop: 10, fontWeight: 500 }}>{error}</div>
           )}
+
+          <div style={{ marginTop: 10, fontSize: "0.92rem", color: "var(--main-text)" }}>
+            Try an example:{" "}
+            <a
+              href="/results?uniprot_id=P10721"
+              onClick={(e) => { e.preventDefault(); navigate("/results?uniprot_id=P10721"); }}
+              style={{ color: "#0b4a63", fontWeight: 600, textDecoration: "underline", cursor: "pointer" }}
+            >
+              KIT (P10721)
+            </a>
+            {" "}or{" "}
+            <a
+              href="/results?uniprot_id=P54646"
+              onClick={(e) => { e.preventDefault(); navigate("/results?uniprot_id=P54646"); }}
+              style={{ color: "#0b4a63", fontWeight: 600, textDecoration: "underline", cursor: "pointer" }}
+            >
+              PRKAA2 (P54646)
+            </a>
+          </div>
 
           <div
             style={{
@@ -166,7 +185,7 @@ function Home() {
               style={{ flex: "1 1 340px", background: "rgba(255,255,255,0.92)", borderRadius: 10, padding: 16, textAlign: "left", border: "1px solid #cfe0e7" }}
             >
               <div style={{ fontWeight: 600, marginBottom: 8, color: "#0b4a63" }}>
-                BLAST — search by protein sequence
+                Sequence search by protein sequence
               </div>
               <textarea
                 value={blastSequence}
@@ -177,7 +196,7 @@ function Home() {
                 style={{ width: "100%", padding: "10px 12px", borderRadius: 8, border: "1px solid #b9cfdb", fontFamily: "monospace", fontSize: "0.9rem", boxSizing: "border-box", resize: "vertical" }}
               />
               <button type="submit" style={{ marginTop: 10, padding: "10px 24px", fontWeight: 600, background: "#0b4a63", color: "#fff", border: "none", borderRadius: 8, cursor: "pointer" }}>
-                Run BLAST
+                Run sequence search
               </button>
             </form>
 

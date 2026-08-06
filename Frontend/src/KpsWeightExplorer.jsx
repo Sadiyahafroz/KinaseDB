@@ -58,17 +58,19 @@ const GROUPS = [
   },
 ];
 
+// Percentile-based priority bands over the global KPS distribution (n=559):
+// Higher = top 10% (KPS > 0.5607), Intermediate = 50th-90th pct, Lower = below median.
 function tierOf(kps) {
   if (kps === null || kps === undefined || Number.isNaN(kps)) return "Unscored";
-  if (kps >= 0.65) return "Tier 1 (High Priority)";
-  if (kps >= 0.45) return "Tier 2 (Emerging)";
-  return "Tier 3 (Exploratory)";
+  if (kps > 0.5607) return "Higher priority";
+  if (kps >= 0.4375) return "Intermediate priority";
+  return "Lower priority";
 }
 
 const TIER_COLOR = {
-  "Tier 1 (High Priority)": "#0b6b3a",
-  "Tier 2 (Emerging)": "#1668b3",
-  "Tier 3 (Exploratory)": "#8a6d1f",
+  "Higher priority": "#0b6b3a",
+  "Intermediate priority": "#1668b3",
+  "Lower priority": "#8a6d1f",
   Unscored: "#888",
 };
 

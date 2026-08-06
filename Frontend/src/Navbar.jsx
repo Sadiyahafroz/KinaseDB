@@ -288,7 +288,7 @@ function Navbar() {
               {searchDropdownOpen && (
                 <div className="card p-2 mt-2 search-popup" style={{ minWidth: 280, zIndex: 1050 }}>
                   <div className="btn-group w-100 mb-2" role="group">
-                    {[{ type: 'normal', label: 'Normal' }, { type: 'blast', label: 'BLAST' }, { type: 'batch', label: 'Batch' }].map((opt) => (
+                    {[{ type: 'normal', label: 'Normal' }, { type: 'blast', label: 'Sequence search' }, { type: 'batch', label: 'Batch' }].map((opt) => (
                       <button
                         key={opt.type}
                         type="button"
@@ -317,7 +317,7 @@ function Navbar() {
                   {searchType === 'blast' && (
                     <form onSubmit={handleBlastSearch} className="">
                       <input value={blastSequence} onChange={(e) => setBlastSequence(e.target.value)} placeholder="Protein sequence" className="form-control form-control-sm mb-2" />
-                      <div className="d-grid"><button type="submit" className="btn btn-primary btn-sm">Run BLAST</button></div>
+                      <div className="d-grid"><button type="submit" className="btn btn-primary btn-sm">Run sequence search</button></div>
                       {error && <div className="text-danger small mt-2">{error}</div>}
                     </form>
                   )}

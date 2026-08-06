@@ -119,12 +119,17 @@ async function findResiduesByUniprot(uniprot) {
             uniprot:              obj.uniprot || uniprot,
             resnum:               obj.resnum ? Number(obj.resnum) : null,
             total_mutation_count: obj.total_mutation_count ? Number(obj.total_mutation_count) : 0,
+            hotspot_score_within_kinase: obj.hotspot_score_within_kinase
+              ? Number(obj.hotspot_score_within_kinase)
+              : null,
+            aa_change_counts: obj.aa_change_counts || "",
           });
         } else {
           out.push({
             uniprot:              cols[0] || uniprot,
             resnum:               cols[1] ? Number(cols[1]) : null,
             total_mutation_count: cols[2] ? Number(cols[2]) : 0,
+            aa_change_counts: cols[6] || "",
           });
         }
       }

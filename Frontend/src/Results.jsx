@@ -125,17 +125,21 @@ function annoToNGLSelection(anno, key) {
 }
 
 // Feature catalogue: order controls legend + table order.
+// Order matters: NGL draws representations in array order, and later entries win visually
+// at any residue shared between categories (e.g. CDK2's allosteric pocket includes its own
+// gatekeeper and VAIK-lysine residues). Broad/cluster features (allo, atp) are listed first so
+// that single-residue landmark features (vaik, gatekeeper, ...) are drawn on top and stay visible.
 const FUNC_FEATURES = [
+  { key: "allo", label: "Allosteric site", color: "#ffbf00", repr: "ball+stick", defaultOn: true },
+  { key: "atp", label: "ATP-binding pocket", color: "#7f7f7f", repr: "surface", defaultOn: false },
   { key: "gloop", label: "Glycine-rich (P-)loop", color: "#2ca02c", repr: "licorice", defaultOn: true },
-  { key: "vaik", label: "VAIK β3-lysine", color: "#1f77b4", repr: "ball+stick", defaultOn: true },
-  { key: "gatekeeper", label: "Gatekeeper", color: "#d62728", repr: "ball+stick", defaultOn: true },
   { key: "hinge", label: "Hinge", color: "#9467bd", repr: "licorice", defaultOn: false },
   { key: "catloop", label: "Catalytic loop (HRD)", color: "#ff7f0e", repr: "licorice", defaultOn: false },
-  { key: "dfg", label: "DFG motif", color: "#e377c2", repr: "ball+stick", defaultOn: true },
   { key: "aloop", label: "Activation loop", color: "#17becf", repr: "tube", defaultOn: true },
   { key: "phos", label: "Regulatory phosphosites", color: "#8c6d1f", repr: "spacefill", defaultOn: true },
-  { key: "allo", label: "Allosteric site", color: "#e6194b", repr: "ball+stick", defaultOn: true },
-  { key: "atp", label: "ATP-binding pocket", color: "#7f7f7f", repr: "surface", defaultOn: false },
+  { key: "dfg", label: "DFG motif", color: "#e377c2", repr: "ball+stick", defaultOn: true },
+  { key: "vaik", label: "VAIK β3-lysine", color: "#1f77b4", repr: "ball+stick", defaultOn: true },
+  { key: "gatekeeper", label: "Gatekeeper", color: "#d62728", repr: "ball+stick", defaultOn: true },
 ];
 const FUNC_FEATURE_BY_KEY = FUNC_FEATURES.reduce((m, f) => { m[f.key] = f; return m; }, {});
 
@@ -1995,7 +1999,7 @@ function Results() {
 
           {/* Mutation Data Table */}
           <div className="mt-5">
-            <h1 className="section-header">Kinase Mutations</h1>
+            <h1 className="section-header">Population Variants (1000 Genomes)</h1>
             {!mutationError && !mutationLoading && (<div
               style={{
                 display: "flex",
@@ -2098,7 +2102,7 @@ function Results() {
               </div>
             )}
             {kinaseMutations && kinaseMutations.length === 0 && !mutationLoading && (
-              <div class="text-danger fw-bold">No data found for the specified gene name.</div>
+              <div className="text-danger fw-bold">No 1000 Genomes population variant data available for this kinase. Somatic mutation data from COSMIC, if available, is shown separately below.</div>
             )}
           </div>
 

@@ -234,7 +234,7 @@ function GlobalKPSPage() {
             <li><strong>Group</strong> — the broad evolutionary class the kinase belongs to (e.g. TK = tyrosine kinases, CMGC, AGC, CAMK, STE, CK1, TKL, or "Atypical")</li>
             <li><strong>Family</strong> — the kinase family within that group (e.g. EGFR, SRC, CDK)</li>
             <li><strong>Subfamily</strong> — a finer subdivision within the family, where one exists</li>
-            <li><strong>Tier (Priority)</strong> — reflects the global KPS: <strong>Tier 1</strong> ≥ 0.65 (high priority), <strong>Tier 2</strong> 0.45–0.65 (emerging), <strong>Tier 3</strong> &lt; 0.45 (exploratory). Tiers are prioritisation bands, not clinical classifications.</li>
+            <li><strong>Tier (Priority)</strong> — a percentile-based priority tier over the global KPS distribution (n=559): <strong>Higher priority</strong> (top 10%, KPS &gt; 0.5607), <strong>Intermediate priority</strong> (50th–90th percentile, 0.4375–0.5607), <strong>Lower priority</strong> (below median, KPS &lt; 0.4375). Tiers are operational summaries of the continuous KPS distribution and are not biologically or clinically calibrated classes.</li>
           </ul>
           Click the <strong>KPS Score</strong> header to sort.
         </div>
@@ -281,9 +281,9 @@ function GlobalKPSPage() {
                 <div style={{ marginTop: 12 }}>
                   <label style={{ display: "block", marginBottom: 6, fontWeight: 600 }}>Priority tier</label>
                   {[
-                    { n: "1", label: "Tier 1 — High priority (KPS ≥ 0.65)" },
-                    { n: "2", label: "Tier 2 — Emerging (0.45–0.65)" },
-                    { n: "3", label: "Tier 3 — Exploratory (< 0.45)" },
+                    { n: "1", label: "Higher priority (top 10%, KPS > 0.5607)" },
+                    { n: "2", label: "Intermediate priority (50th–90th pct, 0.4375–0.5607)" },
+                    { n: "3", label: "Lower priority (below median, KPS < 0.4375)" },
                   ].map((t) => (
                     <label key={t.n} style={{ display: "flex", alignItems: "center", gap: 8 }}>
                       <input
@@ -331,7 +331,7 @@ function GlobalKPSPage() {
                 <th style={{ textAlign: "left", padding: "12px 14px", width: "6%", borderRight: "1px solid #c7dfe6" }}>PDB ID</th>
                 <th onClick={() => setSortDir((d) => (d === "asc" ? "desc" : "asc"))} title="Kinase Prioritisation Score (0–1). Click to sort." style={{ textAlign: "right", padding: "12px 14px", width: "8%", borderRight: "1px solid #c7dfe6", cursor: "pointer", userSelect: "none" }}>KPS Score {sortDir === "asc" ? "▲" : "▼"}</th>
                 <th style={{ textAlign: "left", padding: "12px 14px", width: "10%", borderRight: "1px solid #c7dfe6" }}>Best Disease</th>
-                <th title="Priority tier from global KPS: Tier 1 ≥ 0.65, Tier 2 0.45–0.65, Tier 3 < 0.45" style={{ textAlign: "left", padding: "12px 14px", width: "11%", cursor: "help" }}>Tier (Priority)</th>
+                <th title="Percentile-based priority tier from global KPS: Higher > 0.5607 (top 10%), Intermediate 0.4375–0.5607 (50th–90th pct), Lower < 0.4375 (below median)" style={{ textAlign: "left", padding: "12px 14px", width: "11%", cursor: "help" }}>Tier (Priority)</th>
               </tr>
             </thead>
             <tbody>

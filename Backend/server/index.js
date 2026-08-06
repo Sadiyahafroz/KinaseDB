@@ -1230,7 +1230,7 @@ app.get("/api/tissue_plot", async (req, res) => {
           colorscale: "Viridis",
           showscale: true,
           colorbar: {
-            title: "Mean expression (log2)",
+            title: "Mean expression in expressing cells",
             thickness: 15,
           },
         },

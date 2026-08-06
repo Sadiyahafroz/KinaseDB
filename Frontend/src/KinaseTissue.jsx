@@ -50,7 +50,7 @@ const KinaseTissue = () => {
   const [selectedCellType,setSelectedCellType]= useState("");
   const [topNInput,       setTopNInput]       = useState("50");
   const [topN,            setTopN]            = useState(50);
-  const [plotData,        setPlotData]        = useState(null);
+  const [rawPlotData,     setRawPlotData]     = useState(null);
   const [loading,         setLoading]         = useState(false);
   const [loadingMeta,     setLoadingMeta]     = useState(true);
   const [error,           setError]           = useState(null);
@@ -158,22 +158,27 @@ const KinaseTissue = () => {
 
   const availableCellTypes = selectedTissue ? tissueMap[selectedTissue] || [] : [];
 
-  /* -- 3. fetch plot data ------------------------------------------------- */
+  /* -- 3. fetch plot data --------------------------------------------------
+     Overfetch: request up to 3x the display count (capped at 200) so that,
+     after excluding genes with no KPS classification (see plotData memo
+     below), there are still enough classified kinases left to show exactly
+     topN -- rather than silently showing fewer whenever some of the raw
+     top-N-by-expression genes happen to be unclassified. --------------- */
   useEffect(() => {
     if (!selectedTissue || !selectedCellType || loadingMeta) return;
     const go = async () => {
-      setLoading(true); setPlotData(null); setInsight(null); setError(null);
+      setLoading(true); setRawPlotData(null); setError(null);
       try {
+        const fetchLimit = Math.min(topN * 3, 200);
         const url =
           `${base_url}${extension_urls}tissue_plot` +
           `?tissue=${encodeURIComponent(selectedTissue)}` +
           `&cell_type=${encodeURIComponent(selectedCellType)}` +
-          `&limit=${encodeURIComponent(topN)}`;
+          `&limit=${encodeURIComponent(fetchLimit)}`;
         const res = await fetch(url);
         if (!res.ok) throw new Error(`Server error ${res.status}`);
         const json = await res.json();
-        setPlotData(json);
-        setInsight(buildInsight(json.bar, selectedCellType, selectedTissue));
+        setRawPlotData(json);
       } catch (e) {
         setError("Failed to load plot: " + e.message);
       } finally {
@@ -182,6 +187,46 @@ const KinaseTissue = () => {
     };
     go();
   }, [selectedTissue, selectedCellType, loadingMeta, topN]);
+
+  /* Filter the overfetched result down to the first topN genes that have a
+     KPS classification, preserving the server's expression-rank order. */
+  const plotData = (() => {
+    if (!rawPlotData) return null;
+    const barTrace = rawPlotData.bar?.data?.[0];
+    const heatTrace = rawPlotData.heatmap?.data?.[0];
+    if (!barTrace) return rawPlotData;
+
+    const genes = barTrace.x || [];
+    const keepIdx = [];
+    for (let i = 0; i < genes.length && keepIdx.length < topN; i++) {
+      const meta = kinaseMeta[String(genes[i]).toUpperCase()];
+      if (meta && meta.tier) keepIdx.push(i);
+    }
+
+    const filteredBar = {
+      ...rawPlotData.bar,
+      data: [{
+        ...barTrace,
+        x: keepIdx.map((i) => barTrace.x[i]),
+        y: keepIdx.map((i) => barTrace.y[i]),
+        marker: { ...barTrace.marker, color: keepIdx.map((i) => barTrace.marker.color[i]) },
+      }],
+    };
+    const filteredHeatmap = heatTrace ? {
+      ...rawPlotData.heatmap,
+      data: [{
+        ...heatTrace,
+        y: keepIdx.map((i) => heatTrace.y[i]),
+        z: keepIdx.map((i) => heatTrace.z[i]),
+      }],
+    } : rawPlotData.heatmap;
+
+    return { bar: filteredBar, heatmap: filteredHeatmap };
+  })();
+
+  useEffect(() => {
+    if (plotData?.bar) setInsight(buildInsight(plotData.bar, selectedCellType, selectedTissue));
+  }, [plotData, selectedCellType, selectedTissue]);
 
   /* -- 4. apply top-N ---------------------------------------------------- */
   const applyTopN = () => {
@@ -232,9 +277,9 @@ const KinaseTissue = () => {
     },
     xaxis: {
       ...(base?.xaxis || {}),
-      title: { text: "Mean Expression (non-zero cells)", font: { size: 13 } },
+      title: { text: "Kinase", font: { size: 13 } },
     },
-    yaxis: { ...(base?.yaxis || {}), title: { text: "Kinase", font: { size: 13 } } },
+    yaxis: { ...(base?.yaxis || {}), title: { text: "Cells expressing (%)", font: { size: 13 } } },
     paper_bgcolor: "#ffffff",
     plot_bgcolor: "#f0f7ff",
   });
@@ -323,6 +368,9 @@ const KinaseTissue = () => {
         pathwayCategory: topSystem,
       };
     });
+    // Genes with no KPS classification are already excluded upstream (see the
+    // plotData memo, which overfetches and trims to topN classified genes),
+    // so every row here is guaranteed to have a real tier.
     const dir = tblSort.asc ? 1 : -1;
     rows.sort((a, b) => {
       const av = a[tblSort.col], bv = b[tblSort.col];
@@ -337,11 +385,12 @@ const KinaseTissue = () => {
      kinases expressed in many cells but at low level vs. few cells at high level.   */
   const scatterData = (() => {
     if (!topKinases.length) return null;
+    // topKinases already excludes genes with no KPS tier (see filter above),
+    // so only bands 1-3 are ever populated here.
     const tierStyle = {
-      "1": { name: "Tier 1 (High priority)", color: "#d1495b" },
-      "2": { name: "Tier 2 (Emerging)",      color: "#e8842c" },
-      "3": { name: "Tier 3 (Exploratory)",   color: "#2e86ab" },
-      "":  { name: "Unclassified",           color: "#9aa7ad" },
+      "1": { name: "Higher priority",      color: "#d1495b" },
+      "2": { name: "Intermediate priority", color: "#e8842c" },
+      "3": { name: "Lower priority",        color: "#2e86ab" },
     };
     // label only the most notable points (top 6 by mean expression) to avoid clutter
     const labelSet = new Set(
@@ -353,7 +402,7 @@ const KinaseTissue = () => {
       const key = ["1", "2", "3"].includes(String(k.tier)) ? String(k.tier) : "";
       (groups[key] ||= []).push(k);
     });
-    return ["1", "2", "3", ""].filter((key) => groups[key]?.length).map((key) => {
+    return ["1", "2", "3"].filter((key) => groups[key]?.length).map((key) => {
       const pts = groups[key];
       return {
         type: "scatter",
@@ -612,7 +661,7 @@ const KinaseTissue = () => {
                     <li><strong>Pathway category</strong> — the Reactome top-level system (e.g. Metabolism, Cell Cycle, Signal Transduction) this kinase participates in most.</li>
                     <li><strong>Group</strong> — Manning kinase group (e.g. TK, CMGC, CAMK).</li>
                     <li><strong>Family</strong> — Manning kinase family within that group.</li>
-                    <li><strong>KPS Tier</strong> — Kinase Prioritisation Score priority tier (1 = high priority, 3 = exploratory).</li>
+                    <li><strong>KPS Tier</strong> — percentile-based priority band (Higher priority = top 10%, Intermediate = 50th–90th percentile, Lower priority = below median).</li>
                     <li><strong>Related pathways</strong> — number of Reactome pathways this kinase participates in; hover a cell for the top pathways.</li>
                     <li><strong>IntOGen driver</strong> — whether the kinase is a cancer driver in the IntOGen 2024 compendium.</li>
                     <li><strong>COSMIC hotspot</strong> — somatic mutation count at the single most-mutated residue in COSMIC (e.g. BRAF V600).</li>
@@ -689,7 +738,7 @@ const KinaseTissue = () => {
                   </table>
                 </div>
                 <div style={{ fontSize: "0.78rem", color: "#5a6b72", marginTop: 6, lineHeight: 1.5 }}>
-                  Group / Family follow the Manning kinase classification. KPS Tier: 1 (high priority) / 2 (emerging) / 3 (exploratory).
+                  Group / Family follow the Manning kinase classification. KPS Tier: Higher priority (top 10%) / Intermediate priority (50th-90th percentile) / Lower priority (below median).
                   Related pathways = number of Reactome pathways the kinase participates in (hover to see the top pathways).
                   IntOGen driver = listed as a cancer driver in the IntOGen (2024) compendium.
                   COSMIC hotspot = number of somatic mutations at the single most-mutated residue in COSMIC (a recurrent hotspot, e.g. BRAF V600 ≈ 4,076); a dash means no strong recurrent hotspot. A dash in either column does not imply the kinase lacks a cancer role.

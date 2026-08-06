@@ -36,7 +36,7 @@ const GROUPS = [
   {
     title: "Kinase–substrate interactions",
     rows: [
-      ["GET", "/kinase/{uniprot_id}/substrates", "Validated substrates for a kinase"],
+      ["GET", "/kinase/{uniprot_id}/substrates", "Kinase–substrate records for a kinase"],
       ["GET", "/substrate/{uniprot_id}/kinases", "Kinases targeting a substrate"],
       ["GET", "/kinase-substrates", "Query interactions by kinase or substrate"],
     ],
